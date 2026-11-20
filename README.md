@@ -19,6 +19,7 @@ npm ci
 | `npm run android` | sync + open Android Studio |
 | `npm run ios` | sync + open Xcode (macOS only) |
 | `WEB_DIR=../sudoku-game npm run sync` | build from a local, unpushed web checkout |
+| `npm run assets` | regenerate all icons and splash screens from `web/icons/icon-square.svg` |
 
 Update the game: `git submodule update --remote web && git add web && git commit`.
 
