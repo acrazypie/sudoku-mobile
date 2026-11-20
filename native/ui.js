@@ -24,12 +24,12 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
-        it: { game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
-        fr: { game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
-        de: { game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
-        es: { game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
-        ja: { game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+        en: { dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
+        it: { dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
+        fr: { dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
+        de: { dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
+        es: { dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
+        ja: { dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
     };
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
@@ -280,6 +280,58 @@
     }
     document.addEventListener('langchange', syncSettingsText);
     new MutationObserver(syncSettingsText).observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+
+    // ------------------------------------------------------------------
+    // Export / import
+    // The website downloads a .json file, which a WebView can't do. In the
+    // app, Export writes the same file to the cache and opens the share
+    // sheet (Save to Files, Drive, mail…). Import keeps the game's own file
+    // picker, which works in both WebViews. The file format is identical.
+    // ------------------------------------------------------------------
+    var dataDesc = $('#dlg-settings [data-i18n="data-desc"]');
+    if (dataDesc) {
+        dataDesc.removeAttribute('data-i18n'); // "…in this browser" → "…on this device"
+        dataDesc.setAttribute('data-native', 'dataDesc');
+    }
+
+    function localDate() {
+        var d = new Date();
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    // same shape as exportAll() in web/js/store.js
+    function exportData() {
+        var store = window.SudokuStorage;
+        var data = {};
+        store.keys().forEach(function (k) {
+            if (k.indexOf('sudoku:') === 0) data[k] = store.getItem(k);
+        });
+        return { app: 'sudoku', version: 1, data: data };
+    }
+    var exportBtn = $('#data-export');
+    exportBtn.addEventListener('click', async function (e) {
+        var Fs = Cap.Plugins.Filesystem;
+        var Share = Cap.Plugins.Share;
+        if (!Fs || !Share || !window.SudokuStorage) return; // fall back to the game's own handler
+        e.stopImmediatePropagation();
+        window.dispatchEvent(new Event('pagehide')); // the game saves the current game on pagehide
+        var name = 'sudoku-progress-' + localDate() + '.json';
+        try {
+            var res = await Fs.writeFile({
+                path: name,
+                data: JSON.stringify(exportData(), null, 2),
+                directory: 'CACHE',
+                encoding: 'utf8',
+            });
+            await Share.share({ title: name, files: [res.uri], dialogTitle: name });
+        } catch (err) {
+            // closing the share sheet without choosing counts as an error on iOS
+            if (!/cancel/i.test(String(err && (err.message || err)))) {
+                console.error('[ui] export failed', err);
+                alert(s('exportFail'));
+            }
+        }
+    }, true);
 
     // ------------------------------------------------------------------
     syncTabs();

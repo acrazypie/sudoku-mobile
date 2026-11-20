@@ -38,6 +38,7 @@ Manager, so no CocoaPods step.)
 - [ ] Simulator → Device → Erase is not needed, but check data survives
       Settings → Safari → Clear History (only affects Safari, so it should).
 - [ ] Haptics need a real iPhone (the Simulator has none).
+- [ ] Settings → Export opens the share sheet (Save to Files works); Import picks that file and restores progress.
 
 ## Known iOS-specific risks to watch
 
