@@ -1,0 +1,232 @@
+// bridge.js — glue between the web game and the native app (Capacitor).
+// Copied into www/ by scripts/build-web.mjs and loaded as a plain script in
+// <head>, before the game's own scripts. Only exists in the app, never on
+// the website. Uses Capacitor.Plugins directly (no bundler).
+(function () {
+    'use strict';
+
+    var Cap = window.Capacitor;
+    if (!Cap || !Cap.isNativePlatform || !Cap.isNativePlatform()) return;
+
+    var P = Cap.Plugins;
+    var platform = Cap.getPlatform();
+    var root = document.documentElement;
+
+    // Set early so app-only CSS applies before first paint
+    // (js/platform.js sets the same value again later).
+    root.dataset.platform = platform;
+
+    // -----------------------------------------------------------------
+    // Storage: window.SudokuStorage, backed by @capacitor/preferences.
+    // The game reads synchronously, so everything is loaded into memory
+    // first (`ready`), then every write goes to memory, to Preferences,
+    // and to localStorage as a fast mirror (the theme is read from it
+    // before first paint). iOS may clear WebView localStorage; Preferences
+    // survives that.
+    // -----------------------------------------------------------------
+    var MIGRATED = '__sudoku_migrated';
+    var cache = new Map();
+
+    function mirror(fn) {
+        try {
+            fn(window.localStorage);
+        } catch (e) {}
+    }
+    function persist(promise) {
+        if (promise && promise.catch) promise.catch(function (e) {
+            console.error('[bridge] Preferences write failed', e);
+        });
+    }
+
+    function localEntries() {
+        var out = [];
+        mirror(function (ls) {
+            for (var i = 0; i < ls.length; i++) {
+                var k = ls.key(i);
+                out.push([k, ls.getItem(k)]);
+            }
+        });
+        return out;
+    }
+
+    async function loadStorage() {
+        var Prefs = P.Preferences;
+        var keys = (await Prefs.keys()).keys;
+
+        if (keys.indexOf(MIGRATED) === -1) {
+            // First launch with native storage: copy whatever the WebView
+            // already had (e.g. an earlier build) into Preferences.
+            var entries = localEntries();
+            for (var j = 0; j < entries.length; j++) {
+                await Prefs.set({ key: entries[j][0], value: entries[j][1] });
+            }
+            await Prefs.set({ key: MIGRATED, value: '1' });
+            keys = (await Prefs.keys()).keys;
+        }
+
+        var values = await Promise.all(
+            keys.map(function (k) {
+                return Prefs.get({ key: k });
+            }),
+        );
+        keys.forEach(function (k, i) {
+            if (k !== MIGRATED && values[i].value != null) cache.set(k, values[i].value);
+        });
+
+        // Preferences is the source of truth: refresh the localStorage mirror
+        mirror(function (ls) {
+            cache.forEach(function (v, k) {
+                ls.setItem(k, v);
+            });
+        });
+
+        // the <head> script may have picked the system theme because the
+        // mirror was empty; apply the saved one
+        var theme = cache.get('theme');
+        if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    }
+
+    var ready = loadStorage().catch(function (e) {
+        // Fall back to whatever localStorage has, so the game still starts.
+        console.error('[bridge] Preferences load failed, using localStorage', e);
+        localEntries().forEach(function (kv) {
+            cache.set(kv[0], kv[1]);
+        });
+    });
+
+    window.SudokuStorage = {
+        ready: ready,
+        getItem: function (k) {
+            return cache.has(k) ? cache.get(k) : null;
+        },
+        setItem: function (k, v) {
+            v = String(v);
+            cache.set(k, v);
+            mirror(function (ls) {
+                ls.setItem(k, v);
+            });
+            persist(P.Preferences.set({ key: k, value: v }));
+        },
+        removeItem: function (k) {
+            cache.delete(k);
+            mirror(function (ls) {
+                ls.removeItem(k);
+            });
+            persist(P.Preferences.remove({ key: k }));
+        },
+        keys: function () {
+            return Array.from(cache.keys());
+        },
+    };
+
+    // -----------------------------------------------------------------
+    // Haptics: window.SudokuNative (called by the game via nativeHook)
+    // -----------------------------------------------------------------
+    function haptic(fn) {
+        try {
+            var r = fn(P.Haptics);
+            if (r && r.catch) r.catch(function () {});
+        } catch (e) {}
+    }
+    window.SudokuNative = {
+        place: function () {
+            haptic(function (h) { return h.impact({ style: 'LIGHT' }); });
+        },
+        line: function () {
+            haptic(function (h) { return h.impact({ style: 'MEDIUM' }); });
+        },
+        mistake: function () {
+            haptic(function (h) { return h.notification({ type: 'WARNING' }); });
+        },
+        win: function () {
+            haptic(function (h) { return h.notification({ type: 'SUCCESS' }); });
+        },
+    };
+
+    // -----------------------------------------------------------------
+    // Backgrounding: reuse the game's own "tab hidden" path, which pauses
+    // the game and saves it. The WebView doesn't always report itself as
+    // hidden, so we force document.hidden while the app is in background.
+    // -----------------------------------------------------------------
+    var backgrounded = false;
+    function setBackground(bg) {
+        if (bg === backgrounded) return;
+        backgrounded = bg;
+        if (bg) {
+            Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return true; } });
+            Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+        } else {
+            delete document.hidden; // back to the real getters
+            delete document.visibilityState;
+        }
+        document.dispatchEvent(new Event('visibilitychange'));
+    }
+    document.addEventListener('pause', function () { setBackground(true); });
+    document.addEventListener('resume', function () { setBackground(false); });
+
+    function onApp(event, fn) {
+        try {
+            P.App.addListener(event, fn);
+        } catch (e) {}
+    }
+    onApp('pause', function () { setBackground(true); });
+    onApp('resume', function () { setBackground(false); });
+    onApp('appStateChange', function (s) { setBackground(!s.isActive); });
+
+    // -----------------------------------------------------------------
+    // Android back button: close a dialog → go home from any screen
+    // (the game stays saved) → exit from home.
+    // -----------------------------------------------------------------
+    onApp('backButton', function () {
+        var dlg = document.querySelector('dialog[open]');
+        if (dlg && dlg.id !== 'dlg-over') {
+            // the game's own cancel handler closes it (same as Esc)
+            dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
+            return;
+        }
+        var route = location.hash.replace(/^#\/?/, '').split('/')[0];
+        if (route && route !== 'home') {
+            window.dispatchEvent(new Event('pagehide')); // game saves on pagehide
+            location.hash = '#/';
+            return;
+        }
+        P.App.exitApp();
+    });
+
+    // -----------------------------------------------------------------
+    // Status bar follows the in-app theme.
+    // Style "DARK" = light icons for dark backgrounds.
+    // -----------------------------------------------------------------
+    function syncStatusBar() {
+        var dark = root.getAttribute('data-theme') !== 'light';
+        if (P.StatusBar) P.StatusBar.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(function () {});
+        // Android only: colour of the strips behind the system bars on older
+        // WebViews (same colours as the page background in css/style.css)
+        if (P.WindowBackground) {
+            P.WindowBackground.setColor({ color: dark ? '#0a0a0a' : '#fafafa' }).catch(function () {});
+        }
+    }
+    new MutationObserver(syncStatusBar).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // -----------------------------------------------------------------
+    // Splash screen: hide once the game has rendered (with a safety net).
+    // -----------------------------------------------------------------
+    var splashHidden = false;
+    function hideSplash() {
+        if (splashHidden || !P.SplashScreen) return;
+        splashHidden = true;
+        P.SplashScreen.hide({ fadeOutDuration: 200 }).catch(function () {});
+    }
+    ready.then(function () {
+        syncStatusBar();
+        // the game sets body[data-screen] when it shows its first screen
+        (function waitForGame() {
+            if (document.body && document.body.dataset.screen) {
+                requestAnimationFrame(function () { requestAnimationFrame(hideSplash); });
+            } else if (!splashHidden) {
+                setTimeout(waitForGame, 50);
+            }
+        })();
+    });
+    setTimeout(hideSplash, 4000);
+})();

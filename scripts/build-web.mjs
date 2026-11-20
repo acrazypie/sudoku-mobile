@@ -1,6 +1,6 @@
 // Copies the web game from the `web/` submodule into `www/` for Capacitor.
 // Plain Node, no bundler. The web repo stays the single source of truth.
-import { cp, rm, mkdir, access } from 'node:fs/promises';
+import { cp, rm, mkdir, access, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,5 +27,23 @@ await mkdir(out, { recursive: true });
 for (const entry of INCLUDE) {
   await cp(join(src, entry), join(out, entry), { recursive: true });
 }
+
+// App-only files from native/ → www/native/, then hook them into index.html:
+// bridge.js runs before any of the game's scripts, app.css after style.css.
+await cp(join(root, 'native'), join(out, 'native'), { recursive: true });
+
+const indexPath = join(out, 'index.html');
+let html = await readFile(indexPath, 'utf8');
+const inject = (anchor, snippet, where) => {
+  const at = html.indexOf(anchor);
+  if (at === -1) throw new Error(`build-web: "${anchor}" not found in index.html`);
+  const pos = where === 'before' ? at : at + anchor.length;
+  html = html.slice(0, pos) + snippet + html.slice(pos);
+};
+inject('<script', '<script src="native/bridge.js"></script>\n        ', 'before');
+inject('href="css/style.css" />', '\n        <link rel="stylesheet" href="native/app.css" />', 'after');
+// the web manifest isn't shipped in the app
+html = html.replace(/\s*<link rel="manifest"[^>]*>/, '');
+await writeFile(indexPath, html);
 
 console.log(`Copied ${INCLUDE.join(', ')} from ${src} → www/`);
