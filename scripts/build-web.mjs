@@ -42,6 +42,19 @@ const inject = (anchor, snippet, where) => {
 };
 inject('<script', '<script src="native/bridge.js"></script>\n        ', 'before');
 inject('href="css/style.css" />', '\n        <link rel="stylesheet" href="native/app.css" />', 'after');
+// ui.js (tab bar, headers) runs after theme.js and before the game module,
+// so the game's translations also reach the elements it adds
+inject('<script src="js/theme.js" defer></script>', '\n        <script src="native/ui.js" defer></script>', 'after');
+
+// PREVIEW=ios|android: fake Capacitor so the app UI can be checked in a
+// desktop browser (python3 -m http.server -d www). Never use for real builds.
+const preview = process.env.PREVIEW;
+if (preview) {
+  if (!['ios', 'android'].includes(preview)) throw new Error('PREVIEW must be ios or android');
+  await cp(join(root, 'scripts/preview-stub.js'), join(out, 'preview-stub.js'));
+  inject('<script src="native/bridge.js">', `<script src="preview-stub.js" data-platform="${preview}"></script>\n        `, 'before');
+  console.log(`PREVIEW build for ${preview} — do not sync this into the native projects`);
+}
 // the web manifest isn't shipped in the app
 html = html.replace(/\s*<link rel="manifest"[^>]*>/, '');
 await writeFile(indexPath, html);

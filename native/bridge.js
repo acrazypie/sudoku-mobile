@@ -122,13 +122,22 @@
     // -----------------------------------------------------------------
     // Haptics: window.SudokuNative (called by the game via nativeHook)
     // -----------------------------------------------------------------
+    var HAPTICS_KEY = 'native:haptics';
+    function hapticsEnabled() {
+        return window.SudokuStorage.getItem(HAPTICS_KEY) !== '0';
+    }
     function haptic(fn) {
+        if (!hapticsEnabled()) return;
         try {
             var r = fn(P.Haptics);
             if (r && r.catch) r.catch(function () {});
         } catch (e) {}
     }
     window.SudokuNative = {
+        hapticsEnabled: hapticsEnabled,
+        setHapticsEnabled: function (on) {
+            window.SudokuStorage.setItem(HAPTICS_KEY, on ? '1' : '0');
+        },
         place: function () {
             haptic(function (h) { return h.impact({ style: 'LIGHT' }); });
         },
@@ -170,7 +179,7 @@
         } catch (e) {}
     }
     onApp('pause', function () { setBackground(true); });
-    onApp('resume', function () { setBackground(false); });
+    onApp('resume', function () { setBackground(false); syncStatusBar(); });
     onApp('appStateChange', function (s) { setBackground(!s.isActive); });
 
     // -----------------------------------------------------------------
@@ -215,7 +224,11 @@
     function hideSplash() {
         if (splashHidden || !P.SplashScreen) return;
         splashHidden = true;
-        P.SplashScreen.hide({ fadeOutDuration: 200 }).catch(function () {});
+        // switching away from the splash theme resets the window background
+        // and bar styles, so apply ours again afterwards
+        P.SplashScreen.hide({ fadeOutDuration: 200 })
+            .catch(function () {})
+            .then(function () { setTimeout(syncStatusBar, 250); });
     }
     ready.then(function () {
         syncStatusBar();

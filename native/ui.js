@@ -1,0 +1,287 @@
+// ui.js — native-only markup hooks for the app (Phase 5 design pass).
+// Runs (defer) after the page is parsed and before the game module, only
+// inside the iOS/Android app. Everything it adds is styled by native/app.css
+// under html[data-platform="ios"|"android"]; the website never loads it.
+//
+// It adds:
+//   - a bottom tab bar: Play · Daily · Stats · Settings
+//   - a compact header on the play screen (back · level · pause · more)
+//   - a "how to play" round button on home
+//   - Settings as a full page with extra rows (haptics, appearance, language)
+// and drives the game only through its existing buttons and routes.
+(function () {
+    'use strict';
+
+    var Cap = window.Capacitor;
+    if (!Cap || !Cap.isNativePlatform || !Cap.isNativePlatform()) return;
+
+    var platform = Cap.getPlatform();
+    var root = document.documentElement;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+
+    // ------------------------------------------------------------------
+    // Strings the website doesn't have (the game's own keys are reused
+    // through data-i18n wherever possible)
+    // ------------------------------------------------------------------
+    var STR = {
+        en: { game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
+        it: { game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
+        fr: { game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
+        de: { game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
+        es: { game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
+        ja: { game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+    };
+    var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
+    function s(key) {
+        var lang = root.getAttribute('lang') || 'en';
+        return (STR[lang] || STR.en)[key] || STR.en[key];
+    }
+
+    function el(html) {
+        var t = document.createElement('template');
+        t.innerHTML = html.trim();
+        return t.content.firstElementChild;
+    }
+    var ICON = {
+        play: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+        daily: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+        stats: '<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
+        settings: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+        back: platform === 'android'
+            ? '<svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>'
+            : '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
+        more: platform === 'android'
+            ? '<svg viewBox="0 0 24 24" class="fill"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'
+            : '<svg viewBox="0 0 24 24" class="fill"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+        pause: '<svg viewBox="0 0 24 24" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10-6.5z"/></svg>',
+        help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6M12 17.2h.01"/></svg>',
+        haptics: '<svg viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="2"/><path d="M4 8v8M20 8v8"/></svg>',
+        appearance: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+        language: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+        autoCheck: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg>',
+        mistakeLimit: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>',
+        highlightArea: '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+        highlightSame: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 7h7M3.5 17h7"/></svg>',
+        highlightDup: '<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>',
+        autoNotes: '<svg viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/></svg>',
+        timer: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>',
+        sound: '<svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-15 3 15 2-6h3"/></svg>',
+        chevron: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
+    };
+
+    // ------------------------------------------------------------------
+    // Settings opens as a page, not a modal: a modal dialog would make the
+    // tab bar inert. Only #dlg-settings is affected.
+    // ------------------------------------------------------------------
+    var showModal = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () {
+        if (this.id === 'dlg-settings') return this.show();
+        return showModal.apply(this, arguments);
+    };
+
+    function settingsDialog() { return $('#dlg-settings'); }
+    function closeSettings() {
+        var d = settingsDialog();
+        if (d && d.open) d.close();
+    }
+    function routeNow() {
+        return location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+    }
+
+    // ------------------------------------------------------------------
+    // Tab bar
+    // ------------------------------------------------------------------
+    var tabs = [
+        { id: 'home', href: '#/', icon: ICON.play, i18n: 'play' },
+        { id: 'daily', href: '#/daily', icon: ICON.daily, i18n: 'nav-daily' },
+        { id: 'stats', href: '#/stats', icon: ICON.stats, i18n: 'nav-stats' },
+        { id: 'settings', href: null, icon: ICON.settings, i18n: 'settings' },
+    ];
+    var bar = el('<nav class="tabbar" aria-label="Tabs"></nav>');
+    tabs.forEach(function (t) {
+        var item = el(
+            '<button type="button" class="tabbar__item" data-tab="' + t.id + '">' +
+                '<span class="tabbar__icon" aria-hidden="true">' + t.icon + '</span>' +
+                '<span class="tabbar__label" data-i18n="' + t.i18n + '"></span>' +
+            '</button>',
+        );
+        item.addEventListener('click', function () {
+            if (t.id === 'settings') {
+                if (!settingsDialog().open) $('#open-settings').click();
+                syncTabs();
+                return;
+            }
+            closeSettings();
+            if (routeNow() !== t.id) location.hash = t.href;
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            syncTabs();
+        });
+        bar.appendChild(item);
+    });
+    document.body.appendChild(bar);
+
+    function syncTabs() {
+        var current = settingsDialog().open ? 'settings' : routeNow();
+        if (current === 'settings' && window.SudokuNative) {
+            $('#set-haptics').checked = window.SudokuNative.hapticsEnabled();
+        }
+        document.body.classList.toggle('settings-open', current === 'settings');
+        bar.querySelectorAll('.tabbar__item').forEach(function (b) {
+            var on = b.dataset.tab === current;
+            b.classList.toggle('active', on);
+            if (on) b.setAttribute('aria-current', 'page');
+            else b.removeAttribute('aria-current');
+        });
+    }
+    addEventListener('hashchange', function () {
+        closeSettings();
+        syncTabs();
+    });
+    new MutationObserver(syncTabs).observe(settingsDialog(), { attributes: true, attributeFilter: ['open'] });
+
+    // ------------------------------------------------------------------
+    // Home: round "how to play" button, top right
+    // ------------------------------------------------------------------
+    var homeHelp = el('<button type="button" class="glass-btn home__help" data-i18n-label="rules-title">' + ICON.help + '</button>');
+    homeHelp.addEventListener('click', function () { $('#open-rules').click(); });
+    $('#screen-home').prepend(homeHelp);
+
+    // ------------------------------------------------------------------
+    // Play: compact header (back · level + points · pause · more)
+    // ------------------------------------------------------------------
+    var playbar = el(
+        '<header class="playbar">' +
+            '<button type="button" class="glass-btn playbar__back">' + ICON.back + '</button>' +
+            '<div class="playbar__title"><b id="pb-level"></b><small id="pb-score"></small></div>' +
+            '<div class="playbar__end">' +
+                '<button type="button" class="glass-btn playbar__pause" data-i18n-label="pause">' + ICON.pause + '</button>' +
+                '<button type="button" class="glass-btn playbar__more">' + ICON.more + '</button>' +
+            '</div>' +
+        '</header>',
+    );
+    playbar.querySelector('.playbar__back').addEventListener('click', function () {
+        window.dispatchEvent(new Event('pagehide')); // the game saves on pagehide
+        location.hash = '#/';
+    });
+    playbar.querySelector('.playbar__pause').addEventListener('click', function () { $('#pause').click(); });
+    playbar.querySelector('.playbar__more').addEventListener('click', function () { $('#play-new').click(); });
+    // on <body>, not in the screen: the screen's entry animation uses a
+    // transform, which would break position: fixed
+    document.body.appendChild(playbar);
+
+    // mirror the game's HUD into the header
+    function syncPlaybar() {
+        $('#pb-level').textContent = $('#hud-level').textContent;
+        $('#pb-score').textContent = $('#hud-score').textContent + ' pts';
+        playbar.querySelector('.playbar__pause').classList.toggle('is-paused', $('#pause').classList.contains('is-paused'));
+        playbar.querySelector('.playbar__back').setAttribute('aria-label', s('back'));
+        playbar.querySelector('.playbar__more').setAttribute('aria-label', s('more'));
+    }
+    var hudObserver = new MutationObserver(syncPlaybar);
+    ['#hud-level', '#hud-score'].forEach(function (sel) {
+        hudObserver.observe($(sel), { childList: true, characterData: true, subtree: true });
+    });
+    hudObserver.observe($('#pause'), { attributes: true, attributeFilter: ['class'] });
+
+    // ------------------------------------------------------------------
+    // Settings page: section labels + Feel rows (haptics, appearance, language)
+    // ------------------------------------------------------------------
+    var dlg = settingsDialog();
+    // the game closes a dialog when its backdrop (the <dialog> itself) is
+    // tapped; as a full page there is no backdrop, so ignore those taps
+    dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) e.stopImmediatePropagation();
+    }, true);
+    var list = $('#settings-list', dlg);
+    var gameLabel = el('<h3 class="label native-label" data-native="game"></h3>');
+    list.before(gameLabel);
+
+    // icons in front of the game's own toggles (the game rebuilds the list
+    // every time Settings opens)
+    function decorateToggles() {
+        list.querySelectorAll('label.toggle').forEach(function (label) {
+            if (label.querySelector('.native-icon')) return;
+            var key = (label.getAttribute('for') || '').replace(/^set-/, '');
+            if (!ICON[key]) return;
+            label.prepend(el('<span class="native-icon" data-icon="' + key + '">' + ICON[key] + '</span>'));
+        });
+    }
+    new MutationObserver(decorateToggles).observe(list, { childList: true });
+
+    var feel = el(
+        '<div class="native-feel">' +
+            '<h3 class="label native-label" data-native="feel"></h3>' +
+            '<ul class="toggles native-rows">' +
+                '<li><label class="toggle" for="set-haptics">' +
+                    '<span class="native-icon" data-icon="haptics">' + ICON.haptics + '</span>' +
+                    '<span class="toggle__text"><span data-native="haptics"></span><small data-native="hapticsD"></small></span>' +
+                    '<input type="checkbox" id="set-haptics" />' +
+                    '<span class="switch" aria-hidden="true"></span>' +
+                '</label></li>' +
+                '<li><button type="button" class="toggle native-row" id="set-appearance">' +
+                    '<span class="native-icon" data-icon="appearance">' + ICON.appearance + '</span>' +
+                    '<span class="toggle__text"><span data-native="appearance"></span></span>' +
+                    '<span class="native-value" id="appearance-value"></span>' +
+                    '<span class="native-chevron">' + ICON.chevron + '</span>' +
+                '</button></li>' +
+                '<li><label class="toggle native-row" for="set-language">' +
+                    '<span class="native-icon" data-icon="language">' + ICON.language + '</span>' +
+                    '<span class="toggle__text"><span data-native="language"></span></span>' +
+                    '<span class="native-value" id="language-value"></span>' +
+                    '<span class="native-chevron">' + ICON.chevron + '</span>' +
+                    '<select id="set-language" class="native-select"></select>' +
+                '</label></li>' +
+            '</ul>' +
+        '</div>',
+    );
+    list.after(feel);
+
+    var hapticsBox = $('#set-haptics', feel);
+    hapticsBox.addEventListener('change', function () {
+        if (window.SudokuNative) {
+            window.SudokuNative.setHapticsEnabled(hapticsBox.checked);
+            if (hapticsBox.checked) window.SudokuNative.place();
+        }
+    });
+
+    // the game's theme button is hidden in the app; pass it this row's
+    // position so its circular reveal starts where the user tapped
+    $('#set-appearance', feel).addEventListener('click', function (e) {
+        var r = e.currentTarget.getBoundingClientRect();
+        $('#theme-toggle').dispatchEvent(new MouseEvent('click', {
+            bubbles: true,
+            clientX: e.clientX || r.right - 40,
+            clientY: e.clientY || r.top + r.height / 2,
+        }));
+    });
+
+    var select = $('#set-language', feel);
+    Object.keys(LANG_NAMES).forEach(function (code) {
+        var o = document.createElement('option');
+        o.value = code;
+        o.textContent = LANG_NAMES[code];
+        select.appendChild(o);
+    });
+    select.addEventListener('change', function () {
+        var li = $('#lang-menu li[data-lang="' + select.value + '"]');
+        if (li) li.click();
+    });
+
+    function syncSettingsText() {
+        document.querySelectorAll('[data-native]').forEach(function (n) {
+            n.textContent = s(n.getAttribute('data-native'));
+        });
+        var dark = root.getAttribute('data-theme') !== 'light';
+        $('#appearance-value').textContent = s(dark ? 'dark' : 'light');
+        var lang = root.getAttribute('lang') || 'en';
+        select.value = lang;
+        $('#language-value').textContent = LANG_NAMES[lang] || lang;
+        syncPlaybar();
+    }
+    document.addEventListener('langchange', syncSettingsText);
+    new MutationObserver(syncSettingsText).observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+
+    // ------------------------------------------------------------------
+    syncTabs();
+    syncSettingsText();
+})();

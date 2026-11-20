@@ -19,6 +19,7 @@ npm ci
 | `npm run android` | sync + open Android Studio |
 | `npm run ios` | sync + open Xcode (macOS only) |
 | `WEB_DIR=../sudoku-game npm run sync` | build from a local, unpushed web checkout |
+| `PREVIEW=ios npm run build` | app UI in a desktop browser with a fake Capacitor (`python3 -m http.server -d www`); run `npm run build` again before syncing |
 | `npm run assets` | regenerate all icons and splash screens from `web/icons/icon-square.svg` |
 
 Update the game: `git submodule update --remote web && git add web && git commit`.
@@ -27,7 +28,8 @@ Update the game: `git submodule update --remote web && git add web && git commit
 
 - `web/` — the game (submodule, public repo)
 - `native/bridge.js` — storage (Preferences), haptics, pause on background, Android back button, status bar, splash
-- `native/app.css` — app-only CSS (no selection/callout/overscroll), scoped to `html[data-platform="ios|android"]`
+- `native/ui.js` — app-only markup hooks: tab bar, play header, Settings as a page (haptics, appearance, language rows)
+- `native/app.css` — app-only CSS (iOS + Android look, no selection/callout/overscroll), scoped to `html[data-platform="ios|android"]`
 - `scripts/build-web.mjs` — the copy step (no bundler)
 - `android/`, `ios/` — generated native projects (committed)
 - `docs/IOS-TODO.md` — what's needed to build and test on iOS
