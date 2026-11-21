@@ -24,12 +24,12 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
-        it: { hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
-        fr: { hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
-        de: { hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
-        es: { hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
-        ja: { hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+        en: { perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
+        it: { perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
+        fr: { perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
+        de: { perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
+        es: { perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
+        ja: { perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
     };
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
@@ -38,6 +38,22 @@
     }
     function fmt(key, vars) {
         return s(key).replace(/\{(\w+)\}/g, function (_, k) { return vars[k]; });
+    }
+
+    // The game's own translations, read through hidden data-i18n spans
+    // (the game fills every [data-i18n] when the language loads or changes)
+    var GAME_KEYS = ['best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag'];
+    var gameText = document.createElement('div');
+    gameText.hidden = true;
+    GAME_KEYS.forEach(function (k) {
+        var sp = document.createElement('span');
+        sp.setAttribute('data-i18n', k);
+        gameText.appendChild(sp);
+    });
+    document.body.appendChild(gameText);
+    function g(key) {
+        var sp = gameText.querySelector('[data-i18n="' + key + '"]');
+        return (sp && sp.textContent) || key;
     }
 
     function el(html) {
@@ -175,7 +191,7 @@
     // mirror the game's HUD into the header
     function syncPlaybar() {
         $('#pb-level').textContent = $('#hud-level').textContent;
-        $('#pb-score').textContent = $('#hud-score').textContent + ' pts';
+        $('#pb-score').textContent = $('#hud-score').textContent + ' ' + g('points');
         playbar.querySelector('.playbar__pause').classList.toggle('is-paused', $('#pause').classList.contains('is-paused'));
         playbar.querySelector('.playbar__back').setAttribute('aria-label', s('back'));
         playbar.querySelector('.playbar__more').setAttribute('aria-label', s('more'));
@@ -362,6 +378,95 @@
         hintSheet.showModal();
         return true;
     };
+
+    // ------------------------------------------------------------------
+    // Stats as cards: a win-rate ring plus best time / average / best score /
+    // streak. Built from the saved stats each time the game re-renders its
+    // list (which stays in the page, hidden, for the reset button & a11y).
+    // ------------------------------------------------------------------
+    var LEVELS = ['easy', 'medium', 'hard', 'expert', 'master', 'extreme'];
+    function lang() { return root.getAttribute('lang') || 'en'; }
+    function num(n) { return new Intl.NumberFormat(lang()).format(n); }
+    function time(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = String(sec % 60).padStart(2, '0');
+        return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : String(m).padStart(2, '0') + ':' + x;
+    }
+    function esc(t) { var d = document.createElement('span'); d.textContent = t; return d.innerHTML; }
+
+    var statsCards = el('<div class="native-stats"></div>');
+    var statsList = $('#stats-list');
+    statsList.before(statsCards);
+    function renderStatsCards() {
+        var tabsEl = $('#stats-tabs');
+        var tabs = tabsEl ? Array.prototype.slice.call(tabsEl.children) : [];
+        var idx = tabs.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
+        var level = LEVELS[idx < 0 ? 0 : idx];
+        var levelLabel = tabs[idx < 0 ? 0 : idx] ? tabs[idx < 0 ? 0 : idx].textContent : level;
+        var all = {};
+        try { all = JSON.parse(window.SudokuStorage.getItem('sudoku:stats') || '{}'); } catch (e) {}
+        var st = Object.assign({ started: 0, won: 0, perfect: 0, bestTime: 0, totalTime: 0, streak: 0, bestStreak: 0, bestScore: 0 }, all[level] || {});
+        var rate = st.started ? Math.round((st.won / st.started) * 100) : 0;
+        var avg = st.won ? Math.round(st.totalTime / st.won) : 0;
+        statsCards.innerHTML =
+            '<div class="ns-card ns-rate" style="--p:' + rate + '">' +
+                '<div class="ns-ring"><span>' + rate + '%</span></div>' +
+                '<div><p class="ns-label">' + esc(g('win-rate')) + '</p>' +
+                '<p class="ns-big">' + esc(fmt('nOfM', { n: num(st.won), m: num(st.started) })) + '</p>' +
+                '<p class="ns-sub">' + esc(g('games-won')) + ' · ' + esc(levelLabel) + '</p></div>' +
+            '</div>' +
+            '<div class="ns-card"><p class="ns-label">' + esc(g('best-time')) + '</p><p class="ns-val">' + (st.bestTime ? time(st.bestTime) : '—') + '</p></div>' +
+            '<div class="ns-card"><p class="ns-label">' + esc(g('avg-time')) + '</p><p class="ns-val">' + (avg ? time(avg) : '—') + '</p></div>' +
+            '<div class="ns-card ns-score"><p class="ns-label">' + esc(g('best-score')) + '</p><p class="ns-val">' + num(st.bestScore) + '</p>' +
+                '<p class="ns-sub">' + esc(fmt('perfectN', { n: num(st.perfect) })) + '</p></div>' +
+            '<div class="ns-card ns-streak"><p class="ns-label">' + esc(g('cur-streak')) + '</p><p class="ns-val">' + num(st.streak) +
+                (st.streak ? ' <span class="ns-flame" aria-hidden="true">🔥</span>' : '') + '</p>' +
+                '<p class="ns-sub">' + esc(g('best')) + ' ' + num(st.bestStreak) + '</p></div>';
+    }
+    new MutationObserver(renderStatsCards).observe(statsList, { childList: true });
+
+    // ------------------------------------------------------------------
+    // Daily: "Today's puzzle" hero card on top (CSS reorders the page);
+    // its small title line follows the selected day
+    // ------------------------------------------------------------------
+    var dayCard = $('#day-card');
+    var dayTitle = el('<p class="day-card__hero" data-native="todayPuzzle"></p>');
+    $('#day-level').before(dayTitle);
+    function syncDayCard() {
+        // only "Today's puzzle" when today is selected; otherwise the date line is enough
+        var sel = document.querySelector('#cal-grid .day.sel');
+        dayCard.classList.toggle('is-today', !!(sel && sel.classList.contains('today')));
+    }
+    new MutationObserver(syncDayCard).observe($('#cal-grid'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+
+    // ------------------------------------------------------------------
+    // Win: full-screen result with the solved board on top and the title
+    // split into two lines (the second in the accent colour)
+    // ------------------------------------------------------------------
+    var win = $('#dlg-win');
+    var mini = el('<div class="win-board" aria-hidden="true"></div>');
+    win.prepend(mini);
+    var winTitle = $('.result__title', win);
+    function onWinOpen() {
+        if (!win.open) return;
+        var cells = document.querySelectorAll('#board .cell');
+        var html = '';
+        cells.forEach(function (c) {
+            html += '<i class="' + (c.classList.contains('given') ? 'g' : '') + '">' + esc(c.textContent.trim().charAt(0)) + '</i>';
+        });
+        mini.innerHTML = html;
+        // "Well done!" → "Well" / "done!"
+        var words = winTitle.textContent.trim().split(/\s+/);
+        if (words.length > 1 && !winTitle.querySelector('span')) {
+            var last = words.pop();
+            winTitle.innerHTML = '<span>' + esc(words.join(' ')) + '</span><span class="accent">' + esc(last) + '</span>';
+        }
+        // the level for the tag line ("Solved · Hard")
+        win.querySelector('.tag').setAttribute('data-level', $('#hud-level').textContent);
+    }
+    new MutationObserver(onWinOpen).observe(win, { attributes: true, attributeFilter: ['open'] });
+    // (on a language change the game rewrites the title as plain text; it is
+    // split again the next time the dialog opens)
 
     // ------------------------------------------------------------------
     // Export / import

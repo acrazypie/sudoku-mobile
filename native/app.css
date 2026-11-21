@@ -756,3 +756,201 @@ html[data-platform] .cell.hint-target {
 /* keep the board readable behind the sheet so the highlighted cell shows */
 html[data-platform] .native-hint::backdrop { background: rgba(0, 0, 0, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-platform] .hint__title:focus { outline: none; }
+
+/* ═══ 8. STATS CARDS (native/ui.js) ══════════════════════════════════ */
+
+.native-stats { display: none; }
+html[data-platform] .native-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 1rem 0 1.4rem;
+}
+/* the game's list stays in the page (it's what the cards observe) */
+html[data-platform] #stats-list { display: none; }
+.ns-card {
+    padding: 14px 16px 16px;
+    border-radius: 20px;
+    background: var(--group-bg, var(--m3-container-high));
+    animation: up 0.5s var(--ease) both;
+}
+.ns-card:nth-child(2) { animation-delay: 40ms; }
+.ns-card:nth-child(3) { animation-delay: 80ms; }
+.ns-card:nth-child(4) { animation-delay: 120ms; }
+.ns-card:nth-child(5) { animation-delay: 160ms; }
+.ns-rate { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 18px; }
+.ns-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line-hi) 0);
+}
+.ns-ring::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: var(--group-bg, var(--m3-container-high));
+}
+.ns-ring span { position: relative; font-family: var(--syne); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+.ns-label { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); line-height: 1.35; }
+.ns-big { font-family: var(--syne); font-weight: 700; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0.25rem 0 0.15rem; }
+.ns-val { font-family: var(--syne); font-weight: 700; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.02em; margin-top: 0.55rem; font-variant-numeric: tabular-nums; }
+.ns-sub { font-size: 0.66rem; color: var(--mid); line-height: 1.4; margin-top: 0.2rem; }
+.ns-flame { font-size: 1.2rem; }
+html[data-platform="ios"] .ns-score .ns-val { color: var(--accent); }
+html[data-platform="android"] .ns-card { border-radius: 24px; }
+html[data-platform="android"] .ns-score { background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+html[data-platform="android"] .ns-streak { background: var(--m3-tertiary-container); }
+html[data-platform="android"] .ns-score .ns-label,
+html[data-platform="android"] .ns-score .ns-sub,
+html[data-platform="android"] .ns-streak .ns-label,
+html[data-platform="android"] .ns-streak .ns-sub { color: inherit; opacity: 0.7; }
+
+/* ═══ 9. DAILY: today's puzzle on top ════════════════════════════════ */
+
+.day-card__hero { display: none; }
+html[data-platform] .daily { display: flex; flex-direction: column; gap: 1.2rem; }
+html[data-platform] .daily__side { display: contents; }
+html[data-platform] .day-card { order: -1; position: relative; overflow: hidden; }
+html[data-platform] .daily__side > .label,
+html[data-platform] .daily__side > .trophies { order: 1; }
+html[data-platform] .daily__side > .label { margin: 0.4rem 0 -0.6rem; }
+html[data-platform] .day-card .label { position: relative; color: inherit; opacity: 0.7; }
+html[data-platform] .day-card.is-today .day-card__hero {
+    display: block;
+    position: relative;
+    font-family: var(--syne);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0.2rem 0 0.3rem;
+}
+html[data-platform] .day-card.is-today .day-card__level {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+}
+html[data-platform] .day-card__level,
+html[data-platform] .day-card__status { position: relative; }
+html[data-platform] .day-card__status { color: inherit; opacity: 0.75; font-size: 0.8rem; }
+html[data-platform] #day-play { position: relative; width: 100%; min-height: 52px; margin-top: 1rem; font-family: var(--sys); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+html[data-platform="ios"] .day-card { border-radius: 22px; padding: 1.2rem 1.2rem 1.1rem; }
+html[data-platform="android"] .day-card { padding: 1.3rem 1.3rem 1.2rem; }
+html[data-platform="android"] #day-play { width: auto; padding: 0 2rem; }
+/* M3 expressive: a soft shape in the corner of the hero card */
+html[data-platform="android"] .day-card::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    border-radius: 42% 58% 55% 45%;
+    background: var(--accent);
+    opacity: 0.16;
+}
+
+/* ═══ 10. WIN: full-screen result ════════════════════════════════════ */
+
+.win-board { display: none; }
+html[data-platform] #dlg-win[open] {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: calc(var(--st) + 1rem) var(--pad) calc(var(--sb) + 1rem);
+    border: 0;
+    border-radius: 0;
+    text-align: left;
+    background: var(--bg);
+    overflow-y: auto;
+    animation: fade-in 0.35s ease;
+}
+html[data-platform] #dlg-win.closing { animation: fade-out 0.2s ease forwards; }
+html[data-platform] #dlg-win::backdrop { background: var(--bg); }
+html[data-platform] .win-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    flex: none;
+    width: min(62%, 250px);
+    margin: 0.4rem auto 1.4rem;
+    border: 1.5px solid var(--line-box);
+    border-radius: 6px;
+    overflow: hidden;
+    animation: pop-in 0.6s var(--spring) both;
+}
+.win-board i {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font-style: normal;
+    font-family: var(--syne);
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: var(--accent);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.win-board i.g { color: var(--text); }
+.win-board i:nth-child(9n) { border-right: 0; }
+.win-board i:nth-child(9n + 3),
+.win-board i:nth-child(9n + 6) { border-right-color: var(--line-box); }
+.win-board i:nth-child(n + 19):nth-child(-n + 27),
+.win-board i:nth-child(n + 46):nth-child(-n + 54) { border-bottom-color: var(--line-box); }
+.win-board i:nth-child(n + 73) { border-bottom: 0; }
+html[data-platform] #dlg-win .burst { top: 18%; }
+html[data-platform] #dlg-win .tag::after { content: " · " attr(data-level); }
+html[data-platform] #dlg-win .result__title {
+    font-size: clamp(3.2rem, 16vw, 4.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin: 0.2rem 0 1.1rem;
+}
+html[data-platform] #dlg-win .result__title span { display: block; }
+html[data-platform] #dlg-win .result__title .accent { color: var(--accent); }
+html[data-platform] #dlg-win .score-big { font-size: 2.6rem; text-align: left; }
+html[data-platform] #dlg-win .result__badge { align-self: flex-start; }
+html[data-platform] #win-list { counter-reset: w; margin: 0.8rem 0 1rem; }
+html[data-platform] #win-list li {
+    counter-increment: w;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
+    align-items: baseline;
+    min-height: 50px;
+}
+html[data-platform] #win-list li::before { content: "0" counter(w); font-size: 0.66rem; letter-spacing: 0.1em; color: var(--dim); }
+html[data-platform] #win-list b { font-size: 1.25rem; }
+html[data-platform] #dlg-win .actions--stack {
+    flex-direction: row;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+html[data-platform] #dlg-win .actions .btn { min-height: 54px; font-family: var(--sys); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+html[data-platform] #win-home { order: -1; flex: 1; width: auto; }
+html[data-platform] #win-next { flex: 2; width: auto; }
+html[data-platform="ios"] #win-home { border: 0; background: var(--line-hi); }
+html[data-platform="android"] #win-home { border: 0; background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+html[data-platform] .day-card #day-date { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; }
+/* win: buttons stay pinned at the bottom while the result scrolls */
+html[data-platform] #dlg-win .actions--stack {
+    position: sticky;
+    bottom: calc(-1 * (var(--sb) + 1rem));
+    margin-bottom: calc(-1 * (var(--sb) + 1rem));
+    padding: 1rem 0 calc(var(--sb) + 1rem);
+    background: linear-gradient(transparent, var(--bg) 1rem);
+}
+/* touch: no focus ring on the button the dialog focuses when it opens */
+html[data-platform] #dlg-win .btn:focus-visible { outline: none; }
