@@ -686,3 +686,73 @@ html[data-platform="ios"] .sheet:not(.sheet--center) { border-radius: 26px 26px 
 html[data-platform="android"] .sheet:not(.sheet--center) { border-radius: 28px 28px 0 0; }
 html[data-platform="android"] .sheet:not(.sheet--center):not(#dlg-settings)::before { width: 32px; height: 4px; background: var(--m3-outline); opacity: 0.5; }
 html[data-platform] .sheet--center { border: 0; border-radius: 28px; background: var(--group-bg, var(--m3-container-high)); }
+
+/* ═══ 7. HINT SHEET (native/ui.js) ═══════════════════════════════════ */
+
+html[data-platform] .native-hint { position: fixed; text-align: left; }
+html[data-platform] .native-hint .tag { margin: 0 0 0.3rem; color: var(--gold); }
+.hint__title {
+    font-family: var(--syne);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    padding-right: 2.5rem;
+}
+.hint__where { margin: 0.35rem 0 0.7rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+.hint__text { font-family: var(--sys); font-size: 0.98rem; line-height: 1.5; color: var(--text); opacity: 0.85; margin-bottom: 1.3rem; }
+.hint__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.hint__actions .btn { min-height: 52px; font-family: var(--sys); font-size: 1rem; font-weight: 600; letter-spacing: 0; padding: 0 1rem; }
+.hint__show[hidden] + .hint__place { grid-column: 1 / -1; }
+.hint__close {
+    position: absolute;
+    top: 1.4rem;
+    right: var(--pad);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--mid);
+    background: var(--line);
+}
+.hint__icon { display: none; }
+html[data-platform="ios"] .hint__show { border: 0; background: var(--line-hi); }
+
+html[data-platform="android"] .hint__close { display: none; }
+html[data-platform="android"] .native-hint { display: none; }
+html[data-platform="android"] .native-hint[open] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+}
+html[data-platform="android"] .native-hint::before,
+html[data-platform="android"] .native-hint .hint__where,
+html[data-platform="android"] .native-hint .hint__text,
+html[data-platform="android"] .native-hint .hint__actions { grid-column: 1 / -1; }
+html[data-platform="android"] .hint__icon {
+    display: grid;
+    place-items: center;
+    grid-row: 2 / 4;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--m3-tertiary-container);
+    color: var(--text);
+}
+html[data-platform="android"] .hint__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html[data-platform="android"] .native-hint .tag { align-self: end; }
+html[data-platform="android"] .hint__title { align-self: start; font-size: 1.6rem; padding-right: 0; }
+html[data-platform="android"] .hint__where { margin-top: 0.8rem; }
+
+/* the cell the hint is about */
+html[data-platform] .cell.hint-target {
+    position: relative;
+    z-index: 2;
+    box-shadow: inset 0 0 0 2.5px var(--gold);
+    background-color: var(--accent-lo);
+}
+/* keep the board readable behind the sheet so the highlighted cell shows */
+html[data-platform] .native-hint::backdrop { background: rgba(0, 0, 0, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-platform] .hint__title:focus { outline: none; }

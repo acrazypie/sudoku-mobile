@@ -24,17 +24,20 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
-        it: { dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
-        fr: { dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
-        de: { dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
-        es: { dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
-        ja: { dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+        en: { hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
+        it: { hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
+        fr: { hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
+        de: { hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
+        es: { hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
+        ja: { hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
     };
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
         var lang = root.getAttribute('lang') || 'en';
         return (STR[lang] || STR.en)[key] || STR.en[key];
+    }
+    function fmt(key, vars) {
+        return s(key).replace(/\{(\w+)\}/g, function (_, k) { return vars[k]; });
     }
 
     function el(html) {
@@ -280,6 +283,85 @@
     }
     document.addEventListener('langchange', syncSettingsText);
     new MutationObserver(syncSettingsText).observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+
+    // ------------------------------------------------------------------
+    // Hint sheet. The game calls SudokuNative.hint(info, actions) after it has
+    // used up the hint; returning true means "the app shows it". The player
+    // can then show the cell or place the number. info = { cell, digit,
+    // kind, text, left, total }, kind = wrong | naked | hidden-row |
+    // hidden-col | hidden-box | advanced | reveal
+    // ------------------------------------------------------------------
+    var hintSheet = el(
+        '<dialog class="sheet native-hint" aria-labelledby="hint-title">' +
+            '<span class="hint__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7V16h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/></svg></span>' +
+            '<p class="tag hint__count"></p>' +
+            '<h2 class="hint__title" id="hint-title" tabindex="-1" autofocus></h2>' +
+            '<p class="hint__where"></p>' +
+            '<p class="hint__text"></p>' +
+            '<div class="hint__actions">' +
+                '<button type="button" class="btn btn--ghost hint__show"></button>' +
+                '<button type="button" class="btn hint__place"></button>' +
+            '</div>' +
+            '<button type="button" class="hint__close" data-i18n-label="close">×</button>' +
+        '</dialog>',
+    );
+    document.body.appendChild(hintSheet);
+    var hintTarget = null;
+    var hintActions = null;
+
+    function cleanupHint() {
+        if (hintTarget) hintTarget.classList.remove('hint-target');
+        hintTarget = null;
+        hintActions = null;
+    }
+    function closeHint() {
+        if (!hintSheet.open) return;
+        hintSheet.classList.add('closing');
+        setTimeout(function () {
+            hintSheet.classList.remove('closing');
+            hintSheet.close();
+            cleanupHint();
+        }, 220);
+    }
+    hintSheet.addEventListener('close', cleanupHint);
+    hintSheet.addEventListener('cancel', function (e) {
+        e.preventDefault(); // Esc / Android back: animate out instead
+        closeHint();
+    });
+    hintSheet.addEventListener('click', function (e) {
+        if (e.target === hintSheet) closeHint(); // tap on the backdrop
+    });
+    $('.hint__close', hintSheet).addEventListener('click', closeHint);
+    $('.hint__show', hintSheet).addEventListener('click', function () {
+        if (hintActions) hintActions.show();
+        closeHint();
+    });
+    $('.hint__place', hintSheet).addEventListener('click', function () {
+        var a = hintActions;
+        closeHint();
+        if (a) setTimeout(a.place, 120); // let the sheet start sliding away first
+    });
+
+    window.SudokuNative.hint = function (info, actions) {
+        var title = info.kind.indexOf('hidden') === 0 ? 'hintT_hidden' : 'hintT_' + info.kind;
+        $('.hint__count', hintSheet).textContent = fmt('hintOf', { a: info.total - info.left, b: info.total });
+        $('.hint__title', hintSheet).textContent = s(title);
+        $('.hint__where', hintSheet).textContent = fmt('hintWhere', {
+            r: Math.floor(info.cell / 9) + 1,
+            c: (info.cell % 9) + 1,
+        });
+        $('.hint__text', hintSheet).textContent = info.text;
+        $('.hint__show', hintSheet).textContent = s('hintShow');
+        $('.hint__show', hintSheet).hidden = info.kind === 'reveal';
+        $('.hint__place', hintSheet).textContent = fmt('hintPlace', { n: info.digit });
+        hintSheet.dataset.kind = info.kind;
+
+        hintActions = actions;
+        hintTarget = $('#board .cell[data-i="' + info.cell + '"]');
+        if (hintTarget) hintTarget.classList.add('hint-target');
+        hintSheet.showModal();
+        return true;
+    };
 
     // ------------------------------------------------------------------
     // Export / import
