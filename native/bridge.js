@@ -141,6 +141,10 @@
         place: function () {
             haptic(function (h) { return h.impact({ style: 'LIGHT' }); });
         },
+        // long-press on a number locks it (sudoku-game)
+        lock: function () {
+            haptic(function (h) { return h.impact({ style: 'MEDIUM' }); });
+        },
         line: function () {
             haptic(function (h) { return h.impact({ style: 'MEDIUM' }); });
         },
