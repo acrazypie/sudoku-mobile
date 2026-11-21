@@ -15,6 +15,8 @@ project is developed on Linux.
 
 The Simulator does **not** need a paid account.
 
+No Mac? See `docs/IOS-XTOOL.md`: xtool can build, sign and install the app on a real iPhone from Linux (no Simulator).
+
 ## Steps on the Mac
 
 ```bash
