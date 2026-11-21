@@ -971,3 +971,9 @@ html[data-platform] .ns-chart { grid-column: 1 / -1; padding: 16px; }
 .ns-bars i.last { opacity: 1; }
 .ns-bars i.lost { background: var(--warn); opacity: 0.8; }
 @keyframes bar-up { from { transform: scaleY(0); } }
+
+/* settings: Ko-fi link */
+html[data-platform="ios"] .native-icon[data-icon="kofi"] { background: #ff5e5b; }
+html[data-platform] .native-external svg { width: 16px; height: 16px; }
+html[data-platform="android"] .native-support .native-chevron { display: grid; }
+html[data-platform] #set-kofi { color: inherit; text-decoration: none; }
