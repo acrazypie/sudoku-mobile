@@ -24,12 +24,12 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
-        it: { perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
-        fr: { perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
-        de: { perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
-        es: { perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
-        ja: { perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+        en: { thisMonth: "{t} this month", last10: "Last 10 games", cleanSolve: "Clean solve.", perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
+        it: { thisMonth: "{t} questo mese", last10: "Ultime 10 partite", cleanSolve: "Senza errori.", perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
+        fr: { thisMonth: "{t} ce mois-ci", last10: "10 dernières parties", cleanSolve: "Sans faute.", perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
+        de: { thisMonth: "{t} diesen Monat", last10: "Letzte 10 Spiele", cleanSolve: "Fehlerfrei.", perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
+        es: { thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
+        ja: { thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
     };
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
@@ -42,7 +42,7 @@
 
     // The game's own translations, read through hidden data-i18n spans
     // (the game fills every [data-i18n] when the language loads or changes)
-    var GAME_KEYS = ['best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag'];
+    var GAME_KEYS = ['not-played', 'win-title', 'best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag'];
     var gameText = document.createElement('div');
     gameText.hidden = true;
     GAME_KEYS.forEach(function (k) {
@@ -408,6 +408,32 @@
         var st = Object.assign({ started: 0, won: 0, perfect: 0, bestTime: 0, totalTime: 0, streak: 0, bestStreak: 0, bestScore: 0 }, all[level] || {});
         var rate = st.started ? Math.round((st.won / st.started) * 100) : 0;
         var avg = st.won ? Math.round(st.totalTime / st.won) : 0;
+
+        // recent games of this level (sudoku:history, newest last)
+        var hist = [];
+        try { hist = JSON.parse(window.SudokuStorage.getItem('sudoku:history') || '[]'); } catch (e) {}
+        if (!Array.isArray(hist)) hist = [];
+        var mine = hist.filter(function (h) { return h && h.lv === level; });
+        var bestDate = st.bestDate
+            ? new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short' }).format(new Date(st.bestDate + 'T12:00:00'))
+            : '';
+        // this month's average win time vs the all-time average
+        var month = new Date().toISOString().slice(0, 7);
+        var monthWins = mine.filter(function (h) { return h.r === 'won' && String(h.d).slice(0, 7) === month; });
+        var monthSub = '';
+        if (avg && monthWins.length) {
+            var mAvg = Math.round(monthWins.reduce(function (a, h) { return a + h.t; }, 0) / monthWins.length);
+            var diff = mAvg - avg;
+            monthSub = fmt('thisMonth', { t: (diff < 0 ? '−' : '+') + time(Math.abs(diff)).replace(/^0(\d:)/, '$1') });
+        }
+        var last = mine.slice(-10);
+        var maxT = last.reduce(function (a, h) { return Math.max(a, h.t || 0); }, 1);
+        var bars = last.map(function (h, k) {
+            var won = h.r === 'won';
+            var pct = won ? Math.max(14, Math.round((h.t / maxT) * 100)) : 10;
+            return '<i class="' + (won ? 'won' : 'lost') + (k === last.length - 1 ? ' last' : '') + '" style="--h:' + pct + '%" title="' +
+                esc(time(h.t) + ' · ' + h.d) + '"></i>';
+        }).join('');
         statsCards.innerHTML =
             '<div class="ns-card ns-rate" style="--p:' + rate + '">' +
                 '<div class="ns-ring"><span>' + rate + '%</span></div>' +
@@ -415,13 +441,19 @@
                 '<p class="ns-big">' + esc(fmt('nOfM', { n: num(st.won), m: num(st.started) })) + '</p>' +
                 '<p class="ns-sub">' + esc(g('games-won')) + ' · ' + esc(levelLabel) + '</p></div>' +
             '</div>' +
-            '<div class="ns-card"><p class="ns-label">' + esc(g('best-time')) + '</p><p class="ns-val">' + (st.bestTime ? time(st.bestTime) : '—') + '</p></div>' +
-            '<div class="ns-card"><p class="ns-label">' + esc(g('avg-time')) + '</p><p class="ns-val">' + (avg ? time(avg) : '—') + '</p></div>' +
+            '<div class="ns-card"><p class="ns-label">' + esc(g('best-time')) + '</p><p class="ns-val">' + (st.bestTime ? time(st.bestTime) : '—') + '</p>' +
+                (bestDate ? '<p class="ns-sub">' + esc(bestDate) + '</p>' : '') + '</div>' +
+            '<div class="ns-card"><p class="ns-label">' + esc(g('avg-time')) + '</p><p class="ns-val">' + (avg ? time(avg) : '—') + '</p>' +
+                (monthSub ? '<p class="ns-sub">' + esc(monthSub) + '</p>' : '') + '</div>' +
             '<div class="ns-card ns-score"><p class="ns-label">' + esc(g('best-score')) + '</p><p class="ns-val">' + num(st.bestScore) + '</p>' +
                 '<p class="ns-sub">' + esc(fmt('perfectN', { n: num(st.perfect) })) + '</p></div>' +
             '<div class="ns-card ns-streak"><p class="ns-label">' + esc(g('cur-streak')) + '</p><p class="ns-val">' + num(st.streak) +
                 (st.streak ? ' <span class="ns-flame" aria-hidden="true">🔥</span>' : '') + '</p>' +
-                '<p class="ns-sub">' + esc(g('best')) + ' ' + num(st.bestStreak) + '</p></div>';
+                '<p class="ns-sub">' + esc(g('best')) + ' ' + num(st.bestStreak) + '</p></div>' +
+            '<p class="label ns-chart-label">' + esc(s('last10')) + '</p>' +
+            '<div class="ns-card ns-chart">' +
+                (last.length ? '<div class="ns-bars">' + bars + '</div>' : '<p class="ns-sub">' + esc(g('not-played')) + '</p>') +
+            '</div>';
     }
     new MutationObserver(renderStatsCards).observe(statsList, { childList: true });
 
@@ -455,9 +487,14 @@
             html += '<i class="' + (c.classList.contains('given') ? 'g' : '') + '">' + esc(c.textContent.trim().charAt(0)) + '</i>';
         });
         mini.innerHTML = html;
+        // no mistakes → "Clean solve." instead of the game's "Well done!"
+        var lastGame = null;
+        try { var hh = JSON.parse(window.SudokuStorage.getItem('sudoku:history') || '[]'); lastGame = hh[hh.length - 1]; } catch (e) {}
+        var clean = !!(lastGame && lastGame.r === 'won' && lastGame.m === 0);
+        winTitle.textContent = clean ? s('cleanSolve') : g('win-title');
         // "Well done!" → "Well" / "done!"
         var words = winTitle.textContent.trim().split(/\s+/);
-        if (words.length > 1 && !winTitle.querySelector('span')) {
+        if (words.length > 1) {
             var last = words.pop();
             winTitle.innerHTML = '<span>' + esc(words.join(' ')) + '</span><span class="accent">' + esc(last) + '</span>';
         }
