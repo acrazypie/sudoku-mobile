@@ -33,6 +33,15 @@ Update the game: `git submodule update --remote web && git add web && git commit
 - `scripts/build-web.mjs` — the copy step (no bundler)
 - `android/`, `ios/` — generated native projects (committed)
 - `docs/IOS-TODO.md` — what's needed to build and test on iOS
+- `.github/workflows/` — `build.yml` (debug APK + iOS Simulator build), `release.yml` (signed APK/AAB on a `v*` tag)
+
+## Releasing Android
+
+1. Bump `versionCode` / `versionName` in `android/app/build.gradle`.
+2. Commit, then `git tag v1.2 && git push origin main v1.2`.
+3. The Release workflow signs with the upload key (repo secrets), checks that the version matches the tag, and publishes `sudoku-v1.2` with the APK, the AAB and checksums. Upload the AAB to Play Console (Play App Signing).
+
+Local signed build: copy `android/keystore.properties.example` to `android/keystore.properties` (git-ignored), fill in the password, then `cd android && ./gradlew assembleRelease bundleRelease`.
 
 ## Android without Android Studio
 
