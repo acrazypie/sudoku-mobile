@@ -33,6 +33,7 @@ Update the game: `git submodule update --remote web && git add web && git commit
 - `scripts/build-web.mjs` — the copy step (no bundler)
 - `android/`, `ios/` — generated native projects (committed)
 - `docs/IOS-TODO.md` — what's needed to build and test on iOS
+- `docs/PLAY-CONSOLE.md` — publishing on Google Play
 - `.github/workflows/` — `build.yml` (debug APK + iOS Simulator build), `release.yml` (signed APK/AAB on a `v*` tag)
 
 ## Releasing Android

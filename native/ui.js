@@ -24,12 +24,12 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { kofi: "Support on Ko-fi", thisMonth: "{t} this month", last10: "Last 10 games", cleanSolve: "Clean solve.", perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More' },
-        it: { kofi: "Sostienimi su Ko-fi", thisMonth: "{t} questo mese", last10: "Ultime 10 partite", cleanSolve: "Senza errori.", perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro' },
-        fr: { kofi: "Me soutenir sur Ko-fi", thisMonth: "{t} ce mois-ci", last10: "10 dernières parties", cleanSolve: "Sans faute.", perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus' },
-        de: { kofi: "Auf Ko-fi unterstützen", thisMonth: "{t} diesen Monat", last10: "Letzte 10 Spiele", cleanSolve: "Fehlerfrei.", perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr' },
-        es: { kofi: "Apóyame en Ko-fi", thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más' },
-        ja: { kofi: "Ko-fiで応援する", thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他' },
+        en: { kofi: "Support on Ko-fi", thisMonth: "{t} this month", last10: "Last 10 games", cleanSolve: "Clean solve.", perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More', kofiAskTitle: 'Enjoying Sudoku?', kofiAskText: "It's free, with no ads and no tracking. If you'd like to support it, you can buy me a coffee on Ko-fi.", kofiNever: "Don't show this again", notNow: 'Not now' },
+        it: { kofi: "Sostienimi su Ko-fi", thisMonth: "{t} questo mese", last10: "Ultime 10 partite", cleanSolve: "Senza errori.", perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro', kofiAskTitle: 'Ti piace Sudoku?', kofiAskText: 'È gratis, senza pubblicità e senza tracciamento. Se vuoi sostenerlo, puoi offrirmi un caffè su Ko-fi.', kofiNever: 'Non mostrare più', notNow: 'Non ora' },
+        fr: { kofi: "Me soutenir sur Ko-fi", thisMonth: "{t} ce mois-ci", last10: "10 dernières parties", cleanSolve: "Sans faute.", perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus', kofiAskTitle: 'Tu aimes Sudoku ?', kofiAskText: "Il est gratuit, sans pub ni pistage. Si tu veux le soutenir, tu peux m'offrir un café sur Ko-fi.", kofiNever: 'Ne plus afficher', notNow: 'Plus tard' },
+        de: { kofi: "Auf Ko-fi unterstützen", thisMonth: "{t} diesen Monat", last10: "Letzte 10 Spiele", cleanSolve: "Fehlerfrei.", perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr', kofiAskTitle: 'Gefällt dir Sudoku?', kofiAskText: 'Es ist kostenlos, ohne Werbung und ohne Tracking. Wenn du es unterstützen möchtest, kannst du mir auf Ko-fi einen Kaffee spendieren.', kofiNever: 'Nicht mehr anzeigen', notNow: 'Später' },
+        es: { kofi: "Apóyame en Ko-fi", thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más', kofiAskTitle: '¿Te gusta Sudoku?', kofiAskText: 'Es gratis, sin anuncios ni rastreo. Si quieres apoyarlo, puedes invitarme a un café en Ko-fi.', kofiNever: 'No volver a mostrar', notNow: 'Ahora no' },
+        ja: { kofi: "Ko-fiで応援する", thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他', kofiAskTitle: 'Sudokuを楽しんでいますか？', kofiAskText: '無料で、広告もトラッキングもありません。応援していただけるなら、Ko-fiでコーヒーをおごってください。', kofiNever: '今後表示しない', notNow: 'あとで' },
     };
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
@@ -527,6 +527,74 @@
         win.querySelector('.tag').setAttribute('data-level', $('#hud-level').textContent);
     }
     new MutationObserver(onWinOpen).observe(win, { attributes: true, attributeFilter: ['open'] });
+
+    // ------------------------------------------------------------------
+    // Ko-fi: now and then, after leaving a win, a sheet asks for support.
+    // Only after 3+ wins, at most once every 3 days, 1 chance in 4, and
+    // never again once "Don't show this again" is ticked.
+    // ------------------------------------------------------------------
+    var KOFI_URL = 'https://ko-fi.com/egenesio';
+    var KOFI_NEVER = 'native:kofi-never';
+    var KOFI_LAST = 'native:kofi-last';
+    var kofiSheet = el(
+        '<dialog class="sheet native-hint native-kofi" aria-labelledby="kofi-title">' +
+            '<span class="hint__icon" aria-hidden="true">' + ICON.kofi + '</span>' +
+            '<p class="tag">Ko-fi</p>' +
+            '<h2 class="hint__title" id="kofi-title" tabindex="-1" autofocus data-native="kofiAskTitle"></h2>' +
+            '<p class="hint__text" data-native="kofiAskText"></p>' +
+            '<label class="kofi__never"><input type="checkbox" /><span data-native="kofiNever"></span></label>' +
+            '<div class="hint__actions">' +
+                '<button type="button" class="btn btn--ghost kofi__later" data-native="notNow"></button>' +
+                '<button type="button" class="btn kofi__go" data-native="kofi"></button>' +
+            '</div>' +
+            '<button type="button" class="hint__close" data-i18n-label="close">×</button>' +
+        '</dialog>',
+    );
+    document.body.appendChild(kofiSheet);
+    var kofiNever = $('.kofi__never input', kofiSheet);
+    function kofiStore() { return window.SudokuStorage || window.localStorage; }
+    function closeKofi() {
+        if (!kofiSheet.open) return;
+        if (kofiNever.checked) kofiStore().setItem(KOFI_NEVER, '1');
+        kofiSheet.classList.add('closing');
+        setTimeout(function () {
+            kofiSheet.classList.remove('closing');
+            kofiSheet.close();
+        }, 220);
+    }
+    function showKofi() {
+        kofiSheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
+        kofiNever.checked = false;
+        kofiStore().setItem(KOFI_LAST, String(Date.now()));
+        kofiSheet.showModal();
+    }
+    function maybeKofi() {
+        var st = kofiStore();
+        if (st.getItem(KOFI_NEVER) === '1') return;
+        if (Date.now() - (+st.getItem(KOFI_LAST) || 0) < 3 * 864e5) return;
+        var wins = 0;
+        try { JSON.parse(st.getItem('sudoku:history') || '[]').forEach(function (h) { if (h.r === 'won') wins++; }); } catch (e) {}
+        if (wins < 3 || Math.random() >= 0.25) return;
+        setTimeout(function () {
+            if (!document.querySelector('dialog[open]')) showKofi();
+        }, 700);
+    }
+    window.__showKofi = showKofi; // for testing from devtools
+    kofiSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeKofi(); });
+    kofiSheet.addEventListener('click', function (e) { if (e.target === kofiSheet) closeKofi(); });
+    $('.hint__close', kofiSheet).addEventListener('click', closeKofi);
+    $('.kofi__later', kofiSheet).addEventListener('click', closeKofi);
+    $('.kofi__go', kofiSheet).addEventListener('click', function () {
+        closeKofi();
+        var Browser = Cap.Plugins.Browser;
+        if (Browser) Browser.open({ url: KOFI_URL }).catch(function () { location.href = KOFI_URL; });
+        else location.href = KOFI_URL;
+    });
+    var winWasOpen = false;
+    new MutationObserver(function () {
+        if (winWasOpen && !win.open) maybeKofi();
+        winWasOpen = win.open;
+    }).observe(win, { attributes: true, attributeFilter: ['open'] });
     // (on a language change the game rewrites the title as plain text; it is
     // split again the next time the dialog opens)
 
