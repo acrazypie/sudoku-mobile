@@ -51,6 +51,53 @@ Everything is stored on your device. Nothing is collected or sent anywhere. Expo
 Free, with no ads. If you enjoy it, you can support development on Ko-fi.
 ```
 
+## Italiano (it-IT)
+
+Play Console → Main store listing → Manage translations → add Italian (it-IT). Graphics: `it/`.
+
+Short description (80 max):
+
+```
+Sudoku pulito e offline: sei livelli, un puzzle al giorno e aiuti che spiegano.
+```
+
+Full description (4000 max):
+
+```
+Un Sudoku calmo e curato, che rispetta il tuo tempo. Niente pubblicità, niente account, niente tracciamento: solo puzzle.
+
+SEI LIVELLI
+Da Facile a Estremo. Ogni puzzle ha una sola soluzione e si risolve con la logica, senza tirare a indovinare.
+
+AIUTI CHE INSEGNANO
+Bloccato? Un aiuto non si limita a inserire un numero. Ti indica la cella, dà un nome alla tecnica (singolo nudo, singolo nascosto e altre) e spiega perché quel numero ci sta. Puoi vedere la cella o inserire il numero: scegli tu.
+
+SFIDA DEL GIORNO
+Un nuovo puzzle ogni giorno, uguale per tutti. Riempi il calendario e risolvi ogni giorno di un mese per vincere il suo trofeo.
+
+GIOCA A MODO TUO
+• Note, con pulizia automatica
+• Tieni premuto un numero per bloccarlo, poi tocca le celle per riempirle in fretta
+• Annulla, cancella e ricomincia
+• Evidenzia riga, colonna, riquadro e numeri uguali
+• Limite di errori, timer e controllo automatico, tutti facoltativi
+• Vibrazione e suoni, anche questi facoltativi
+
+STATISTICHE
+Percentuale di vittorie, tempo migliore e medio, punteggio migliore, serie di vittorie e le tue ultime 10 partite, per ogni livello.
+
+FATTO PER FARTI SENTIRE A CASA
+• Tema chiaro e scuro
+• Italiano, English, Français, Deutsch, Español e 日本語
+• Funziona completamente offline
+• La partita si salva da sola, anche se chiudi l'app a metà puzzle
+
+I TUOI DATI RESTANO TUOI
+Tutto è salvato sul tuo dispositivo. Nulla viene raccolto o inviato altrove. Esporta i tuoi progressi in un file quando vuoi, per farne un backup o passare a un nuovo telefono.
+
+Gratis e senza pubblicità. Se ti piace, puoi sostenerne lo sviluppo su Ko-fi.
+```
+
 ## Graphics (in this folder)
 
 | Play Console field | File | Size |
