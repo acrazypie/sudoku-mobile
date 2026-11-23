@@ -61,6 +61,8 @@ Free, with no ads. If you enjoy it, you can support development on Ko-fi.
 | 7-inch tablet screenshots | `tablet7/01…05.png` | 1152 × 2048 (9:16) |
 | 10-inch tablet screenshots | `tablet10/01…05.png` | 1620 × 2880 (9:16) |
 
+Italian (it-IT) versions of the feature graphic and every screenshot are in `it/`, with the same file names and sizes (the app UI and the captions are in Italian). Use them for the Italian translated listing; the icon has no text, so `icon-512.png` works for both.
+
 Foldable screenshots are optional, so none are included.
 
 ## Other fields
