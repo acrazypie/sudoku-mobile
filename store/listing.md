@@ -1,0 +1,70 @@
+# Google Play listing: Sudoku
+
+Paste the text blocks as they are (Play shows plain text, so there's no Markdown inside them).
+
+## App name (30 max)
+
+```
+Sudoku
+```
+
+## Short description (80 max, this one is 80)
+
+```
+Clean, offline Sudoku with six levels, daily puzzles and hints that explain why.
+```
+
+## Full description (4000 max)
+
+```
+A calm, good-looking Sudoku that respects your time. No ads, no account, no tracking: just puzzles.
+
+SIX LEVELS
+From Easy to Extreme. Every puzzle has exactly one solution and can be solved with logic, no guessing.
+
+HINTS THAT TEACH
+Stuck? A hint doesn't just fill in a number. It points to the cell, names the technique (naked single, hidden single and more) and explains why that number fits. Show the cell or place the number: your choice.
+
+DAILY CHALLENGE
+A new puzzle every day, the same for everyone. Fill the calendar and solve every day of the month to earn its trophy.
+
+PLAY YOUR WAY
+• Notes, with automatic note cleanup
+• Long-press a number to lock it, then tap cells to fill them fast
+• Undo, erase and restart
+• Highlights for the row, column, box and matching numbers
+• Optional mistake limit, timer and automatic checking
+• Vibration and sounds, both optional
+
+STATISTICS
+Win rate, best and average times, best score, win streaks and your last 10 games, for every level.
+
+MADE TO FEEL AT HOME
+• Light and dark themes
+• English, Italiano, Français, Deutsch, Español and 日本語
+• Works fully offline
+• Your game is saved automatically, even if you close the app mid-puzzle
+
+YOUR DATA STAYS YOURS
+Everything is stored on your device. Nothing is collected or sent anywhere. Export your progress to a file whenever you want a backup or to move to a new phone.
+
+Free, with no ads. If you enjoy it, you can support development on Ko-fi.
+```
+
+## Graphics (in this folder)
+
+| Play Console field | File | Size |
+|---|---|---|
+| App icon | `icon-512.png` | 512 × 512 |
+| Feature graphic | `feature-graphic.png` | 1024 × 500 |
+| Phone screenshots | `phone/01…05.png` | 1080 × 1920 (9:16) |
+| 7-inch tablet screenshots | `tablet7/01…05.png` | 1152 × 2048 (9:16) |
+| 10-inch tablet screenshots | `tablet10/01…05.png` | 1620 × 2880 (9:16) |
+
+Foldable screenshots are optional, so none are included.
+
+## Other fields
+
+- Category: Games → Puzzle. Tags: Sudoku, Logic, Number.
+- Privacy policy: https://egenesio.com/sudoku/privacy/
+- Website: https://egenesio.com
