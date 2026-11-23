@@ -57,7 +57,7 @@ If you later add analytics, crash reporting or ads, update Data safety before re
 
 - **App name:** Sudoku (30 characters max)
 - **Short description** (80 characters max). Example: *Clean, offline Sudoku with hints that teach, daily puzzles and stats.*
-- **Full description** (4000 characters max): features (4 levels, daily puzzle, step-by-step hints, notes, number lock, stats and history, 6 languages, light/dark, no ads, no account, works offline).
+- **Full description** (4000 characters max): features (6 levels, daily puzzle, step-by-step hints, notes, number lock, stats and history, 6 languages, light/dark, no ads, no account, works offline).
 - **App icon:** 512 × 512, 32-bit PNG, up to 1 MB:
   ```bash
   node -e "require('sharp')('assets/icon-only.png').resize(512,512).png().toFile('play-icon-512.png')"
