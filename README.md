@@ -42,12 +42,14 @@ Update the game: `git submodule update --remote web && git add web && git commit
 2. Commit, then `git tag v1.2 && git push origin main v1.2`.
 3. The Release workflow signs with the upload key (repo secrets), checks that the version matches the tag, and publishes `sudoku-v1.2` with the APK, the AAB and checksums. Upload the AAB to Play Console (Play App Signing).
 
-Local signed build: copy `android/keystore.properties.example` to `android/keystore.properties` (git-ignored), fill in the password, then `cd android && ./gradlew assembleRelease bundleRelease`.
+Two Android flavors: `github` (the release APK; checks this repo's latest release and installs updates in the app, after a SHA-256 check) and `play` (the AAB for Google Play, with no self-update code or install permission).
+
+Local signed build: copy `android/keystore.properties.example` to `android/keystore.properties` (git-ignored), fill in the password, then `cd android && ./gradlew assembleGithubRelease bundlePlayRelease`.
 
 ## Android without Android Studio
 
 ```bash
-cd android && ./gradlew assembleDebug    # needs ANDROID_HOME or android/local.properties
+cd android && ./gradlew assembleGithubDebug    # needs ANDROID_HOME or android/local.properties
 ~/Android/Sdk/emulator/emulator -avd sudoku_api36 -gpu host   # -gpu host: default GPU mode crashes on Wayland
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
 ```

@@ -1027,3 +1027,33 @@ html[data-platform="android"] .tool { min-height: 56px; }
 .kofi__never input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 html[data-platform="android"] .native-kofi .kofi__never { grid-column: 1 / -1; }
 html[data-platform] .native-kofi::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+/* ═══ 13. UPDATES ROW (native/ui.js, GitHub build on Android) ════════ */
+
+html[data-platform="android"] .native-icon[data-icon="update"] { color: var(--text); }
+#set-update { cursor: default; }
+#set-update .toggle__text { flex: 1; min-width: 0; }
+#set-update .upd__btn {
+    flex: none;
+    min-height: 40px;
+    padding: 0 1rem;
+    font-family: var(--sys);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+#set-update .upd__btn[hidden] { display: none; }
+#set-update.has-update .upd__title { color: var(--accent); font-weight: 600; }
+/* a dot on the Settings tab while an update is waiting */
+html[data-platform] .tabbar__item.has-update .tabbar__icon { position: relative; }
+html[data-platform] .tabbar__item.has-update .tabbar__icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--warn, #e5484d);
+    box-shadow: 0 0 0 2px var(--bg);
+}

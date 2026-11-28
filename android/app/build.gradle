@@ -44,6 +44,13 @@ android {
             }
         }
     }
+    // github: the APK on GitHub releases, updates itself from there (ApkInstallerPlugin)
+    // play:   the AAB for Google Play, which updates it; no self-update code or permission
+    flavorDimensions = ["store"]
+    productFlavors {
+        github { dimension "store" }
+        play { dimension "store" }
+    }
     buildTypes {
         release {
             if (hasReleaseSigning) {
