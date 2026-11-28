@@ -122,6 +122,12 @@ function tabBar(p, active) {
   return `<nav class="tabbar ${p}">${items}</nav>`;
 }
 const homeInd = '<div class="homebar"></div>';
+const glass = (k) => `<span class="glassbtn">${ic(k)}</span>`;
+function playBar(p) {
+  return p === 'ios'
+    ? `<header class="appbar ios-bar">${glass('backIos')}<span class="ios-title"><b>Hard</b><small>1,240 pts</small></span><span class="ios-end">${glass('pause')}${glass('more')}</span></header>`
+    : `<header class="appbar">${ic('back')}<span class="appbar__t">Hard</span><span class="appbar__s">1,240 pts</span><span class="sp"></span>${ic('pause')}${ic('more')}</header>`;
+}
 
 // ─── screens ─────────────────────────────────────────────────────────────
 const LEVELS = [['Easy', '03:12'], ['Medium', '06:48'], ['Hard', '11:04'], ['Expert', ''], ['Master', ''], ['Extreme', '']];
@@ -140,7 +146,7 @@ const screens = {
 </main>${tabBar(p, 'play')}${homeInd}`,
 
   '2-play': (p) => `${statusBar(p)}
-<header class="appbar">${ic(p === 'ios' ? 'backIos' : 'back')}<span class="appbar__t">Hard</span><span class="appbar__s">1,240 pts</span><span class="sp"></span>${ic('pause')}${ic('more')}</header>
+${playBar(p)}
 <div class="hud"><div class="chip warn"><span>Mistakes</span><b>1/3</b></div><div class="chip"><span>Time</span><b>04:21</b></div></div>
 <div class="board">${cells().join('')}</div>
 <div class="tools">${[['undo', 'Undo'], ['erase', 'Erase'], ['pencil', 'Notes'], ['bulb', 'Hint', '3']].map(([k, l, b]) => `<div class="tool">${ic(k)}<span>${l}</span>${b ? `<i class="badge">${b}</i>` : ''}</div>`).join('')}</div>
@@ -148,12 +154,12 @@ const screens = {
 <p class="lockhint">${ic('check')} 7 locked · tap an empty cell to place it</p>${homeInd}`,
 
   '3-hint': (p) => `${statusBar(p)}
-<header class="appbar">${ic(p === 'ios' ? 'backIos' : 'back')}<span class="appbar__t">Hard</span><span class="appbar__s">1,240 pts</span><span class="sp"></span>${ic('pause')}${ic('more')}</header>
+${playBar(p)}
 <div class="hud"><div class="chip warn"><span>Mistakes</span><b>1/3</b></div><div class="chip"><span>Time</span><b>04:21</b></div></div>
 <div class="board">${cells({ lock: 0, selected: -1, hint: 52 }).join('')}</div>
 <div class="scrim"></div>
 <div class="sheet">
-  <div class="grab"></div>
+  <div class="grab"></div>${p === 'ios' ? `<span class="sheet-x">${ic('close')}</span>` : ''}
   <div class="hint__head"><span class="tonal-ic">${ic('bulb')}</span><div><p class="eyebrow">Hint 1 of 3</p><h2 class="sheet__t">Hidden single</h2></div></div>
   <p class="hint__where">Row 6 · Column 8</p>
   <p class="hint__text">In this box, 5 can only go in this cell: every other empty cell already sees a 5 in its row or column.</p>
@@ -189,7 +195,9 @@ const screens = {
     return `${statusBar(p)}
 <main class="page">
   <h1 class="title">Stats</h1>
-  <div class="chips">${['Easy', 'Medium', 'Hard', 'Expert', 'Master', 'Extreme'].map((l) => `<span class="fchip${l === 'Hard' ? ' on' : ''}">${l === 'Hard' ? ic('check') : ''}${l}</span>`).join('')}</div>
+  ${p === 'ios'
+    ? `<div class="seg">${['Easy', 'Med.', 'Hard', 'Expert', 'Master', 'Extr.'].map((l) => `<span${l === 'Hard' ? ' class="on"' : ''}>${l}</span>`).join('')}</div>`
+    : `<div class="chips">${['Easy', 'Medium', 'Hard', 'Expert', 'Master', 'Extreme'].map((l) => `<span class="fchip${l === 'Hard' ? ' on' : ''}">${l === 'Hard' ? ic('check') : ''}${l}</span>`).join('')}</div>`}
   <div class="tiles">
     <div class="tile wide"><div class="ring" style="--p:78"><b>78%</b></div><div><p class="eyebrow">Win rate</p><p class="tile__big">18 <span>of 23</span></p></div></div>
     <div class="tile gold"><p class="eyebrow">${ic('trophy')} Best time</p><p class="tile__big">11:04</p><p class="tile__sub">12 Nov</p></div>
@@ -205,7 +213,7 @@ const screens = {
   '6-win': (p) => {
     const mini = SOL.split('').map((v, i) => `<i class="${MASK[i] === 'g' ? 'g' : ''}">${v}</i>`).join('');
     return `${statusBar(p)}
-<header class="appbar">${ic('close')}<span class="sp"></span>${ic('share')}</header>
+${p === 'ios' ? `<header class="appbar ios-bar">${glass('close')}<span class="sp"></span>${glass('share')}</header>` : `<header class="appbar">${ic('close')}<span class="sp"></span>${ic('share')}</header>`}
 <main class="page win">
   <p class="eyebrow">Solved · Hard</p>
   <p class="win__lede">Clean solve. Your time is</p>
@@ -237,9 +245,9 @@ const screens = {
   </div>
   <p class="section acc">Feel</p>
   <div class="group">
-    ${row('vib', 'Vibration', '', sw(true))}
-    ${row('moon', 'Theme', 'Dark', '')}
-    ${row('globe', 'Language', 'English', '')}
+    ${row('vib', p === 'ios' ? 'Haptics' : 'Vibration', '', sw(true))}
+    ${p === 'ios' ? row('moon', 'Appearance', '', '<span class="val">Dark</span>' + ic('chev', 'chev')) : row('moon', 'Theme', 'Dark', '')}
+    ${p === 'ios' ? row('globe', 'Language', '', '<span class="val">English</span>' + ic('chev', 'chev')) : row('globe', 'Language', 'English', '')}
   </div>
   <p class="section acc">More</p>
   <div class="group">
@@ -428,6 +436,27 @@ body.light .tabbar.ios{background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0
 .mini i{width:12px;height:12px;border-radius:2px;background:var(--acc-md);font-size:0}
 .mini i.g{background:var(--line-hi)}
 .win__btns{position:absolute;left:20px;right:20px;bottom:34px;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+/* iOS: glass buttons, centred title, segmented control, plain list indexes */
+.ios-bar{gap:10px;padding:0 16px;height:58px;position:relative}
+.ios-bar .glassbtn .ic{width:20px;height:20px}
+.ios-title{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.ios-title b{font-family:var(--syne);font-size:18px;letter-spacing:-.01em}
+.ios-title small{font-size:11px;color:var(--mid);font-variant-numeric:tabular-nums}
+.ios-end{margin-left:auto;display:flex;gap:10px}
+.ios .hud{padding:0 12px 10px}
+.ios .chip{border-radius:10px}
+.sheet-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--raise2);color:var(--mid)}
+.sheet-x .ic{width:16px;height:16px;stroke-width:2.2}
+.ios .sheet{padding-top:8px}
+.ios .hint__head .tonal-ic{display:none}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);padding:2px;border-radius:9px;background:var(--raise2);margin-bottom:16px;font-size:13px;text-align:center}
+.seg span{padding:6px 0;border-radius:7px;color:var(--text)}
+.seg span.on{background:var(--raise);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+body.light .seg span.on{background:#fff}
+.ios .idx{background:none;width:22px;font-size:12px;color:var(--dim)}
+.ios .resume .fab{border-radius:50%}
+.val{font-size:15px;color:var(--mid)}
+.ios .srow .chev{margin-left:2px}
 /* settings */
 .group{display:flex;flex-direction:column;gap:3px}
 .srow{display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 14px;background:var(--raise);border-radius:6px}

@@ -1296,3 +1296,37 @@ html[data-platform] .win-board {
     border-radius: 12px;
     background: var(--surface);
 }
+
+/* iOS, as in the approved iOS mockups: the same chips and labelled tools
+   as Android, with iOS radii; no hairline under the header */
+html[data-platform="ios"] .hud {
+    display: flex;
+    gap: 8px;
+    border: 0;
+    margin-bottom: 0.8rem;
+}
+html[data-platform="ios"] .hud__cell,
+html[data-platform="ios"] .hud__cell + .hud__cell {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--surface);
+}
+html[data-platform="ios"] #hud-mistakes-cell { background: var(--warn-lo); color: var(--on-warn); }
+html[data-platform="ios"] #hud-mistakes-cell .hud__label { color: inherit; }
+html[data-platform="ios"] .hud__cell--end { margin-left: auto; }
+html[data-platform="ios"] .hud__label { margin: 0; font-size: 0.62rem; }
+html[data-platform="ios"] .hud__val { font-family: var(--syne); font-weight: 700; font-size: 1rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+html[data-platform="ios"] .tool { border-radius: 16px; background: var(--surface); }
+html[data-platform="ios"] .tool span { font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--mid); }
+html[data-platform="ios"] .tool.on { background: var(--accent); color: var(--accent-ink); }
+html[data-platform="ios"] .tool.on span { color: inherit; }
+html[data-platform="ios"] #t-notes .tool__badge { display: none; }
+html[data-platform="ios"] body[data-screen="play"] .playbar { border-bottom: 0; box-shadow: none; }
+html[data-platform="ios"] .hint__actions .btn,
+html[data-platform="ios"] #dlg-win .actions .btn { border-radius: 14px; }
+html[data-platform="ios"] .ns-score .ns-val { color: var(--text); }
