@@ -216,7 +216,7 @@
         // Android only: colour of the strips behind the system bars on older
         // WebViews (same colours as the page background in css/style.css)
         if (P.WindowBackground) {
-            P.WindowBackground.setColor({ color: dark ? '#0a0a0a' : '#fafafa' }).catch(function () {});
+            P.WindowBackground.setColor({ color: dark ? '#1b1b1b' : '#f0eee8' }).catch(function () {});
         }
     }
     new MutationObserver(syncStatusBar).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

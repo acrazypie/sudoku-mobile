@@ -104,13 +104,15 @@ Gratis e senza pubblicità. Se ti piace, puoi sostenerne lo sviluppo su Ko-fi.
 |---|---|---|
 | App icon | `icon-512.png` | 512 × 512 |
 | Feature graphic | `feature-graphic.png` | 1024 × 500 |
-| Phone screenshots | `phone/01…05.png` | 1080 × 1920 (9:16) |
-| 7-inch tablet screenshots | `tablet7/01…05.png` | 1152 × 2048 (9:16) |
-| 10-inch tablet screenshots | `tablet10/01…05.png` | 1620 × 2880 (9:16) |
+| Phone screenshots | `phone/01…06.png` | 1080 × 1920 (9:16) |
+| 7-inch tablet screenshots | `tablet7/01…06.png` | 1152 × 2048 (9:16) |
+| 10-inch tablet screenshots | `tablet10/01…06.png` | 1620 × 2880 (9:16) |
 
 Italian (it-IT) versions of the feature graphic and every screenshot are in `it/`, with the same file names and sizes (the app UI and the captions are in Italian). Use them for the Italian translated listing; the icon has no text, so `icon-512.png` works for both.
 
 Foldable screenshots are optional, so none are included.
+
+To make them again: `store/src/capture.sh` takes the raw app screens on the emulator (sample game, stats and daily history from `store/src/seed.js`), and `node store/src/make.mjs` builds everything above from them.
 
 ## Other fields
 

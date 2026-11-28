@@ -36,48 +36,102 @@ html[data-platform="android"] a {
     -webkit-user-drag: none;
 }
 
-/* platform tokens */
+/* ─── tokens: the family style (Slate, Color, Palette) ───────────────
+   Slate's neutrals (dark grey / warm paper with white cards), periwinkle
+   from Slate's ten accents as Sudoku's one fixed accent, the system font
+   for the interface (Syne stays for titles, the board and big numbers).
+   The website keeps its own tokens; these exist only in the app. */
+html[data-platform="ios"],
+html[data-platform="android"] {
+    --bg: #1b1b1b;
+    --bg-raise: #262626;
+    --bg-cell: #262626;
+    --surface: #262626;
+    --surface-2: #2e2e30;
+    --nav-bg: rgba(27, 27, 27, 0.9);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-hi: rgba(255, 255, 255, 0.16);
+    --line-box: rgba(255, 255, 255, 0.26);
+    --text: #efefef;
+    --mid: #9a9aa2;
+    --dim: #6a6a72;
+    --accent: #8fa8ff;
+    --accent-ink: #0f1222;
+    --accent-lo: color-mix(in srgb, var(--accent) 12%, transparent);
+    --accent-md: color-mix(in srgb, var(--accent) 24%, transparent);
+    --accent-hi: color-mix(in srgb, var(--accent) 38%, transparent);
+    --tonal: color-mix(in srgb, var(--accent) 18%, var(--surface));
+    --on-tonal: color-mix(in srgb, var(--accent) 45%, #ffffff);
+    --warn: #ff6b8a;
+    --warn-lo: #3d1625;
+    --on-warn: #ff9db3;
+    --gold: #f5b73b;
+    --gold-lo: rgba(245, 183, 59, 0.14);
+    --switch-off: #3a3a3e;
+    --mono: var(--sys); /* the interface is in the system font */
+    color-scheme: dark;
+}
+html[data-platform="ios"][data-theme="light"],
+html[data-platform="android"][data-theme="light"] {
+    --bg: #f0eee8;
+    --bg-raise: #ffffff;
+    --bg-cell: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #e6e3dc;
+    --nav-bg: rgba(240, 238, 232, 0.92);
+    --line: rgba(0, 0, 0, 0.08);
+    --line-hi: rgba(0, 0, 0, 0.16);
+    --line-box: rgba(0, 0, 0, 0.32);
+    --text: #17171a;
+    --mid: #55555f;
+    --dim: #8a8a94;
+    --accent: #3f55b8;
+    --accent-ink: #ffffff;
+    --accent-lo: color-mix(in srgb, var(--accent) 8%, transparent);
+    --accent-md: color-mix(in srgb, var(--accent) 17%, transparent);
+    --accent-hi: color-mix(in srgb, var(--accent) 28%, transparent);
+    --tonal: color-mix(in srgb, var(--accent) 12%, #ffffff);
+    --on-tonal: color-mix(in srgb, var(--accent) 80%, #000000);
+    --warn: #d6335f;
+    --warn-lo: #fbe2ea;
+    --on-warn: #c62857;
+    --gold: #b07d0a;
+    --gold-lo: rgba(176, 125, 10, 0.12);
+    --switch-off: #c9c6bf;
+    color-scheme: light;
+}
 html[data-platform="ios"] {
     --tab-space: calc(62px + max(var(--sb), 12px) + 12px);
-    --group-bg: #1c1c1f;
-    --group-line: rgba(255, 255, 255, 0.09);
-    --glass: rgba(30, 30, 34, 0.62);
-    --glass-line: rgba(255, 255, 255, 0.12);
-    --ios-switch: #34c759;
+    --group-bg: var(--surface);
+    --group-line: var(--line);
+    /* Slate's glass recipe */
+    --glass: rgba(38, 38, 40, 0.72);
+    --glass-line: rgba(255, 255, 255, 0.16);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ios-switch: var(--accent);
     --radius-group: 14px;
 }
 html[data-platform="ios"][data-theme="light"] {
-    --bg: #f2f2f7;
-    --group-bg: #ffffff;
-    --group-line: rgba(60, 60, 67, 0.14);
-    --glass: rgba(255, 255, 255, 0.66);
-    --glass-line: rgba(0, 0, 0, 0.08);
+    --glass: rgba(255, 255, 255, 0.78);
+    --glass-line: rgba(20, 24, 42, 0.08);
+    --glass-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(20, 24, 42, 0.1);
 }
 html[data-platform="android"] {
     --tab-space: calc(80px + var(--sb));
-    /* Material 3 tonal palette, derived from the blue accent */
-    --m3-surface: #0e1014;
-    --m3-container: #16191f;
-    --m3-container-high: #1d2129;
-    --m3-container-highest: #262b35;
-    --m3-primary-container: #1d3d6e;
-    --m3-on-primary-container: #d6e4ff;
-    --m3-secondary-container: #283a57;
-    --m3-on-secondary-container: #d8e2f9;
-    --m3-tertiary-container: #3d2f55;
-    --m3-outline: #8d919c;
+    /* Material 3 roles, from the neutrals and the accent */
+    --m3-surface: var(--bg);
+    --m3-container: var(--surface);
+    --m3-container-high: var(--surface);
+    --m3-container-highest: var(--surface-2);
+    --m3-primary-container: var(--tonal);
+    --m3-on-primary-container: var(--on-tonal);
+    --m3-secondary-container: var(--tonal);
+    --m3-on-secondary-container: var(--on-tonal);
+    --m3-tertiary-container: var(--tonal);
+    --m3-outline: #8b8b93;
 }
 html[data-platform="android"][data-theme="light"] {
-    --m3-surface: #f9f9ff;
-    --m3-container: #eef0f8;
-    --m3-container-high: #e7eaf3;
-    --m3-container-highest: #dfe3ee;
-    --m3-primary-container: #d9e5ff;
-    --m3-on-primary-container: #0b2a66;
-    --m3-secondary-container: #dae2f7;
-    --m3-on-secondary-container: #131c2e;
-    --m3-tertiary-container: #efdcfb;
-    --m3-outline: #747884;
+    --m3-outline: #74747c;
 }
 
 /* the website's top nav and footer are replaced by tabs + headers */
@@ -1056,4 +1110,189 @@ html[data-platform] .tabbar__item.has-update .tabbar__icon::after {
     border-radius: 50%;
     background: var(--warn, #e5484d);
     box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ═══ 14. REDESIGN (family style): screen by screen ══════════════════ */
+
+/* home: one-line title, tonal resume card */
+html[data-platform] .home__intro .tag { display: none; }
+html[data-platform] .home__intro .title {
+    font-size: 4rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin: 1.6rem 0 1.6rem;
+}
+html[data-platform] .home__intro .title .accent { display: inline; }
+html[data-platform] .row__name { font-family: var(--sys); font-weight: 500; font-size: 1rem; letter-spacing: 0; }
+html[data-platform] .resume__label { font-size: 1.6rem; letter-spacing: -0.03em; }
+
+/* play: level + points in the header, chips, a rounded board, labelled tools */
+html[data-platform="android"] .playbar__title { flex-direction: row; align-items: baseline; gap: 8px; }
+html[data-platform="android"] .playbar__title b { font-family: var(--syne); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
+html[data-platform="android"] .playbar__title small { display: inline; font-size: 0.8rem; letter-spacing: 0; }
+html[data-platform="android"] .hud__cell { height: 34px; border-radius: 12px; background: var(--surface); }
+html[data-platform="android"] #hud-mistakes-cell { background: var(--warn-lo); color: var(--on-warn); }
+html[data-platform="android"] #hud-mistakes-cell .hud__label { color: inherit; }
+html[data-platform="android"] .hud__cell--end { border-radius: 12px; background: var(--surface); color: var(--text); }
+html[data-platform] .hud__label { font-weight: 600; letter-spacing: 0.12em; }
+html[data-platform="android"] .hud__val { font-family: var(--syne); font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
+html[data-platform] .board {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-cell);
+    border: 1.5px solid var(--line-hi);
+}
+html[data-platform] .cell { border-color: var(--line); }
+html[data-platform] .cell.br { border-right-color: var(--line-box); }
+html[data-platform] .cell.bb { border-bottom-color: var(--line-box); }
+html[data-platform] .cell.selected { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 6px; }
+html[data-platform="android"] .tool {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 58px;
+    padding: 8px 0 6px;
+    border-radius: 16px;
+    background: var(--surface);
+}
+html[data-platform="android"] .tool span,
+html[data-platform="android"] .tool.on span {
+    display: inline;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--mid);
+}
+html[data-platform="android"] .tool.on { background: var(--accent); color: var(--accent-ink); }
+html[data-platform="android"] .tool.on span { color: inherit; }
+html[data-platform] .tool .tool__badge {
+    top: -5px;
+    left: auto;
+    right: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+html[data-platform] .num__d { color: var(--accent); }
+html[data-platform] .num.locked { border-radius: 14px; }
+
+/* settings: section labels in the accent; iOS icon squares in the accent */
+html[data-platform] #dlg-settings .label,
+html[data-platform] .native-label { color: var(--accent); }
+html[data-platform="ios"] .native-icon[data-icon] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+/* stats: best time on a gold tint (records are gold, as in Color) */
+html[data-platform] .native-stats .ns-card:nth-child(2) { background: var(--gold-lo); }
+html[data-platform] .native-stats .ns-card:nth-child(2) .ns-label { color: var(--gold); }
+html[data-platform="android"] .ns-score,
+html[data-platform="android"] .ns-streak { background: var(--surface); color: var(--text); }
+html[data-platform="android"] .ns-score .ns-label,
+html[data-platform="android"] .ns-score .ns-sub,
+html[data-platform="android"] .ns-streak .ns-label,
+html[data-platform="android"] .ns-streak .ns-sub { color: var(--mid); opacity: 1; }
+html[data-platform] .ns-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0); }
+html[data-platform] .ns-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; }
+html[data-platform] .ns-sub { font-size: 0.75rem; }
+/* Android: settings icons in round tonal wells (as in Color) */
+html[data-platform="android"] .native-icon,
+html[data-platform="android"] .native-icon[data-icon="update"] {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--tonal);
+    color: var(--on-tonal);
+}
+html[data-platform="android"] .native-icon svg { width: 20px; height: 20px; }
+
+/* pages: large title without the eyebrow above it (as in Slate and Color) */
+html[data-platform] .page__head .tag { display: none; }
+
+/* daily: tonal card without the corner shape; solved days as soft tiles,
+   today in the accent */
+html[data-platform] .day-card { background: var(--tonal); color: var(--on-tonal); border: 0; }
+html[data-platform="android"] .day-card { border-radius: 24px; }
+html[data-platform="android"] .day-card::after { display: none; }
+html[data-platform] .day-card.is-today .day-card__hero { color: var(--text); }
+html[data-platform] .cal { border: 0; border-radius: 24px; background: var(--surface); }
+html[data-platform="ios"] .cal { border-radius: 18px; }
+html[data-platform] .day { border-radius: 12px; }
+html[data-platform] .day.done { background: var(--accent-md); color: var(--text); }
+html[data-platform] .day.today { background: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: none; }
+html[data-platform] .day.sel { transform: none; box-shadow: inset 0 0 0 2px var(--accent); }
+html[data-platform] .day.today.sel { box-shadow: inset 0 0 0 2px var(--accent-ink), 0 0 0 2px var(--accent); }
+
+/* win: the result first (eyebrow, one-line title, big points with the gold
+   record badge), then numbered rows, then the solved board in a card */
+html[data-platform] #dlg-win .burst { order: 0; }
+html[data-platform] #dlg-win .tag { order: 1; color: var(--accent); }
+html[data-platform] #dlg-win .result__title { order: 2; }
+html[data-platform] #dlg-win .score-big { order: 3; }
+html[data-platform] #dlg-win .result__badge { order: 4; }
+html[data-platform] #win-list { order: 5; }
+html[data-platform] .win-board { order: 6; }
+html[data-platform] #dlg-win .actions--stack { order: 7; }
+html[data-platform] #dlg-win .result__title {
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0.3rem 0 0.2rem;
+}
+html[data-platform] #dlg-win .result__title span { display: inline; }
+html[data-platform] #dlg-win .result__title span + span { margin-left: 0.3em; }
+html[data-platform] #dlg-win .score-big {
+    font-size: clamp(4.4rem, 22vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    margin: 0.4rem 0 0.6rem;
+}
+html[data-platform] #dlg-win .result__badge {
+    display: inline-flex;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--gold-lo);
+    color: var(--gold);
+    font-family: var(--sys);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+html[data-platform] #win-list { display: flex; flex-direction: column; gap: 3px; margin: 1rem 0 0.8rem; border: 0; }
+html[data-platform] #win-list li {
+    grid-template-columns: 30px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 0 16px 0 12px;
+    border: 0;
+    background: var(--surface);
+    border-radius: 6px;
+}
+html[data-platform="android"] #win-list li:first-child { border-radius: 20px 20px 6px 6px; }
+html[data-platform="android"] #win-list li:last-child { border-radius: 6px 6px 20px 20px; }
+html[data-platform="ios"] #win-list { gap: 0; border-radius: 14px; overflow: hidden; }
+html[data-platform="ios"] #win-list li { border-radius: 0; }
+html[data-platform="ios"] #win-list li + li { box-shadow: inset 0 1px 0 var(--line); }
+html[data-platform] #win-list li::before {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--mid);
+    font-size: 0.68rem;
+    letter-spacing: 0;
+}
+html[data-platform] #win-list span { font-size: 1rem; color: var(--text); }
+html[data-platform] #win-list b { font-size: 1.15rem; }
+html[data-platform] .win-board {
+    width: min(48%, 190px);
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 1.5px solid var(--line-hi);
+    border-radius: 12px;
+    background: var(--surface);
 }

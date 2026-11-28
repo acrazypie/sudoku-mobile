@@ -20,7 +20,7 @@ npm ci
 | `npm run ios` | sync + open Xcode (macOS only) |
 | `WEB_DIR=../sudoku-game npm run sync` | build from a local, unpushed web checkout |
 | `PREVIEW=ios npm run build` | app UI in a desktop browser with a fake Capacitor (`python3 -m http.server -d www`); run `npm run build` again before syncing |
-| `npm run assets` | regenerate all icons and splash screens from `web/icons/icon-square.svg` |
+| `npm run assets` | regenerate all icons and splash screens from `scripts/icon.mjs` (the pencil on a grid) |
 
 Update the game: `git submodule update --remote web && git add web && git commit`.
 
@@ -33,6 +33,8 @@ Update the game: `git submodule update --remote web && git add web && git commit
 - `scripts/build-web.mjs` — the copy step (no bundler)
 - `android/`, `ios/` — generated native projects (committed)
 - `docs/IOS-TODO.md` — what's needed to build and test on iOS
+- `docs/mockups/redesign/` — the approved 2.0 design (family style of Slate, Color, Palette) and icon; `src/` regenerates them
+- `store/` — Play listing text and graphics; `store/src/capture.sh` + `make.mjs` rebuild them
 - `docs/PLAY-CONSOLE.md` — publishing on Google Play
 - `.github/workflows/` — `build.yml` (debug APK + iOS Simulator build), `release.yml` (signed APK/AAB on a `v*` tag)
 

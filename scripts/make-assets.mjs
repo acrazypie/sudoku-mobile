@@ -1,53 +1,64 @@
 // Builds the source images in assets/ that `npx capacitor-assets generate`
-// turns into every iOS/Android icon and splash size.
-// Everything is derived from web/icons/icon-square.svg (rendered at 1024px+),
-// so the app icon always matches the website's.
+// turns into every iOS/Android icon and splash size, and the Android 12+
+// splash icon. Everything is drawn by scripts/icon.mjs (the pencil on a
+// grid), so icon, adaptive icon and splash always match.
 // Run: npm run assets
 import sharp from 'sharp';
-import { readFile, mkdir } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iconSvg, THEMES } from './icon.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'assets');
+const res = join(root, 'android/app/src/main/res');
 await mkdir(out, { recursive: true });
 
-const svg = await readFile(join(root, 'web/icons/icon-square.svg'), 'utf8');
+// the app's backgrounds (native/app.css): dark grey and warm paper
+const BG = { dark: '#1b1b1b', light: '#f0eee8' };
 
-// The 3×3 mark without its background square, with chosen colours.
-// Inner content of the SVG = everything after the background <rect>.
-const markBody = svg
-  .replace(/^[\s\S]*?<rect width="32" height="32"[^>]*\/>/, '')
-  .replace(/<\/svg>\s*$/, '');
-function mark({ cells, accent }) {
-  return markBody.replace('fill="#5c5c66"', `fill="${cells}"`).replace('fill="#6aa8ff"', `fill="${accent}"`);
+// renders a 512-unit SVG to `size` px
+const png = (svg, size) => sharp(Buffer.from(svg), { density: (72 * size) / 512 }).resize(size, size).png();
+
+// the drawing scaled into a square canvas of `size` px on `bg` (or transparent)
+async function placed(theme, size, share, bg) {
+  const d = Math.round(size * share);
+  const mark = await png(iconSvg(theme, { background: false }), d).toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: bg || { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: mark, left: Math.round((size - d) / 2), top: Math.round((size - d) / 2) }])
+    .png();
 }
 
-// size: output px; scale: how much of the 32-unit canvas the drawing fills
-function svgDoc({ size, bg, body, scale = 1 }) {
-  const bgRect = bg ? `<rect width="32" height="32" fill="${bg}"/>` : '';
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">` +
-      bgRect +
-      `<g transform="translate(16 16) scale(${scale}) translate(-16 -16)">${body}</g></svg>`,
-  );
+// iOS + legacy Android: the full icon, dark tile
+await png(iconSvg('dark'), 1024).toFile(join(out, 'icon-only.png'));
+
+// Android adaptive: the tile's gradient behind, the drawing in front;
+// capacitor-assets insets the foreground by 16.7%, so it matches icon-only
+const c = THEMES.dark;
+await png(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient></defs><rect width="512" height="512" fill="url(#g)"/></svg>`,
+  1024,
+).toFile(join(out, 'icon-background.png'));
+await png(iconSvg('dark', { background: false }), 1024).toFile(join(out, 'icon-foreground.png'));
+
+// Splash (iOS and Android before 12): the drawing on the app background,
+// about a third of the short side of the largest iPad
+await (await placed('light', 2732, 0.34, BG.light)).toFile(join(out, 'splash.png'));
+await (await placed('dark', 2732, 0.34, BG.dark)).toFile(join(out, 'splash-dark.png'));
+
+// Android 12+ splash icon: 288 dp with the content inside a 192 dp circle,
+// as an xxhdpi bitmap (864 px); Android scales it for other densities
+for (const [theme, dir] of [['light', 'drawable-xxhdpi'], ['dark', 'drawable-night-xxhdpi']]) {
+  await mkdir(join(res, dir), { recursive: true });
+  await (await placed(theme, 864, 0.72)).toFile(join(res, dir, 'splash_mark.png'));
 }
-const render = (doc, file) => sharp(doc).png().toFile(join(out, file));
+// the old vector marks would shadow the bitmaps
+await rm(join(res, 'drawable/splash_mark.xml'), { force: true });
+await rm(join(res, 'drawable-night/splash_mark.xml'), { force: true });
 
-const DARK = { bg: '#0a0a0a', cells: '#5c5c66', accent: '#6aa8ff' };
-const LIGHT = { bg: '#fafafa', cells: '#8a8a94', accent: '#2563eb' };
+// splash and launcher background colours
+const color = (name, hex) => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="${name}">${hex.toUpperCase()}</color>\n</resources>\n`;
+await writeFile(join(res, 'values/splash_colors.xml'), color('splash_background', BG.light));
+await writeFile(join(res, 'values-night/splash_colors.xml'), color('splash_background', BG.dark));
 
-// iOS + legacy Android icon: the website icon as-is, 1024px
-await sharp(Buffer.from(svg), { density: 3000 }).resize(1024, 1024).png().toFile(join(out, 'icon-only.png'));
-
-// Android adaptive icon: background layer + foreground mark; it is shrunk into the
-// safe zone by capacitor-assets' 16.7% inset, so it matches icon-only.png
-await render(svgDoc({ size: 1024, bg: DARK.bg, body: '' }), 'icon-background.png');
-await render(svgDoc({ size: 1024, body: mark(DARK) }), 'icon-foreground.png');
-
-// Splash: grid mark centred on the theme background (2732px, the largest iPad).
-// The mark is ~18% of the short side so it stays modest on phones.
-await render(svgDoc({ size: 2732, bg: LIGHT.bg, body: mark(LIGHT), scale: 0.3 }), 'splash.png');
-await render(svgDoc({ size: 2732, bg: DARK.bg, body: mark(DARK), scale: 0.3 }), 'splash-dark.png');
-
-console.log('assets/: icon-only, icon-foreground, icon-background, splash, splash-dark');
+console.log('assets/: icon-only, icon-foreground, icon-background, splash, splash-dark; android splash_mark.png');

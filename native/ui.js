@@ -164,6 +164,10 @@
     // ------------------------------------------------------------------
     // Home: round "how to play" button, top right
     // ------------------------------------------------------------------
+    // home title on one line: "Sudoku" with an accent full stop, no byline
+    var homeTitle = $('.home__intro .title');
+    if (homeTitle) homeTitle.innerHTML = 'Sudoku<span class="accent">.</span>';
+
     var homeHelp = el('<button type="button" class="glass-btn home__help" data-i18n-label="rules-title">' + ICON.help + '</button>');
     homeHelp.addEventListener('click', function () { $('#open-rules').click(); });
     $('#screen-home').prepend(homeHelp);
