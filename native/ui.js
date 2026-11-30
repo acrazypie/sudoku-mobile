@@ -33,12 +33,12 @@
     };
     // the Me tab, its sub-pages, trophies and locked levels
     var STR_ME = {
-        en: { monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
-        it: { monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
-        fr: { monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
-        de: { monthly: 'Monatlich', monthlyIntro: 'Eine Medaille für jeden Monat, in dem du alle Tagesrätsel löst.', monthNeed: 'Löse jedes Tagesrätsel', monthText: 'Du hast jedes Tagesrätsel im {m} gelöst.', earnedN: '{n} erhalten', me: 'Profil', trophies: 'Trophäen', gameSettings: 'Spieleinstellungen', wonN: '{n} gewonnen', trophyNew: 'Neue Trophäe', trophyText: 'Du hast die Stufe {lv} freigeschaltet. Jede freigeschaltete Stufe bringt eine Medaille.', trophyNeed: 'Gewinne {n} Spiele auf {lv}', trophyEarned: 'Erhalten am {d}', trophiesIntro: 'Gewinne Spiele, um schwerere Stufen freizuschalten. Jede freigeschaltete Stufe bringt eine Medaille.', great: 'Super!' },
-        es: { monthly: 'Mensuales', monthlyIntro: 'Una medalla por cada mes en el que resuelvas todos los puzles diarios.', monthNeed: 'Resuelve todos los puzles diarios', monthText: 'Has resuelto todos los puzles diarios de {m}.', earnedN: '{n} conseguidos', me: 'Perfil', trophies: 'Trofeos', gameSettings: 'Ajustes de juego', wonN: '{n} ganadas', trophyNew: 'Nuevo trofeo', trophyText: 'Has desbloqueado el nivel {lv}. Cada nivel desbloqueado te da una medalla.', trophyNeed: 'Gana {n} partidas en {lv}', trophyEarned: 'Conseguido el {d}', trophiesIntro: 'Gana partidas para desbloquear los niveles más difíciles. Cada nivel desbloqueado te da una medalla.', great: '¡Genial!' },
-        ja: { monthly: 'マンスリー', monthlyIntro: 'デイリーパズルをすべて解いた月ごとにメダルがもらえます。', monthNeed: 'デイリーパズルをすべて解く', monthText: '{m}のデイリーパズルをすべて解きました。', earnedN: '{n}個獲得', me: 'マイページ', trophies: 'トロフィー', gameSettings: 'ゲーム設定', wonN: '{n}勝', trophyNew: '新しいトロフィー', trophyText: '{lv}が解放されました。レベルを解放するたびにメダルがもらえます。', trophyNeed: '{lv}で{n}勝する', trophyEarned: '{d}に獲得', trophiesIntro: '勝つと難しいレベルが解放されます。レベルを解放するたびにメダルがもらえます。', great: 'やった！' },
+        en: { notifs: "Notifications", dailyReminder: "Daily reminder", dailyReminderD: "A nudge for the daily puzzle", reminderTime: "Time", kofiReminder: "Ko-fi reminder", kofiReminderD: "Once a month", notifOff: "Notifications are turned off for Sudoku in your phone settings.", nDailyTitle: "Daily challenge", nDailyBody: "Today's {lv} puzzle is waiting.", monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
+        it: { notifs: "Notifiche", dailyReminder: "Promemoria giornaliero", dailyReminderD: "Un promemoria per il puzzle del giorno", reminderTime: "Orario", kofiReminder: "Promemoria Ko-fi", kofiReminderD: "Una volta al mese", notifOff: "Le notifiche di Sudoku sono disattivate nelle impostazioni del telefono.", nDailyTitle: "Sfida giornaliera", nDailyBody: "Il puzzle di oggi ({lv}) ti aspetta.", monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
+        fr: { notifs: "Notifications", dailyReminder: "Rappel quotidien", dailyReminderD: "Un rappel pour le puzzle du jour", reminderTime: "Heure", kofiReminder: "Rappel Ko-fi", kofiReminderD: "Une fois par mois", notifOff: "Les notifications de Sudoku sont désactivées dans les réglages du téléphone.", nDailyTitle: "Défi du jour", nDailyBody: "Le puzzle du jour ({lv}) t’attend.", monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
+        de: { notifs: "Mitteilungen", dailyReminder: "Tägliche Erinnerung", dailyReminderD: "Eine Erinnerung an das Tagesrätsel", reminderTime: "Uhrzeit", kofiReminder: "Ko-fi-Erinnerung", kofiReminderD: "Einmal im Monat", notifOff: "Mitteilungen für Sudoku sind in den Telefoneinstellungen ausgeschaltet.", nDailyTitle: "Tägliche Herausforderung", nDailyBody: "Das heutige Rätsel ({lv}) wartet auf dich.", monthly: 'Monatlich', monthlyIntro: 'Eine Medaille für jeden Monat, in dem du alle Tagesrätsel löst.', monthNeed: 'Löse jedes Tagesrätsel', monthText: 'Du hast jedes Tagesrätsel im {m} gelöst.', earnedN: '{n} erhalten', me: 'Profil', trophies: 'Trophäen', gameSettings: 'Spieleinstellungen', wonN: '{n} gewonnen', trophyNew: 'Neue Trophäe', trophyText: 'Du hast die Stufe {lv} freigeschaltet. Jede freigeschaltete Stufe bringt eine Medaille.', trophyNeed: 'Gewinne {n} Spiele auf {lv}', trophyEarned: 'Erhalten am {d}', trophiesIntro: 'Gewinne Spiele, um schwerere Stufen freizuschalten. Jede freigeschaltete Stufe bringt eine Medaille.', great: 'Super!' },
+        es: { notifs: "Notificaciones", dailyReminder: "Recordatorio diario", dailyReminderD: "Un aviso para el puzle del día", reminderTime: "Hora", kofiReminder: "Recordatorio de Ko-fi", kofiReminderD: "Una vez al mes", notifOff: "Las notificaciones de Sudoku están desactivadas en los ajustes del teléfono.", nDailyTitle: "Reto diario", nDailyBody: "El puzle de hoy ({lv}) te espera.", monthly: 'Mensuales', monthlyIntro: 'Una medalla por cada mes en el que resuelvas todos los puzles diarios.', monthNeed: 'Resuelve todos los puzles diarios', monthText: 'Has resuelto todos los puzles diarios de {m}.', earnedN: '{n} conseguidos', me: 'Perfil', trophies: 'Trofeos', gameSettings: 'Ajustes de juego', wonN: '{n} ganadas', trophyNew: 'Nuevo trofeo', trophyText: 'Has desbloqueado el nivel {lv}. Cada nivel desbloqueado te da una medalla.', trophyNeed: 'Gana {n} partidas en {lv}', trophyEarned: 'Conseguido el {d}', trophiesIntro: 'Gana partidas para desbloquear los niveles más difíciles. Cada nivel desbloqueado te da una medalla.', great: '¡Genial!' },
+        ja: { notifs: "通知", dailyReminder: "毎日のリマインダー", dailyReminderD: "デイリーパズルのお知らせ", reminderTime: "時刻", kofiReminder: "Ko-fiのお知らせ", kofiReminderD: "月に1回", notifOff: "Sudokuの通知はスマートフォンの設定でオフになっています。", nDailyTitle: "デイリーチャレンジ", nDailyBody: "今日のパズル（{lv}）が待っています。", monthly: 'マンスリー', monthlyIntro: 'デイリーパズルをすべて解いた月ごとにメダルがもらえます。', monthNeed: 'デイリーパズルをすべて解く', monthText: '{m}のデイリーパズルをすべて解きました。', earnedN: '{n}個獲得', me: 'マイページ', trophies: 'トロフィー', gameSettings: 'ゲーム設定', wonN: '{n}勝', trophyNew: '新しいトロフィー', trophyText: '{lv}が解放されました。レベルを解放するたびにメダルがもらえます。', trophyNeed: '{lv}で{n}勝する', trophyEarned: '{d}に獲得', trophiesIntro: '勝つと難しいレベルが解放されます。レベルを解放するたびにメダルがもらえます。', great: 'やった！' },
     };
     Object.keys(STR_ME).forEach(function (k) { Object.assign(STR[k], STR_ME[k]); });
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
@@ -52,7 +52,7 @@
 
     // The game's own translations, read through hidden data-i18n spans
     // (the game fills every [data-i18n] when the language loads or changes)
-    var GAME_KEYS = ['not-played', 'win-title', 'best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag', 'stats-title', 'settings', 'easy-diff', 'medium-diff', 'hard-diff', 'expert-diff', 'master-diff', 'extreme-diff'];
+    var GAME_KEYS = ['not-played', 'win-title', 'best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag', 'stats-title', 'settings', 'easy-diff', 'medium-diff', 'hard-diff', 'expert-diff', 'master-diff', 'extreme-diff', 'daily-title', 'play', 'play-again', 'continue', 'in-progress', 'not-played', 'solved'];
     var gameText = document.createElement('div');
     gameText.hidden = true;
     GAME_KEYS.forEach(function (k) {
@@ -101,6 +101,8 @@
         chevron: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
         me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
         sliders: '<svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg>',
+        bell: '<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+        clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
         lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
     };
 
@@ -1145,8 +1147,292 @@
         if (winWasOpen && !win.open) maybeKofi();
         winWasOpen = win.open;
     }).observe(win, { attributes: true, attributeFilter: ['open'] });
+
+    // ------------------------------------------------------------------
+    // Notifications: local ones, scheduled on the phone (no server).
+    // - Daily reminder at the hour the player picks (19:00 to start), for
+    //   the next 7 days, skipping days whose daily puzzle is already solved.
+    //   Rescheduled on every launch, resume, win and settings change.
+    // - Ko-fi, once a month (30 days after the last one), unless turned off
+    //   or "Don't show this again" was ticked on the Ko-fi card.
+    // Permission is asked at first launch; both are on by default.
+    // ------------------------------------------------------------------
+    var LN = Cap.Plugins.LocalNotifications;
+    if (LN) (function () {
+        var K = { asked: 'native:notif-asked', daily: 'native:notif-daily', hour: 'native:notif-hour', kofi: 'native:notif-kofi', kofiNext: 'native:notif-kofi-next' };
+        var DAILY_IDS = [1001, 1002, 1003, 1004, 1005, 1006, 1007];
+        var KOFI_ID = 2001;
+        // the game's level for each weekday's daily puzzle (0 = Sunday)
+        var DAILY_LEVELS = ['master', 'easy', 'medium', 'hard', 'medium', 'hard', 'expert'];
+        var granted = false;
+
+        function isOn(k) { return store().getItem(k) !== '0'; }
+        function hour() { var h = parseInt(store().getItem(K.hour), 10); return h >= 0 && h < 24 ? h : 19; }
+        function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+        function hourLabel(h) { return new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h)); }
+
+        async function permission(ask) {
+            try {
+                var p = await LN.checkPermissions();
+                if (p.display !== 'granted' && ask) p = await LN.requestPermissions();
+                granted = p.display === 'granted';
+            } catch (e) { granted = false; }
+            return granted;
+        }
+
+        var queue = Promise.resolve();
+        function reschedule() { queue = queue.then(schedule, schedule); return queue; }
+        async function schedule() {
+            await permission(false);
+            try {
+                await LN.cancel({ notifications: DAILY_IDS.concat([KOFI_ID]).map(function (id) { return { id: id }; }) });
+            } catch (e) {}
+            render();
+            if (!granted) return;
+            if (platform === 'android') {
+                try {
+                    await LN.createChannel({ id: 'daily', name: s('nDailyTitle'), importance: 3 });
+                    await LN.createChannel({ id: 'kofi', name: 'Ko-fi', importance: 2 });
+                } catch (e) {}
+            }
+            var list = [];
+            var now = new Date();
+            var solved = readJSON('sudoku:daily', {});
+            if (isOn(K.daily)) {
+                for (var d = 0; d < 7; d++) {
+                    var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, hour(), 0, 0);
+                    if (at <= now || solved[dayKey(at)]) continue;
+                    list.push({
+                        id: DAILY_IDS[d],
+                        title: s('nDailyTitle'),
+                        body: fmt('nDailyBody', { lv: levelLabel(DAILY_LEVELS[at.getDay()]) }),
+                        channelId: 'daily',
+                        schedule: { at: at, allowWhileIdle: true },
+                        extra: { kind: 'daily' },
+                        // a normal alarm: an exact one would send the player to
+                        // Android's "Alarms & reminders" settings first
+                        isExactNotification: false,
+                    });
+                }
+            }
+            if (isOn(K.kofi) && store().getItem(KOFI_NEVER) !== '1') {
+                var next = +store().getItem(K.kofiNext) || 0;
+                if (next <= Date.now()) {
+                    var n = new Date(Date.now() + 30 * 864e5);
+                    n.setHours(12, 0, 0, 0);
+                    next = n.getTime();
+                    store().setItem(K.kofiNext, String(next));
+                }
+                list.push({
+                    id: KOFI_ID,
+                    title: s('kofiAskTitle'),
+                    body: s('kofiAskText'),
+                    channelId: 'kofi',
+                    schedule: { at: new Date(next), allowWhileIdle: true },
+                    extra: { kind: 'kofi' },
+                    isExactNotification: false,
+                });
+            }
+            if (list.length) {
+                try { await LN.schedule({ notifications: list }); } catch (e) { console.error('[ui] notifications', e); }
+            }
+        }
+
+        // Me: a Notifications group between Settings and More
+        var group = el(
+            '<div class="native-feel native-notifs">' +
+                '<h3 class="label native-label" data-native="notifs"></h3>' +
+                '<ul class="toggles native-rows">' +
+                    '<li><label class="toggle" for="set-ndaily">' +
+                        '<span class="native-icon" data-icon="bell">' + ICON.bell + '</span>' +
+                        '<span class="toggle__text"><span data-native="dailyReminder"></span><small data-native="dailyReminderD"></small></span>' +
+                        '<input type="checkbox" id="set-ndaily" />' +
+                        '<span class="switch" aria-hidden="true"></span>' +
+                    '</label></li>' +
+                    '<li><button type="button" class="toggle native-row" id="set-ntime">' +
+                        '<span class="native-icon" data-icon="clock">' + ICON.clock + '</span>' +
+                        '<span class="toggle__text"><span data-native="reminderTime"></span></span>' +
+                        '<span class="native-value" id="ntime-value"></span>' +
+                        '<span class="native-chevron">' + ICON.chevron + '</span>' +
+                    '</button></li>' +
+                    '<li><label class="toggle" for="set-nkofi">' +
+                        '<span class="native-icon" data-icon="kofi">' + ICON.kofi + '</span>' +
+                        '<span class="toggle__text"><span data-native="kofiReminder"></span><small data-native="kofiReminderD"></small></span>' +
+                        '<input type="checkbox" id="set-nkofi" />' +
+                        '<span class="switch" aria-hidden="true"></span>' +
+                    '</label></li>' +
+                '</ul>' +
+                '<p class="muted native-notif-off" data-native="notifOff" hidden></p>' +
+            '</div>',
+        );
+        feel.after(group);
+        var dailyBox = $('#set-ndaily', group);
+        var kofiBox = $('#set-nkofi', group);
+        function render() {
+            dailyBox.checked = isOn(K.daily);
+            kofiBox.checked = isOn(K.kofi) && store().getItem(KOFI_NEVER) !== '1';
+            $('#ntime-value', group).textContent = hourLabel(hour());
+            $('#set-ntime', group).classList.toggle('is-off', !dailyBox.checked);
+            $('.native-notif-off', group).hidden = granted || !(dailyBox.checked || kofiBox.checked);
+        }
+        async function onToggle(box, key) {
+            store().setItem(key, box.checked ? '1' : '0');
+            if (box === kofiBox && box.checked) store().removeItem(KOFI_NEVER); // turning it on undoes "Don't show this again"
+            if (box.checked && !granted) await permission(true);
+            reschedule();
+        }
+        dailyBox.addEventListener('change', function () { onToggle(dailyBox, K.daily); });
+        kofiBox.addEventListener('change', function () { onToggle(kofiBox, K.kofi); });
+
+        // the hour, from an in-app card like Language (06:00 to 23:00)
+        var hours = [];
+        for (var h = 6; h <= 23; h++) hours.push(h);
+        var timeSheet = el(
+            '<dialog class="sheet sheet--center diff native-time" aria-labelledby="ntime-title">' +
+                '<div class="sheet__head">' +
+                    '<h2 id="ntime-title" data-native="reminderTime"></h2>' +
+                    '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
+                '</div>' +
+                '<div class="time-grid">' + hours.map(function (x) { return '<button type="button" data-h="' + x + '"></button>'; }).join('') + '</div>' +
+            '</dialog>',
+        );
+        document.body.appendChild(timeSheet);
+        function closeTime() {
+            if (!timeSheet.open) return;
+            timeSheet.classList.add('closing');
+            setTimeout(function () { timeSheet.classList.remove('closing'); timeSheet.close(); }, 200);
+        }
+        $('#set-ntime', group).addEventListener('click', function () {
+            timeSheet.querySelectorAll('[data-h]').forEach(function (b) {
+                b.textContent = hourLabel(+b.dataset.h);
+                b.classList.toggle('is-current', +b.dataset.h === hour());
+            });
+            $('#ntime-title', timeSheet).textContent = s('reminderTime');
+            timeSheet.showModal();
+        });
+        timeSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTime(); });
+        timeSheet.addEventListener('click', function (e) {
+            if (e.target === timeSheet || e.target.closest('.sheet__close')) return closeTime();
+            var b = e.target.closest('[data-h]');
+            if (!b) return;
+            store().setItem(K.hour, b.dataset.h);
+            if (!dailyBox.checked) { dailyBox.checked = true; store().setItem(K.daily, '1'); }
+            reschedule();
+            closeTime();
+        });
+
+        // tapping a notification: the daily one opens Daily, Ko-fi the Ko-fi card
+        LN.addListener('localNotificationActionPerformed', function (a) {
+            var kind = a && a.notification && a.notification.extra && a.notification.extra.kind;
+            if (kind === 'daily') {
+                closeSettings();
+                location.hash = '#/daily';
+            } else if (kind === 'kofi') {
+                setTimeout(function () { if (!document.querySelector('dialog[open]:not(#dlg-settings)')) showKofi(); }, 600);
+            }
+        });
+
+        // when to reschedule: launch (asking permission the first time),
+        // coming back to the app, a solved puzzle, the Ko-fi card closing
+        (window.SudokuStorage && window.SudokuStorage.ready ? window.SudokuStorage.ready : Promise.resolve()).then(function () {
+            if (store().getItem(K.asked) == null) {
+                store().setItem(K.asked, '1');
+                setTimeout(function () { permission(true).then(reschedule); }, 1500);
+            } else reschedule();
+        });
+        if (Cap.Plugins.App) Cap.Plugins.App.addListener('resume', reschedule);
+        new MutationObserver(function () { if (win.open) reschedule(); }).observe(win, { attributes: true, attributeFilter: ['open'] });
+        kofiSheet.addEventListener('close', reschedule);
+        document.addEventListener('langchange', reschedule);
+        window.__notifs = { reschedule: reschedule, pending: function () { return LN.getPending(); } }; // for testing
+    })();
     // (on a language change the game rewrites the title as plain text; it is
     // split again the next time the dialog opens)
+
+    // ------------------------------------------------------------------
+    // Home: a Daily challenge card in the middle (calendar icon with today's
+    // date, the level, how far you are, Play / Continue / Play again);
+    // Continue and New game move to the bottom. Play starts today's daily
+    // through the Daily page's own button; the rest of the card opens Daily.
+    // ------------------------------------------------------------------
+    var HOME_DAILY_LEVELS = ['master', 'easy', 'medium', 'hard', 'medium', 'hard', 'expert']; // as the game, 0 = Sunday
+    var homeDay = el(
+        '<div class="home-day" role="link" tabindex="0">' +
+            '<span class="home-day__cal" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+                '<rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/>' +
+                '<text class="home-day__num" x="12" y="15"></text></svg></span>' +
+            '<p class="home-day__date"></p>' +
+            '<p class="home-day__title"></p>' +
+            '<p class="home-day__meta"></p>' +
+            '<button type="button" class="home-day__btn"></button>' +
+        '</div>',
+    );
+    $('#screen-home #resume').before(homeDay);
+    var PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>';
+    function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    // the day number sits in the middle of the box under the header line,
+    // centred by its ink (as the digits of the app icon)
+    function centreDayNumber() {
+        var t = $('.home-day__num', homeDay);
+        var ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = '700 74px Syne';
+        var m = ctx.measureText(t.textContent);
+        var k = 7.4 / 74;
+        t.setAttribute('x', 12 + ((m.actualBoundingBoxLeft - m.actualBoundingBoxRight) * k) / 2);
+        t.setAttribute('y', (9.6 + 20) / 2 + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) * k) / 2);
+    }
+    function renderHomeDay() {
+        var now = new Date(), key = todayKey();
+        var lv = HOME_DAILY_LEVELS[now.getDay()];
+        var rec = readJSON('sudoku:daily', {})[key];
+        var game = readJSON('sudoku:game', null);
+        var going = !!(game && !game.won && game.mode === 'daily' && game.date === key);
+        $('.home-day__num', homeDay).textContent = now.getDate();
+        $('.home-day__date', homeDay).textContent =
+            new Intl.DateTimeFormat(lang(), { weekday: 'long' }).format(now) + ' · ' + new Intl.DateTimeFormat(lang(), { month: 'long' }).format(now);
+        $('.home-day__title', homeDay).textContent = g('daily-title');
+        var meta = '<b>' + esc(levelLabel(lv)) + '</b> · ';
+        if (rec) meta = '<span class="home-day__check" aria-hidden="true">✓</span>' + meta + esc(time(rec.time || 0));
+        else if (going) meta += esc(g('in-progress') + ' · ' + time(game.time || 0));
+        else meta += esc(g('not-played'));
+        $('.home-day__meta', homeDay).innerHTML = meta;
+        if (rec) $('.home-day__meta', homeDay).setAttribute('aria-label', g('solved'));
+        var btn = $('.home-day__btn', homeDay);
+        btn.innerHTML = rec ? esc(g('play-again')) : (going ? '' : PLAY_ICON) + esc(going ? g('continue') : g('play'));
+        homeDay.classList.toggle('is-done', !!rec);
+        homeDay.setAttribute('aria-label', g('daily-title'));
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(centreDayNumber);
+    }
+    // today's daily through the Daily page's own button (it asks before
+    // replacing a game in progress, exactly as from the Daily tab)
+    function playToday() {
+        var todayCell = function () { return $('#cal-grid .day.today'); };
+        var start = function () {
+            // the calendar may show an earlier month: step forward to today's
+            for (var i = 0; i < 36 && !todayCell() && $('#cal-grid .day'); i++) $('#cal-next').click();
+            if (!todayCell()) { location.hash = '#/daily'; return; }
+            todayCell().click();
+            $('#day-play').click();
+        };
+        if (!$('#cal-grid .day')) {
+            var once = function () { removeEventListener('hashchange', once); setTimeout(start, 50); };
+            addEventListener('hashchange', once);
+            location.hash = '#/daily';
+        } else start();
+    }
+    $('.home-day__btn', homeDay).addEventListener('click', function (e) { e.stopPropagation(); playToday(); });
+    homeDay.addEventListener('click', function () { location.hash = '#/daily'; });
+    homeDay.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === homeDay) location.hash = '#/daily'; });
+    // up to date whenever home is shown or changes
+    new MutationObserver(renderHomeDay).observe($('#home-daily-meta'), { childList: true, characterData: true, subtree: true });
+    new MutationObserver(renderHomeDay).observe($('#resume'), { attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('hashchange', function () { if (routeNow() === 'home') renderHomeDay(); });
+    document.addEventListener('langchange', renderHomeDay);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) renderHomeDay(); });
+    renderHomeDay();
 
     // ------------------------------------------------------------------
     // Export / import

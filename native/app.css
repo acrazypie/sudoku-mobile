@@ -1387,7 +1387,8 @@ html[data-platform] .diff .sheet__close:focus-visible { outline: none; box-shado
 html[data-platform] .diff #new-restart { border: 1px solid var(--line-hi); border-radius: 999px; background: transparent; color: var(--text); }
 html[data-platform="ios"] .diff #new-restart { border-radius: 14px; }
 
-/* home: Continue and New game centred in the space under the title */
+/* home: a column filling the screen; the Daily challenge card (section 18)
+   takes the middle, Continue and New game sit at the bottom */
 html[data-platform] #screen-home .home {
     display: flex;
     flex-direction: column;
@@ -1395,10 +1396,6 @@ html[data-platform] #screen-home .home {
 }
 html[data-platform] #screen-home .home__intro { display: contents; }
 html[data-platform] #screen-home .home__intro .title { margin-bottom: 0; }
-html[data-platform] #screen-home .resume { margin-top: auto; }
-html[data-platform] #screen-home .home__menu { margin-bottom: auto; }
-/* no game to continue: New game alone takes the centre */
-html[data-platform] #screen-home .home:has(.resume[hidden]) .home__menu { margin-top: auto; }
 
 /* Select difficulty / Language cards: the website's ".diff[open] { animation:
    none }" also cancelled the closing animation, so the card vanished at once */
@@ -1534,3 +1531,97 @@ html[data-platform] .me-card:focus,
 html[data-platform] .me-card:focus-visible { outline: none; }
 html[data-platform] .trophy-new__ok:focus,
 html[data-platform] .trophy-new__ok:focus-visible { outline: none; }
+
+/* ═══ 17. NOTIFICATIONS (Me) ═════════════════════════════════════════ */
+html[data-platform] #set-ntime.is-off { opacity: 0.45; }
+html[data-platform] .native-notif-off { margin: 0.6rem 0.9rem 0; font-size: 0.82rem; color: var(--warn); }
+html[data-platform] .native-notif-off[hidden] { display: none; }
+/* reminder hour: a grid of hours in a card like Language */
+.time-grid { display: none; }
+html[data-platform] .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 2px; }
+html[data-platform] .time-grid button {
+    min-height: 46px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sys);
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    animation: up 0.4s var(--ease) both;
+}
+html[data-platform="ios"] .time-grid button { border-radius: 10px; }
+html[data-platform] .time-grid button.is-current { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+html[data-platform] .time-grid button:focus-visible { outline: none; }
+
+/* ═══ 18. HOME: DAILY CHALLENGE CARD (native/ui.js) ═══════════════════ */
+/* the small vertical card in the middle; Continue and New game at the bottom */
+.home-day { display: none; }
+html[data-platform] #screen-home .resume { margin-top: 1.6rem; }
+html[data-platform] #screen-home .home__menu { margin-bottom: 0; }
+html[data-platform] #screen-home .home:has(.resume[hidden]) .home__menu { margin-top: 1.6rem; }
+html[data-platform] .home-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(56%, 216px);
+    margin: auto;
+    padding: 22px 14px 14px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 var(--line-hi), 0 18px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s var(--ease);
+}
+html[data-platform][data-theme="light"] .home-day { box-shadow: 0 14px 34px rgba(20, 24, 42, 0.12); }
+html[data-platform] .home-day:active { transform: scale(0.98); }
+html[data-platform] .home-day:focus-visible { outline: none; }
+html[data-platform] .home-day::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 58%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
+    pointer-events: none;
+}
+html[data-platform] .home-day > * { position: relative; }
+html[data-platform] .home-day__cal { width: 60px; height: 60px; color: var(--accent); }
+html[data-platform] .home-day__cal svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html[data-platform] .home-day__num { font-family: var(--syne); font-weight: 700; font-size: 7.4px; fill: currentColor; stroke: none; }
+html[data-platform] .home-day__date { margin-top: 14px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+html[data-platform] .home-day__title { margin-top: 8px; font-family: var(--syne); font-size: 1.25rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; color: var(--text); }
+html[data-platform] .home-day__meta { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; font-size: 0.78rem; color: var(--mid); font-variant-numeric: tabular-nums; }
+html[data-platform] .home-day__meta b { font-weight: 600; color: var(--accent); }
+html[data-platform] .home-day__check {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 10px;
+    font-weight: 800;
+}
+html[data-platform] .home-day__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 18px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--sys);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+html[data-platform] .home-day__btn svg { width: 15px; height: 15px; fill: currentColor; }
+html[data-platform] .home-day__btn:focus-visible { outline: none; }
+html[data-platform] .home-day.is-done .home-day__btn { border: 1px solid var(--line-hi); background: transparent; color: var(--text); }

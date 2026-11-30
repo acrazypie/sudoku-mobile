@@ -15,6 +15,12 @@ const config: CapacitorConfig = {
       launchAutoHide: false,
       showSpinner: false,
     },
+    LocalNotifications: {
+      // the daily reminder and the monthly Ko-fi note (native/ui.js);
+      // a one-colour sudoku box in the status bar, tinted with the accent
+      smallIcon: 'ic_stat_sudoku',
+      iconColor: '#8fa8ff',
+    },
   },
 };
 
