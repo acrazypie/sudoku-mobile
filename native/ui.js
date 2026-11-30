@@ -658,6 +658,19 @@
         var SIX_HOURS = 6 * 3600 * 1000;
         var st = { kind: 'idle' };
         var installed = null;
+        // which APK of a release is this app's: the store app takes
+        // sudoku-vX.Y.apk, "Sudoku dev" (com.egenesio.sudoku.dev) takes
+        // dev-sudoku-vX.Y.apk. Installing the other one would update the
+        // other app. (The dev file must not start with "sudoku-": versions
+        // up to 1.8 took any sudoku-*.apk.)
+        var isDev = root.hasAttribute('data-dev');
+        function apkName() { return isDev ? /^dev-sudoku-v[\d.]+\.apk$/ : /^sudoku-v[\d.]+\.apk$/; }
+        async function loadInfo() {
+            if (installed) return;
+            var info = await AppP.getInfo();
+            installed = info.version;
+            isDev = /\.dev$/.test(info.id || '');
+        }
 
         var row = el(
             '<li><div class="toggle native-row" id="set-update">' +
@@ -685,7 +698,7 @@
         // the release's APK and its published checksum; none → nothing offered
         function fromRelease(r) {
             if (!r || r.draft || r.prerelease) return null;
-            var apk = (r.assets || []).filter(function (a) { return /^sudoku-[\w.-]*\.apk$/.test(a.name); })[0];
+            var apk = (r.assets || []).filter(function (a) { return apkName().test(a.name); })[0];
             if (!apk || apk.browser_download_url.indexOf('https://') !== 0) return null;
             var d = /^sha256:([0-9a-f]{64})$/i.exec(apk.digest || '');
             if (!d) return null;
@@ -716,7 +729,7 @@
             var ctrl = new AbortController();
             var timer = setTimeout(function () { ctrl.abort(); }, 15000);
             try {
-                if (!installed) installed = (await AppP.getInfo()).version;
+                await loadInfo();
                 var res = await fetch(LATEST, { headers: { Accept: 'application/vnd.github+json' }, signal: ctrl.signal });
                 if (!res.ok) throw new Error('GitHub ' + res.status);
                 var u = fromRelease(await res.json());
@@ -730,6 +743,8 @@
             }
         }
         function show(u) {
+            // a saved result from before this check existed may name the other app's APK
+            if (u && !apkName().test(u.name || '')) u = null;
             set(u && newer(u.version, installed) ? { kind: 'available', update: u } : { kind: 'latest' });
         }
         async function maybeCheck() {
@@ -737,7 +752,7 @@
             if (Date.now() - last > SIX_HOURS) return check();
             if (st.kind !== 'idle' && st.kind !== 'latest') return; // keep what's on screen
             // checked recently: show what that check found, against the version installed now
-            try { if (!installed) installed = (await AppP.getInfo()).version; } catch (e) {}
+            try { await loadInfo(); } catch (e) {}
             var u = null;
             try { u = JSON.parse(window.SudokuStorage.getItem(FOUND) || 'null'); } catch (e) {}
             show(u);

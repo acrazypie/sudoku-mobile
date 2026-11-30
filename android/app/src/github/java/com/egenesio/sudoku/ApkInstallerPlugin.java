@@ -2,6 +2,7 @@ package com.egenesio.sudoku;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -23,6 +24,9 @@ import java.security.MessageDigest;
  * Downloads a new Sudoku APK from its release, checks its SHA-256 against the
  * one GitHub published, and hands it to the system installer. The system asks
  * the user to confirm; Android keeps the install only if the signing key matches.
+ * An APK for another package (the store app's, seen from "Sudoku dev", or the
+ * other way round) is refused before the installer opens, since Android would
+ * offer it as an update to that other app.
  */
 @CapacitorPlugin(name = "ApkInstaller")
 public class ApkInstallerPlugin extends Plugin {
@@ -74,6 +78,13 @@ public class ApkInstallerPlugin extends Plugin {
                 if (!actual.equalsIgnoreCase(sha256)) {
                     file.delete();
                     call.reject("the download does not match the published checksum");
+                    return;
+                }
+                PackageInfo info = getContext().getPackageManager().getPackageArchiveInfo(file.getPath(), 0);
+                String own = getContext().getPackageName();
+                if (info == null || !own.equals(info.packageName)) {
+                    file.delete();
+                    call.reject("the download is not an update for this app (" + (info == null ? "unreadable" : info.packageName) + ", expected " + own + ")");
                     return;
                 }
                 getActivity().runOnUiThread(() -> {

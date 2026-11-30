@@ -2,7 +2,8 @@ name: Release
 
 # Push a tag like v1.2 → signed APK (sideloading, "github" flavor: updates itself
 # from these releases) + AAB (Play Store, "play" flavor: no self-update) attached
-# to a GitHub release named sudoku-v1.2.
+# to a GitHub release named sudoku-v1.2, plus dev-sudoku-v1.2.apk: the debug
+# build ("Sudoku dev", com.egenesio.sudoku.dev), which updates itself from it.
 # Needs the repo secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS (and ANDROID_KEY_PASSWORD only if it differs from the
 # store password). The app's versionName must match the tag (v1.2 → "1.2").
@@ -62,7 +63,7 @@ jobs:
         run: |
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
           echo "$KS" | base64 -d > "$ANDROID_KEYSTORE_FILE"
-          ./gradlew assembleGithubRelease bundlePlayRelease
+          ./gradlew assembleGithubRelease bundlePlayRelease assembleGithubDebug
           rm -f "$ANDROID_KEYSTORE_FILE"
 
       - name: Check signature and version
@@ -79,6 +80,12 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/sudoku-$TAG.apk"
           cp android/app/build/outputs/bundle/playRelease/app-play-release.aab "dist/sudoku-$TAG.aab"
+          # the dev build: its own package, signed with the same key. Named
+          # dev-…, never sudoku-…, so the store app's updater can't pick it
+          DEV=android/app/build/outputs/apk/github/debug/app-github-debug.apk
+          "$BT/aapt2" dump badging "$DEV" | grep -q "package: name='com.egenesio.sudoku.dev'" || { echo "::error::dev APK has the wrong package"; exit 1; }
+          "$BT/apksigner" verify --print-certs "$DEV" | grep "certificate DN"
+          cp "$DEV" "dist/dev-sudoku-$TAG.apk"
           (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - name: Publish GitHub release

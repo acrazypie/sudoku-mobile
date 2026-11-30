@@ -57,6 +57,13 @@ android {
         debug {
             applicationIdSuffix ".dev"
             versionNameSuffix "-dev"
+            // with the upload key at hand (CI, or a local keystore.properties)
+            // the dev build is signed with it too, so the dev-sudoku-vX.Y.apk
+            // of each release can update the one installed before; otherwise
+            // the machine's debug key
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
         release {
             if (hasReleaseSigning) {
