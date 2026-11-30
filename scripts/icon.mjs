@@ -3,8 +3,8 @@
 // accent with a white 7 (approved as direction E, docs/mockups/icon-v2).
 //
 // Drawn in SVG on a 512 grid and rendered with headless Chrome so it can use
-// Syne. Each digit is centred on its cell by its real outline (getBBox), not
-// by the font's baseline, so the 7 sits exactly in the middle of its square.
+// Syne. Each digit is centred on its cell by its ink (canvas measureText),
+// so the 7 sits exactly in the middle of its square.
 //
 //   renderIcon({ theme, size, background, file })
 //     theme       'light' (the app icon, white), 'paper' (light splash) or 'dark' (dark splash)
@@ -50,13 +50,19 @@ export function iconSvg(theme = 'light', { background = true } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${g}</svg>`;
 }
 
-// centres every digit on (data-cx, data-cy) by its outline once Syne has loaded
+// centres every digit on (data-cx, data-cy) by its ink, once Syne has loaded.
+// SVG getBBox() measures the font's line box (room for accents and
+// descenders), which put the 7 low; canvas measureText() gives the ink.
 const CENTRE = `document.fonts.ready.then(() => {
+  const ctx = document.createElement('canvas').getContext('2d');
   for (const t of document.querySelectorAll('text[data-cx]')) {
-    t.setAttribute('x', 0); t.setAttribute('y', 0);
-    const b = t.getBBox();
-    t.setAttribute('x', +t.dataset.cx - (b.x + b.width / 2));
-    t.setAttribute('y', +t.dataset.cy - (b.y + b.height / 2));
+    const cs = getComputedStyle(t);
+    ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' Syne';
+    const m = ctx.measureText(t.textContent);
+    // with text-anchor start at (x, baseline y) the ink spans
+    // x - left … x + right and y - ascent … y + descent
+    t.setAttribute('x', +t.dataset.cx + (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2);
+    t.setAttribute('y', +t.dataset.cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
   }
   document.body.dataset.ready = 1;
 });`;
