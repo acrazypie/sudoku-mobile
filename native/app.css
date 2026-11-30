@@ -1381,3 +1381,16 @@ html[data-platform] .diff .sheet__close:focus,
 html[data-platform] .diff .sheet__close:focus-visible { outline: none; box-shadow: none; }
 html[data-platform] .diff #new-restart { border: 1px solid var(--line-hi); border-radius: 999px; background: transparent; color: var(--text); }
 html[data-platform="ios"] .diff #new-restart { border-radius: 14px; }
+
+/* home: Continue and New game centred in the space under the title */
+html[data-platform] #screen-home .home {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--st) - var(--tab-space) - 2.7rem);
+}
+html[data-platform] #screen-home .home__intro { display: contents; }
+html[data-platform] #screen-home .home__intro .title { margin-bottom: 0; }
+html[data-platform] #screen-home .resume { margin-top: auto; }
+html[data-platform] #screen-home .home__menu { margin-bottom: auto; }
+/* no game to continue: New game alone takes the centre */
+html[data-platform] #screen-home .home:has(.resume[hidden]) .home__menu { margin-top: auto; }
