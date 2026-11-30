@@ -311,12 +311,6 @@ html[data-platform] .home__help {
     right: 0;
     z-index: 10;
 }
-/* "More" (daily, stats, how to play) is covered by the tabs and the ? button */
-html[data-platform] .home__menu > .label:nth-of-type(2),
-html[data-platform] .home__menu > .rows:not(#level-list) {
-    display: none;
-}
-
 /* play: compact header (only on the play screen) */
 html[data-platform] body[data-screen="play"] .playbar {
     position: fixed;
@@ -418,41 +412,10 @@ html[data-platform="android"] .num {
 html[data-platform="ios"] .num:active,
 html[data-platform="android"] .num:active { background: var(--accent-lo); }
 
-/* ═══ 3. HOME: continue card + level lists ═══════════════════════════ */
+/* ═══ 3. HOME: pills + lists ═══════════════════════════ */
 
 html[data-platform] .home__intro { padding-top: 1.6rem; }
-html[data-platform] .resume {
-    max-width: none;
-    border: 0;
-    padding: 1.1rem 1.1rem 1.1rem 1.3rem;
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-radius: 22px;
-}
-html[data-platform] .resume__meta { color: inherit; opacity: 0.75; }
-html[data-platform] .resume__arrow {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(10, 10, 10, 0.85);
-    font-size: 0;
-}
-html[data-platform] .resume__arrow::before {
-    content: "";
-    margin-left: 4px;
-    border-style: solid;
-    border-width: 9px 0 9px 15px;
-    border-color: transparent transparent transparent var(--accent);
-}
-html[data-platform="android"] .resume {
-    border-radius: 28px;
-    background: var(--m3-primary-container);
-    color: var(--m3-on-primary-container);
-}
-html[data-platform="android"] .resume__arrow { border-radius: 18px; width: 64px; height: 64px; background: var(--accent); }
-html[data-platform="android"] .resume__arrow::before { border-left-color: var(--accent-ink); }
+/* Continue and New game are the website's pills (see section 15) */
 
 /* lists: shared */
 html[data-platform] .rows { border: 0; }
@@ -481,9 +444,6 @@ html[data-platform="ios"] .rows {
     overflow: hidden;
 }
 html[data-platform="ios"] .rows li + li .row { box-shadow: inset 3.2rem 0 0 var(--group-bg), inset 0 0.5px 0 var(--group-line); }
-html[data-platform="ios"] #level-list .row__dots { display: inline-flex; }
-html[data-platform="ios"] #level-list .row__meta { display: none; }
-html[data-platform="ios"] #level-list .row { grid-template-columns: 2.2rem 1fr auto auto auto; }
 
 /* Android: segmented list cards — big outer corners, small inner ones */
 html[data-platform="android"] .rows { display: flex; flex-direction: column; gap: 3px; }
@@ -1114,7 +1074,7 @@ html[data-platform] .tabbar__item.has-update .tabbar__icon::after {
 
 /* ═══ 14. REDESIGN (family style): screen by screen ══════════════════ */
 
-/* home: one-line title, tonal resume card */
+/* home: one-line title */
 html[data-platform] .home__intro .tag { display: none; }
 html[data-platform] .home__intro .title {
     font-size: 4rem;
@@ -1124,7 +1084,6 @@ html[data-platform] .home__intro .title {
 }
 html[data-platform] .home__intro .title .accent { display: inline; }
 html[data-platform] .row__name { font-family: var(--sys); font-weight: 500; font-size: 1rem; letter-spacing: 0; }
-html[data-platform] .resume__label { font-size: 1.6rem; letter-spacing: -0.03em; }
 
 /* play: level + points in the header, chips, a rounded board, labelled tools */
 html[data-platform="android"] .playbar__title { flex-direction: row; align-items: baseline; gap: 8px; }
@@ -1330,3 +1289,95 @@ html[data-platform="ios"] body[data-screen="play"] .playbar { border-bottom: 0; 
 html[data-platform="ios"] .hint__actions .btn,
 html[data-platform="ios"] #dlg-win .actions .btn { border-radius: 14px; }
 html[data-platform="ios"] .ns-score .ns-val { color: var(--text); }
+
+/* ═══ 15. HOME PILLS + "SELECT DIFFICULTY" CARD (web game 2026-11) ═════
+   The website's home: Continue and New game are pills (light in the dark
+   theme, dark/accent in the light one) and the levels live in a floating
+   card. The app keeps only the pills: Daily and How to play are already the
+   Daily tab and the ? button. */
+html[data-platform] .home__menu > :not(#home-new) { display: none; }
+html[data-platform] .home__intro .lede { display: none; }
+html[data-platform] .resume,
+html[data-platform] #home-new {
+    max-width: none;
+    min-height: 68px;
+    border: 0;
+    font-family: var(--sys);
+}
+html[data-platform] .resume { min-height: 76px; margin-bottom: 0.2rem; }
+html[data-platform] .resume__label,
+html[data-platform] #home-new span { font-family: var(--sys); font-size: 1.06rem; font-weight: 600; letter-spacing: 0; }
+html[data-platform] .resume__meta { font-variant-numeric: tabular-nums; }
+html[data-platform] .home { gap: 0.6rem; }
+
+/* the card: numbered rows with the best time, as everywhere in the app */
+html[data-platform] .diff {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 1.2rem 16px 16px;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+html[data-platform="ios"] .diff { border-radius: 22px; }
+html[data-platform] .diff::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html[data-platform][data-theme="light"] .diff::backdrop { background: rgba(240, 238, 232, 0.55); }
+html[data-platform] .diff .sheet__head { padding: 0 6px; margin-bottom: 0.2rem; }
+html[data-platform] .diff .sheet__head h2 { font-size: 1.6rem; }
+html[data-platform] .diff .sheet__close { display: grid; place-items: center; background: var(--surface-2); color: var(--mid); }
+html[data-platform] .diff__warn { padding: 0 6px; margin-bottom: 0.8rem; }
+html[data-platform] .diff .diff__list { display: flex; flex-direction: column; gap: 3px; border: 0; }
+html[data-platform] .diff .row {
+    display: grid;
+    grid-template-columns: 30px 1fr auto auto;
+    gap: 14px;
+    min-height: 54px;
+    padding: 0 14px 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--surface-2);
+}
+html[data-platform] .diff .row:hover { padding-left: 12px; background: var(--surface-2); }
+html[data-platform] .diff .diff__list li:first-child .row { border-radius: 20px 20px 6px 6px; }
+html[data-platform] .diff .diff__list li:last-child .row { border-radius: 6px 6px 20px 20px; }
+html[data-platform="ios"] .diff .diff__list { gap: 0; border-radius: 14px; overflow: hidden; }
+html[data-platform="ios"] .diff .row,
+html[data-platform="ios"] .diff .diff__list li .row { border-radius: 0; }
+html[data-platform="ios"] .diff .diff__list li + li .row { box-shadow: inset 0 1px 0 var(--line); }
+html[data-platform] .diff .row__idx {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 0.66rem;
+    color: var(--mid);
+}
+html[data-platform="ios"] .diff .row__idx { background: none; color: var(--dim); }
+html[data-platform] .diff .row__meta { display: block; font-size: 0.8rem; color: var(--mid); font-variant-numeric: tabular-nums; }
+html[data-platform] .diff .row__name { font-family: var(--sys); font-size: 1rem; font-weight: 500; }
+html[data-platform] .diff .row__arrow,
+html[data-platform] .diff .row:hover .row__arrow {
+    width: 8px;
+    height: 8px;
+    border: solid var(--dim);
+    border-width: 1.8px 1.8px 0 0;
+    transform: rotate(45deg);
+    margin-right: 2px;
+}
+html[data-platform] .diff .row__arrow::before { display: none; }
+html[data-platform] .diff #new-restart {
+    width: 100%;
+    margin: 12px 0 0;
+    min-height: 50px;
+    font-family: var(--sys);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+html[data-platform] .diff .sheet__close:focus,
+html[data-platform] .diff .sheet__close:focus-visible { outline: none; box-shadow: none; }
+html[data-platform] .diff #new-restart { border: 1px solid var(--line-hi); border-radius: 999px; background: transparent; color: var(--text); }
+html[data-platform="ios"] .diff #new-restart { border-radius: 14px; }

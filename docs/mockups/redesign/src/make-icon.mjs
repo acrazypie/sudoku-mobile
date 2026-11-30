@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir, tmpdir } from 'node:os';
 import sharp from 'sharp';
-import { iconSvg } from '../../../../scripts/icon.mjs';
+import { iconSvg } from './pencil-icon.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, '..');

@@ -18,7 +18,10 @@ import sharp from 'sharp';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../../../..');
-const outDir = join(here, '..');
+// SET=websync renders the proposal for the web game's newer home (New game
+// pill + "Select difficulty" card) into docs/mockups/websync instead
+const SET = process.env.SET || 'redesign';
+const outDir = SET === 'websync' ? join(here, '../../websync') : join(here, '..');
 const build = join(tmpdir(), 'sudoku-redesign-mockups');
 const fontDir = join(root, 'web/fonts');
 const CHROME =
@@ -87,6 +90,7 @@ const P = {
   pencil: 'M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z',
   bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7V16h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z',
   help: 'M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6M12 17.2h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  plus: 'M12 5v14M5 12h14',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4',
   flame: 'M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1.5 2-2 3.5-2 5-1-1-1.5-2-1.5-3C8 10 6 12 6 15a6 6 0 0 0 6 6Z',
   clock: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 9v4l2.5 2.5M9.5 2.5h5',
@@ -256,6 +260,30 @@ ${p === 'ios' ? `<header class="appbar ios-bar">${glass('close')}<span class="sp
   </div>
 </main>${tabBar(p, 'settings')}${homeInd}`;
   },
+};
+
+// ─── web sync proposal: New game pill + "Select difficulty" card ─────────
+const pillPlay = '<svg class="ic fill" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>';
+function syncHome(p, { resume }) {
+  return `${statusBar(p)}
+<main class="page">
+  <div class="topright">${p === 'ios' ? `<span class="glassbtn">${ic('help')}</span>` : `<span class="iconbtn">${ic('help')}</span>`}</div>
+  <h1 class="hero">Sudoku<span class="acc">.</span></h1>
+  ${resume ? `<div class="pill pill--resume"><span><b>Continue</b><small>Hard · 04:21</small></span>${pillPlay}</div>` : ''}
+  <div class="pill pill--new"><b>New game</b>${ic('plus')}</div>
+</main>${tabBar(p, 'play')}${homeInd}`;
+}
+const syncScreens = {
+  '1-home': (p) => syncHome(p, { resume: false }),
+  '2-home-continue': (p) => syncHome(p, { resume: true }),
+  '3-difficulty': (p) => `${syncHome(p, { resume: true })}
+<div class="scrim blur"></div>
+<div class="diffcard">
+  <div class="diffcard__head"><h2 class="sheet__t">Select difficulty</h2><span class="xbtn">${ic('close')}</span></div>
+  <p class="diffcard__warn">Your current game will be lost.</p>
+  <div class="list">${LEVELS.map(([n, b], i) => `<div class="row"><span class="idx">0${i + 1}</span><span class="row__n">${n}</span>${b ? `<span class="row__v">best ${b}</span>` : ''}${ic('chev', 'chev')}</div>`).join('')}</div>
+  <span class="btn ghost wide">Restart this puzzle</span>
+</div>${homeInd}`,
 };
 
 // ─── styles ──────────────────────────────────────────────────────────────
@@ -457,6 +485,24 @@ body.light .seg span.on{background:#fff}
 .ios .resume .fab{border-radius:50%}
 .val{font-size:15px;color:var(--mid)}
 .ios .srow .chev{margin-left:2px}
+/* web sync: pills and the difficulty card */
+.pill{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 24px;border-radius:34px;background:#efefef;color:#17171a;margin-bottom:10px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.pill b{font-size:17px;font-weight:600}
+.pill small{display:block;font-size:13px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:2px}
+.pill .ic{width:22px;height:22px;stroke-width:2.2}
+.pill--resume{min-height:76px}
+body.light .pill{background:#17171a;color:#fafafa}
+body.light .pill--new{background:var(--accent);color:#fff}
+.tonal-ic.sm{width:32px;height:32px}.tonal-ic.sm .ic{width:17px;height:17px}
+.scrim.blur{background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+body.light .scrim.blur{background:rgba(240,238,232,.55)}
+.diffcard{position:absolute;left:16px;right:16px;top:150px;padding:20px 16px 16px;border-radius:28px;background:var(--raise);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ios .diffcard{border-radius:22px}
+.diffcard__head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 4px}
+.xbtn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--raise2);color:var(--mid)}.xbtn .ic{width:16px;height:16px;stroke-width:2.2}
+.diffcard__warn{font-size:13px;color:var(--mid);padding:0 6px 12px}
+.diffcard .row{background:var(--raise2)}
+.btn.wide{display:flex;width:100%;margin-top:12px}
 /* settings */
 .group{display:flex;flex-direction:column;gap:3px}
 .srow{display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 14px;background:var(--raise);border-radius:6px}
@@ -537,7 +583,13 @@ async function iconSheet() {
 
 // ─── render ──────────────────────────────────────────────────────────────
 const variants = [];
-for (const p of ['android', 'ios']) {
+if (SET === 'websync') {
+  Object.assign(screens, syncScreens);
+  for (const key of Object.keys(syncScreens)) variants.push({ p: 'android', key, theme: 'dark' });
+  variants.push({ p: 'android', key: '2-home-continue', theme: 'light', name: '4-home-continue-light' });
+  variants.push({ p: 'android', key: '3-difficulty', theme: 'light', name: '5-difficulty-light' });
+}
+for (const p of SET === 'websync' ? [] : ['android', 'ios']) {
   for (const key of Object.keys(screens)) variants.push({ p, key, theme: 'dark' });
   variants.push({ p, key: '1-home', theme: 'light', name: '8-home-light' });
   variants.push({ p, key: '2-play', theme: 'light', name: '9-play-light' });
@@ -561,6 +613,7 @@ for (const v of variants) {
   shots[v.p].push(png);
 }
 for (const p of ['ios', 'android']) {
+  if (!shots[p].length) continue;
   const gap = 24;
   const tiles = await Promise.all(shots[p].map((f) => sharp(f).resize(W, H).png().toBuffer()));
   await sharp({ create: { width: tiles.length * W + (tiles.length + 1) * gap, height: H + 2 * gap, channels: 3, background: '#0e0e10' } })
@@ -568,5 +621,8 @@ for (const p of ['ios', 'android']) {
     .png()
     .toFile(join(outDir, p, `0-${p}-overview.png`));
 }
-await iconSheet();
-console.log('docs/mockups/redesign: ' + variants.length + ' screens + 2 overviews + icon options');
+if (SET === 'websync') console.log('docs/mockups/websync: ' + variants.length + ' screens + overview');
+else {
+  await iconSheet();
+  console.log('docs/mockups/redesign: ' + variants.length + ' screens + 2 overviews + icon options');
+}

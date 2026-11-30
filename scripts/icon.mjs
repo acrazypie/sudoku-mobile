@@ -1,100 +1,83 @@
-// The app icon: a pencil writing on a sudoku grid that lies flat in
-// perspective (approved in docs/mockups/redesign/icon-pencil.png).
-// One 512-unit SVG per theme; `background: false` leaves only the drawing,
-// for the Android adaptive foreground and the splash screens.
-// Used by scripts/make-assets.mjs and docs/mockups/redesign/src/make-icon.mjs.
+// The app icon: one sudoku box in the middle of a game. A hairline 3×3
+// grid, five digits in periwinkle shades (Syne) and the selected cell in the
+// accent with a white 7 (approved as direction E, docs/mockups/icon-v2).
+//
+// Drawn in SVG on a 512 grid and rendered with headless Chrome so it can use
+// Syne. Each digit is centred on its cell by its real outline (getBBox), not
+// by the font's baseline, so the 7 sits exactly in the middle of its square.
+//
+//   renderIcon({ theme, size, background, file })
+//     theme       'light' (the app icon, white), 'paper' (light splash) or 'dark' (dark splash)
+//     background  false: transparent (adaptive foreground, splash marks)
+//     share       how much of the canvas the drawing fills (default 1)
+import { execFileSync } from 'node:child_process';
+import { writeFile, mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { homedir, tmpdir } from 'node:os';
 
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SYNE = join(root, 'web/fonts/syne-latin-700-normal.woff2');
+export const CHROME =
+  process.env.CHROME ||
+  join(homedir(), '.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell');
+
+// periwinkle, light to deep (the app's accent family)
+const RAMP = ['#c9d6ff', '#b3c4ff', '#9db2ff', '#8fa8ff', '#7d93f0', '#6b7fe0', '#5a6cd0', '#4a5bbd', '#3f4fae'];
 export const THEMES = {
-  dark: {
-    bg1: '#26262a', bg2: '#141416',
-    tile: '#8fa8ff', tileTop: '#c9d5ff',
-    body: ['#a9bcff', '#7f97ee', '#5a72cf'], wood: '#e9dcc8', woodShade: '#cbb99e', lead: '#1c2240',
-    band: '#e4e8f4', bandShade: '#b9c0d6', cap: '#3a4b8f', capShade: '#2b386e',
-    spark: '#f5b73b', glow: '#f5b73b',
-  },
-  light: {
-    bg1: '#ffffff', bg2: '#eceae4',
-    tile: '#5f7fc4', tileTop: '#a9bde8',
-    body: ['#7f9fd6', '#5a7cbd', '#3f5c9c'], wood: '#f1e6d4', woodShade: '#d6c4a6', lead: '#1d2747',
-    band: '#eef1f8', bandShade: '#c3cadc', cap: '#2f4677', capShade: '#22345c',
-    spark: '#f0a23a', glow: '#f7b25a',
-  },
+  light: { bg: '#ffffff', line: '#e3e1dc', cell: '#8fa8ff', onCell: '#ffffff' },
+  dark: { bg: '#1b1b1b', line: '#3a3a40', cell: '#8fa8ff', onCell: '#ffffff' },
+  // on the light splash (#f0eee8) the grid needs a little more contrast
+  paper: { bg: '#f0eee8', line: '#d6d3cc', cell: '#8fa8ff', onCell: '#ffffff' },
 };
 
-export function iconSvg(t, { background = true } = {}) {
-  const c = THEMES[t];
-  // one grid lying flat, seen in perspective: 4 × 4 cells whose column lines
-  // converge toward the back and whose rows get deeper toward the viewer.
-  // Row boundaries come from a pinhole projection of evenly spaced lines.
-  const N = 4;
-  const rows = [{ op: 0.3 }, { op: 0.5 }, { op: 0.72 }, { op: 0.92 }];
-  const far = 3.2, near = 1.6; // distance of the back and front edges
-  const yTop = 276, yBot = 420, halfFront = 150;
-  const z = (v) => far + (near - far) * v; // v: 0 back → 1 front
-  const yOf = (v) => {
-    const s = (1 / z(v) - 1 / far) / (1 / near - 1 / far);
-    return yTop + (yBot - yTop) * s;
-  };
-  const hwOf = (v) => (halfFront * near) / z(v);
-  const pt = (u, v) => [256 + (u - 0.5) * 2 * hwOf(v), yOf(v)];
-  const gap = 0.08; // gap between cells, in cell units
-  const R = 0.26; // corner rounding, as a share of each edge
-  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const f = (p) => p.map((n) => n.toFixed(1)).join(' ');
-  // a quad with rounded corners: straight edges, a curve through each corner
-  const roundQuad = (q) => {
-    let d = `M${f(lerp(q[0], q[1], R))}`;
-    for (let i = 0; i < 4; i++) {
-      const a = q[i], b = q[(i + 1) % 4], c = q[(i + 2) % 4];
-      d += `L${f(lerp(a, b, 1 - R))}Q${f(b)} ${f(lerp(b, c, R))}`;
-    }
-    return d + 'Z';
-  };
-  let grid = '';
-  for (let r = 0; r < N; r++) {
-    for (let k = 0; k < N; k++) {
-      const u0 = (k + gap) / N, u1 = (k + 1 - gap) / N;
-      const v0 = (r + gap) / N, v1 = (r + 1 - gap) / N;
-      grid += `<path d="${roundQuad([pt(u0, v0), pt(u1, v0), pt(u1, v1), pt(u0, v1)])}" fill="url(#tile${r})"/>`;
-    }
+// [column, row, digit, colour]; the centre cell is the selected one
+const DIGITS = [[0, 0, '5', RAMP[6]], [2, 0, '3', RAMP[4]], [1, 1, '7', 'on'], [0, 2, '9', RAMP[2]], [2, 2, '1', RAMP[7]]];
+
+export function iconSvg(theme = 'light', { background = true } = {}) {
+  const c = THEMES[theme];
+  const x0 = 106, s = 100;
+  let g = background ? `<rect width="512" height="512" fill="${c.bg}"/>` : '';
+  g += `<rect x="${x0}" y="${x0}" width="300" height="300" rx="40" fill="none" stroke="${c.line}" stroke-width="10"/>`;
+  for (let k = 1; k < 3; k++) {
+    g += `<path d="M${x0 + k * s} ${x0 + 14}V${x0 + 300 - 14}M${x0 + 14} ${x0 + k * s}H${x0 + 300 - 14}" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`;
   }
-  // pencil drawn along +x from its tip, then rotated into place
-  const half = 30;
-  const pencil = `
-    <g transform="translate(232 300) rotate(-42)">
-      <ellipse cx="6" cy="16" rx="150" ry="10" fill="#000" opacity="${t === 'dark' ? 0.35 : 0.12}" filter="url(#soft)"/>
-      <path d="M0 0 L64 ${-half} L64 ${half} Z" fill="${c.wood}"/>
-      <path d="M0 0 L64 ${half * 0.33} L64 ${half} Z" fill="${c.woodShade}"/>
-      <path d="M0 0 L20 ${-half * 0.31} L20 ${half * 0.31} Z" fill="${c.lead}"/>
-      <path d="M64 ${-half} h178 v${half * 0.66} h-178 z" fill="${c.body[0]}"/>
-      <path d="M64 ${-half * 0.34} h178 v${half * 0.68} h-178 z" fill="${c.body[1]}"/>
-      <path d="M64 ${half * 0.34} h178 v${half * 0.66} h-178 z" fill="${c.body[2]}"/>
-      <path d="M64 ${-half} q-10 ${half * 0.34} -10 ${half * 0.34}" fill="none"/>
-      <rect x="242" y="${-half}" width="24" height="${2 * half}" fill="${c.band}"/>
-      <rect x="242" y="${half * 0.34}" width="24" height="${half * 0.66}" fill="${c.bandShade}"/>
-      <path d="M266 ${-half} h22 a18 18 0 0 1 18 18 v${2 * half - 36} a18 18 0 0 1 -18 18 h-22 z" fill="${c.cap}"/>
-      <path d="M266 ${half * 0.34} h40 v${half * 0.66 - 18} a18 18 0 0 1 -18 18 h-22 z" fill="${c.capShade}"/>
-    </g>`;
-  const sparks = `
-    <g stroke="${c.spark}" stroke-width="9" stroke-linecap="round">
-      <path d="M176 246 l18 18"/>
-      <path d="M292 300 l20 -12"/>
-      <path d="M236 228 v20" opacity=".7"/>
-    </g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient>
-    ${rows.map((r, i) => `<linearGradient id="tile${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${i === 0 ? c.tileTop : c.tile}" stop-opacity="${r.op * 0.8}"/><stop offset="1" stop-color="${c.tile}" stop-opacity="${r.op}"/></linearGradient>`).join('')}
-    <radialGradient id="glow"><stop offset="0" stop-color="${c.glow}" stop-opacity=".55"/><stop offset="1" stop-color="${c.glow}" stop-opacity="0"/></radialGradient>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-    <filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-  </defs>
-  ${background ? '<rect width="512" height="512" fill="url(#bg)"/>' : ''}
-  <g filter="url(#blur)" opacity=".55">${grid}</g>
-  ${grid}
-  <ellipse cx="236" cy="300" rx="90" ry="34" fill="url(#glow)"/>
-  ${sparks}
-  ${pencil}
-</svg>`;
+  g += `<rect x="${x0 + s + 12}" y="${x0 + s + 12}" width="${s - 24}" height="${s - 24}" rx="18" fill="${c.cell}"/>`;
+  g += `<g font-family="Syne" font-weight="700" font-size="70">${DIGITS.map(
+    ([col, row, d, fill]) =>
+      `<text data-cx="${x0 + col * s + s / 2}" data-cy="${x0 + row * s + s / 2}" fill="${fill === 'on' ? c.onCell : fill}">${d}</text>`,
+  ).join('')}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${g}</svg>`;
 }
 
+// centres every digit on (data-cx, data-cy) by its outline once Syne has loaded
+const CENTRE = `document.fonts.ready.then(() => {
+  for (const t of document.querySelectorAll('text[data-cx]')) {
+    t.setAttribute('x', 0); t.setAttribute('y', 0);
+    const b = t.getBBox();
+    t.setAttribute('x', +t.dataset.cx - (b.x + b.width / 2));
+    t.setAttribute('y', +t.dataset.cy - (b.y + b.height / 2));
+  }
+  document.body.dataset.ready = 1;
+});`;
+
+let n = 0;
+export async function renderIcon({ theme = 'light', size = 1024, background = true, share = 1, file }) {
+  const build = join(tmpdir(), 'sudoku-icon');
+  await mkdir(build, { recursive: true });
+  const d = Math.round(size * share);
+  const html = `<!doctype html><html><head><style>
+@font-face{font-family:Syne;src:url(file://${SYNE});font-weight:700}
+html,body{margin:0;background:${background ? THEMES[theme].bg : 'transparent'}}
+svg{display:block;width:${d}px;height:${d}px;margin:${(size - d) / 2}px}
+</style></head><body>${iconSvg(theme, { background })}<script>${CENTRE}</script></body></html>`;
+  const page = join(build, `icon-${process.pid}-${n++}.html`);
+  await writeFile(page, html);
+  await mkdir(dirname(file), { recursive: true });
+  execFileSync(CHROME, [
+    '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+    '--default-background-color=00000000', `--window-size=${size},${size}`,
+    '--virtual-time-budget=3000', `--screenshot=${file}`, `file://${page}`,
+  ], { stdio: 'ignore' });
+  return file;
+}
