@@ -208,7 +208,7 @@ html[data-platform="android"] .tabbar {
     position: fixed;
     z-index: 400;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     font-family: var(--sys);
 }
 html[data-platform] body[data-screen="play"] .tabbar,
@@ -511,14 +511,19 @@ html[data-platform] .native-icon svg { width: 18px; height: 18px; }
 html[data-platform] .native-value { color: var(--mid); font-size: 0.85rem; }
 html[data-platform] .native-chevron { color: var(--dim); margin-left: -0.4rem; }
 html[data-platform] .native-chevron svg { width: 18px; height: 18px; }
-/* the language <select> covers its row, so a tap opens the system picker */
-html[data-platform] .native-select {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    opacity: 0;
-    font-size: 16px;
-}
+/* language card (native/ui.js): the Select difficulty card's rows, with a
+   check on the current language instead of best times */
+html[data-platform] .native-lang .row { grid-template-columns: 30px 1fr auto; }
+html[data-platform] .native-lang .row__idx { font-size: 0.62rem; letter-spacing: 0.04em; }
+html[data-platform] .native-lang .native-check { display: grid; place-items: center; width: 22px; height: 22px; opacity: 0; }
+html[data-platform] .native-lang .native-check svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html[data-platform] .native-lang .row.is-current .native-check { opacity: 1; }
+html[data-platform] .native-lang .row.is-current .row__name { color: var(--accent); font-weight: 600; }
+html[data-platform] .native-lang .row.is-current .row__idx { background: var(--accent); color: var(--surface); }
+html[data-platform="ios"] .native-lang .row.is-current .row__idx { background: none; color: var(--accent); }
+html[data-platform] .native-lang .sheet__close:focus,
+html[data-platform] .native-lang .sheet__close:focus-visible,
+html[data-platform] .native-lang .row:focus-visible { outline: none; }
 
 /* iOS: inset grouped rows, coloured icon squares, one-line rows */
 html[data-platform="ios"] .toggles {
@@ -1394,3 +1399,138 @@ html[data-platform] #screen-home .resume { margin-top: auto; }
 html[data-platform] #screen-home .home__menu { margin-bottom: auto; }
 /* no game to continue: New game alone takes the centre */
 html[data-platform] #screen-home .home:has(.resume[hidden]) .home__menu { margin-top: auto; }
+
+/* Select difficulty / Language cards: the website's ".diff[open] { animation:
+   none }" also cancelled the closing animation, so the card vanished at once */
+@keyframes diff-out { to { opacity: 0; transform: scale(0.94); } }
+html[data-platform] .diff.closing { animation: diff-out 0.2s ease forwards; }
+html[data-platform] .diff.closing::backdrop { animation: fade-out 0.2s ease forwards; }
+
+/* ═══ 16. ME TAB, TROPHIES, LOCKED LEVELS, DEV BUILD ═════════════════ */
+
+/* debug builds ("Sudoku dev"): green accent and "dev" under the title */
+html[data-platform][data-dev] { --accent: #6fd08f; }
+html[data-platform][data-dev][data-theme="light"] { --accent: #1d8a4a; }
+.home__dev { display: none; }
+html[data-platform][data-dev] .home__dev {
+    display: block;
+    margin: -1.3rem 0 0.4rem 0.2rem;
+    font-family: var(--syne);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+}
+
+/* Trophies and Statistics cards on top of Me */
+.me-cards, .me-sub, .stats-back, .trophy-new { display: none; }
+html[data-platform] .me-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 1.4rem; }
+html[data-platform] .me-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 92px;
+    padding: 14px 14px 14px 16px;
+    border-radius: 26px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    transition: transform 0.2s var(--ease);
+}
+html[data-platform="ios"] .me-card { border-radius: 20px; }
+html[data-platform] .me-card:active { transform: scale(0.98); }
+html[data-platform] .me-card--trophies {
+    background: linear-gradient(120deg, color-mix(in srgb, #f5b73b 18%, var(--surface)), var(--surface) 70%);
+}
+html[data-platform] .me-card__art { flex: none; display: grid; place-items: center; width: 60px; height: 60px; }
+html[data-platform] .me-card__art .medal { width: 60px; height: 60px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }
+html[data-platform] .me-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html[data-platform] .me-card__title { font-family: var(--sys); font-size: 1.15rem; font-weight: 600; }
+html[data-platform] .me-card__sub { font-size: 0.85rem; color: var(--mid); font-variant-numeric: tabular-nums; }
+html[data-platform] .me-card__medals { display: flex; flex: none; }
+html[data-platform] .me-card__medals .medal { width: 24px; height: 24px; margin-left: -5px; }
+html[data-platform] .me-cards .native-chevron { margin-left: 0; }
+
+/* sub-pages (Game settings, Trophies) replace the Me page */
+html[data-platform] #dlg-settings[data-sub] > :not(.me-sub) { display: none !important; }
+html[data-platform] #dlg-settings[data-sub="game"] .me-sub[data-sub="game"],
+html[data-platform] #dlg-settings[data-sub="trophies"] .me-sub[data-sub="trophies"] {
+    display: block;
+    animation: sub-in 0.3s var(--ease);
+}
+html[data-platform] .me-sub.leaving { animation: sub-out 0.18s ease forwards !important; }
+@keyframes sub-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes sub-out { to { opacity: 0; transform: translateX(28px); } }
+html[data-platform] .me-sub__head { display: flex; align-items: center; gap: 10px; margin: -0.6rem 0 1.2rem -6px; }
+html[data-platform] .me-sub__head h2 { font-family: var(--syne); font-size: 2rem; line-height: 1.1; letter-spacing: -0.04em; }
+html[data-platform] .me-sub__intro { margin: 0 0.4rem 1.2rem; color: var(--mid); font-size: 0.92rem; line-height: 1.45; }
+
+/* Trophies page: one card per medal */
+html[data-platform] .trophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html[data-platform] .tcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 12px 16px;
+    border-radius: 24px;
+    background: var(--surface);
+    text-align: center;
+    animation: up 0.5s var(--ease) both;
+    animation-delay: calc(var(--k, 0) * 50ms);
+}
+html[data-platform="ios"] .tcard { border-radius: 18px; }
+html[data-platform] .tcard .medal { width: 84px; height: 84px; margin-bottom: 8px; }
+html[data-platform] .tcard.is-earned .medal { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3)); }
+html[data-platform] .tcard:not(.is-earned) .medal { opacity: 0.75; }
+html[data-platform] .tcard__name { font-family: var(--syne); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+html[data-platform] .tcard:not(.is-earned) .tcard__name { color: var(--mid); }
+html[data-platform] .tcard__sub { margin-top: 4px; font-size: 0.78rem; line-height: 1.35; color: var(--mid); }
+html[data-platform] .tcard__bar { width: 80%; height: 5px; margin-top: 10px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+html[data-platform] .tcard__bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+html[data-platform] .tcard__count { margin-top: 5px; font-size: 0.72rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* Statistics: back to Me */
+html[data-platform] .stats-back { display: grid; margin: -0.4rem 0 0.6rem -6px; }
+
+/* Select difficulty: locked levels */
+html[data-platform] .diff .row.is-locked { cursor: default; }
+html[data-platform] .diff .row.is-locked .row__name,
+html[data-platform] .diff .row.is-locked .row__idx { opacity: 0.45; }
+html[data-platform] .diff .row.is-locked .row__arrow { display: none; }
+html[data-platform] .diff .row.is-locked .row__meta { display: flex; align-items: center; gap: 5px; color: var(--dim); }
+html[data-platform] .row__lock svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+html[data-platform] .diff .row.shake { animation: shake 0.4s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+/* New trophy card (over the win screen) */
+html[data-platform] .trophy-new[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% - 48px);
+    max-width: 360px;
+    padding: 1.8rem 1.4rem 1.4rem;
+    border-radius: 28px;
+    background: var(--surface);
+    text-align: center;
+    animation: pop-in 0.5s var(--spring);
+}
+html[data-platform="ios"] .trophy-new[open] { border-radius: 22px; }
+html[data-platform] .trophy-new.closing { animation: diff-out 0.2s ease forwards; }
+html[data-platform] .trophy-new::backdrop { background: rgba(0, 0, 0, 0.5); }
+html[data-platform] .trophy-new__medal .medal {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35));
+    animation: medal-in 0.8s var(--spring) both 0.1s;
+}
+@keyframes medal-in { from { opacity: 0; transform: translateY(-24px) rotate(-12deg) scale(0.6); } }
+html[data-platform] .trophy-new .tag { margin: 0.8rem 0 0.2rem; color: var(--gold); }
+html[data-platform] .trophy-new__title { font-family: var(--syne); font-size: 2rem; letter-spacing: -0.04em; }
+html[data-platform] .trophy-new__text { margin: 0.5rem 0 1.3rem; color: var(--mid); font-size: 0.95rem; line-height: 1.45; }
+html[data-platform] .trophy-new__ok { width: 100%; min-height: 50px; font-family: var(--sys); font-weight: 600; letter-spacing: 0; text-transform: none; }
+html[data-platform] .me-card:focus,
+html[data-platform] .me-card:focus-visible { outline: none; }
+html[data-platform] .trophy-new__ok:focus,
+html[data-platform] .trophy-new__ok:focus-visible { outline: none; }

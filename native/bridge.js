@@ -16,6 +16,19 @@
     // (js/platform.js sets the same value again later).
     root.dataset.platform = platform;
 
+    // Debug builds (com.egenesio.sudoku.dev, "Sudoku dev") are green and say
+    // "dev" on home (native/app.css). The flag is remembered for the next
+    // launch so the colour is right from the first frame.
+    try {
+        if (localStorage.getItem('native:dev') === '1') root.dataset.dev = '';
+    } catch (e) {}
+    if (P.App && P.App.getInfo) P.App.getInfo().then(function (info) {
+        var dev = /\.dev$/.test(info.id || '');
+        if (dev) root.dataset.dev = '';
+        else delete root.dataset.dev;
+        try { localStorage.setItem('native:dev', dev ? '1' : '0'); } catch (e) {}
+    }).catch(function () {});
+
     // -----------------------------------------------------------------
     // Storage: window.SudokuStorage, backed by @capacitor/preferences.
     // The game reads synchronously, so everything is loaded into memory
@@ -191,13 +204,21 @@
     // (the game stays saved) → exit from home.
     // -----------------------------------------------------------------
     onApp('backButton', function () {
-        var dlg = document.querySelector('dialog[open]');
+        // the top-most open dialog (the last one in the page), so a card
+        // over the win screen or the Me page closes before what's under it
+        var open = document.querySelectorAll('dialog[open]');
+        var dlg = open[open.length - 1];
         if (dlg && dlg.id !== 'dlg-over') {
             // the game's own cancel handler closes it (same as Esc)
             dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
             return;
         }
         var route = location.hash.replace(/^#\/?/, '').split('/')[0];
+        // Statistics is opened from the Me tab, so back returns there
+        if (route === 'stats' && window.SudokuNative && window.SudokuNative.openMe) {
+            window.SudokuNative.openMe();
+            return;
+        }
         if (route && route !== 'home') {
             window.dispatchEvent(new Event('pagehide')); // game saves on pagehide
             location.hash = '#/';

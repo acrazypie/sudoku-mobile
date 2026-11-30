@@ -52,6 +52,12 @@ android {
         play { dimension "store" }
     }
     buildTypes {
+        // debug builds install next to the store app ("Sudoku dev"), so
+        // testing on a phone never replaces it or wipes its games
+        debug {
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+        }
         release {
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release

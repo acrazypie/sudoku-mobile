@@ -31,6 +31,16 @@
         es: { kofi: "Apóyame en Ko-fi", thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más', kofiAskTitle: '¿Te gusta Sudoku?', kofiAskText: 'Es gratis, sin anuncios ni rastreo. Si quieres apoyarlo, puedes invitarme a un café en Ko-fi.', kofiNever: 'No volver a mostrar', notNow: 'Ahora no', updTitle: "Actualizaciones", updLatest: "Al día", updAvailable: "Está disponible la versión {v}", updChecking: "Buscando actualizaciones…", updInstall: "Instalar", updInstalling: "Descargando… {p}%", updPerm: "Permite las instalaciones desde Sudoku en los ajustes que se acaban de abrir y vuelve a tocar Instalar.", updError: "La actualización falló: {m}", updCheck: "Buscar", updFoot: "Desde las versiones de Sudoku en GitHub, comprobadas con el SHA-256 publicado. Tus partidas y estadísticas se conservan." },
         ja: { kofi: "Ko-fiで応援する", thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他', kofiAskTitle: 'Sudokuを楽しんでいますか？', kofiAskText: '無料で、広告もトラッキングもありません。応援していただけるなら、Ko-fiでコーヒーをおごってください。', kofiNever: '今後表示しない', notNow: 'あとで', updTitle: "アップデート", updLatest: "最新です", updAvailable: "バージョン {v} が利用できます", updChecking: "アップデートを確認中…", updInstall: "インストール", updInstalling: "ダウンロード中… {p}%", updPerm: "開いた設定でSudokuからのインストールを許可し、もう一度「インストール」をタップしてください。", updError: "アップデートに失敗しました: {m}", updCheck: "確認", updFoot: "GitHubのSudokuリリースから配布され、公開されたSHA-256で検証されます。ゲームと統計は残ります。" },
     };
+    // the Me tab, its sub-pages, trophies and locked levels
+    var STR_ME = {
+        en: { monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
+        it: { monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
+        fr: { monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
+        de: { monthly: 'Monatlich', monthlyIntro: 'Eine Medaille für jeden Monat, in dem du alle Tagesrätsel löst.', monthNeed: 'Löse jedes Tagesrätsel', monthText: 'Du hast jedes Tagesrätsel im {m} gelöst.', earnedN: '{n} erhalten', me: 'Profil', trophies: 'Trophäen', gameSettings: 'Spieleinstellungen', wonN: '{n} gewonnen', trophyNew: 'Neue Trophäe', trophyText: 'Du hast die Stufe {lv} freigeschaltet. Jede freigeschaltete Stufe bringt eine Medaille.', trophyNeed: 'Gewinne {n} Spiele auf {lv}', trophyEarned: 'Erhalten am {d}', trophiesIntro: 'Gewinne Spiele, um schwerere Stufen freizuschalten. Jede freigeschaltete Stufe bringt eine Medaille.', great: 'Super!' },
+        es: { monthly: 'Mensuales', monthlyIntro: 'Una medalla por cada mes en el que resuelvas todos los puzles diarios.', monthNeed: 'Resuelve todos los puzles diarios', monthText: 'Has resuelto todos los puzles diarios de {m}.', earnedN: '{n} conseguidos', me: 'Perfil', trophies: 'Trofeos', gameSettings: 'Ajustes de juego', wonN: '{n} ganadas', trophyNew: 'Nuevo trofeo', trophyText: 'Has desbloqueado el nivel {lv}. Cada nivel desbloqueado te da una medalla.', trophyNeed: 'Gana {n} partidas en {lv}', trophyEarned: 'Conseguido el {d}', trophiesIntro: 'Gana partidas para desbloquear los niveles más difíciles. Cada nivel desbloqueado te da una medalla.', great: '¡Genial!' },
+        ja: { monthly: 'マンスリー', monthlyIntro: 'デイリーパズルをすべて解いた月ごとにメダルがもらえます。', monthNeed: 'デイリーパズルをすべて解く', monthText: '{m}のデイリーパズルをすべて解きました。', earnedN: '{n}個獲得', me: 'マイページ', trophies: 'トロフィー', gameSettings: 'ゲーム設定', wonN: '{n}勝', trophyNew: '新しいトロフィー', trophyText: '{lv}が解放されました。レベルを解放するたびにメダルがもらえます。', trophyNeed: '{lv}で{n}勝する', trophyEarned: '{d}に獲得', trophiesIntro: '勝つと難しいレベルが解放されます。レベルを解放するたびにメダルがもらえます。', great: 'やった！' },
+    };
+    Object.keys(STR_ME).forEach(function (k) { Object.assign(STR[k], STR_ME[k]); });
     var LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ja: '日本語' };
     function s(key) {
         var lang = root.getAttribute('lang') || 'en';
@@ -42,7 +52,7 @@
 
     // The game's own translations, read through hidden data-i18n spans
     // (the game fills every [data-i18n] when the language loads or changes)
-    var GAME_KEYS = ['not-played', 'win-title', 'best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag'];
+    var GAME_KEYS = ['not-played', 'win-title', 'best', 'points', 'games-won', 'win-rate', 'best-time', 'avg-time', 'best-score', 'cur-streak', 'perfect-wins', 'win-tag', 'stats-title', 'settings', 'easy-diff', 'medium-diff', 'hard-diff', 'expert-diff', 'master-diff', 'extreme-diff'];
     var gameText = document.createElement('div');
     gameText.hidden = true;
     GAME_KEYS.forEach(function (k) {
@@ -89,6 +99,9 @@
         sound: '<svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-15 3 15 2-6h3"/></svg>',
         update: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></svg>',
         chevron: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
+        me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
+        sliders: '<svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg>',
+        lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
     };
 
     // ------------------------------------------------------------------
@@ -116,20 +129,22 @@
     var tabs = [
         { id: 'home', href: '#/', icon: ICON.play, i18n: 'play' },
         { id: 'daily', href: '#/daily', icon: ICON.daily, i18n: 'nav-daily' },
-        { id: 'stats', href: '#/stats', icon: ICON.stats, i18n: 'nav-stats' },
-        { id: 'settings', href: null, icon: ICON.settings, i18n: 'settings' },
+        // Stats lives in the Me tab now (a card under Trophies)
+        { id: 'settings', href: null, icon: ICON.me, native: 'me' },
     ];
     var bar = el('<nav class="tabbar" aria-label="Tabs"></nav>');
     tabs.forEach(function (t) {
         var item = el(
             '<button type="button" class="tabbar__item" data-tab="' + t.id + '">' +
                 '<span class="tabbar__icon" aria-hidden="true">' + t.icon + '</span>' +
-                '<span class="tabbar__label" data-i18n="' + t.i18n + '"></span>' +
+                '<span class="tabbar__label" ' + (t.native ? 'data-native="' + t.native : 'data-i18n="' + t.i18n) + '"></span>' +
             '</button>',
         );
         item.addEventListener('click', function () {
             if (t.id === 'settings') {
                 if (!settingsDialog().open) $('#open-settings').click();
+                else if (settingsDialog().dataset.sub) closeSub(); // tab again: back to the top of Me
+                else settingsDialog().scrollTo({ top: 0, behavior: 'smooth' });
                 syncTabs();
                 return;
             }
@@ -143,7 +158,7 @@
     document.body.appendChild(bar);
 
     function syncTabs() {
-        var current = settingsDialog().open ? 'settings' : routeNow();
+        var current = settingsDialog().open || routeNow() === 'stats' ? 'settings' : routeNow();
         if (current === 'settings' && window.SudokuNative) {
             $('#set-haptics').checked = window.SudokuNative.hapticsEnabled();
         }
@@ -167,6 +182,8 @@
     // home title on one line: "Sudoku" with an accent full stop, no byline
     var homeTitle = $('.home__intro .title');
     if (homeTitle) homeTitle.innerHTML = 'Sudoku<span class="accent">.</span>';
+    // debug builds (com.egenesio.sudoku.dev): "dev" under the title, shown by CSS
+    if (homeTitle) homeTitle.after(el('<p class="home__dev" aria-hidden="true">dev</p>'));
 
     var homeHelp = el('<button type="button" class="glass-btn home__help" data-i18n-label="rules-title">' + ICON.help + '</button>');
     homeHelp.addEventListener('click', function () { $('#open-rules').click(); });
@@ -250,13 +267,12 @@
                     '<span class="native-value" id="appearance-value"></span>' +
                     '<span class="native-chevron">' + ICON.chevron + '</span>' +
                 '</button></li>' +
-                '<li><label class="toggle native-row" for="set-language">' +
+                '<li><button type="button" class="toggle native-row" id="set-language">' +
                     '<span class="native-icon" data-icon="language">' + ICON.language + '</span>' +
                     '<span class="toggle__text"><span data-native="language"></span></span>' +
                     '<span class="native-value" id="language-value"></span>' +
                     '<span class="native-chevron">' + ICON.chevron + '</span>' +
-                    '<select id="set-language" class="native-select"></select>' +
-                '</label></li>' +
+                '</button></li>' +
             '</ul>' +
         '</div>',
     );
@@ -284,6 +300,346 @@
         var url = this.href;
         Browser.open({ url: url }).catch(function () { location.href = url; });
     });
+
+    // ------------------------------------------------------------------
+    // Me tab (was Settings): Trophies and Statistics cards on top, then a
+    // "Game settings" row that opens the game's toggles as a sub-page, then
+    // Vibration / Theme / Language, More and Your data.
+    // ------------------------------------------------------------------
+    var meTitle = $('#settings-title');
+    meTitle.removeAttribute('data-i18n');
+    meTitle.setAttribute('data-native', 'me');
+    gameLabel.remove();
+    var feelLabel = $('.native-label', feel);
+    feelLabel.removeAttribute('data-native');
+    feelLabel.setAttribute('data-i18n', 'settings');
+    feelLabel.textContent = g('settings');
+
+    // Medals. Each unlockable level has its own colour; the Trophies card
+    // uses a gold one with a star. Drawn on a 64 grid: ribbon, rim, face.
+    var MEDAL = {
+        gold: ['#ffe08a', '#f5b73b', '#c98a12', '#e8584f', '#b8322c'],
+        hard: ['#9be8b8', '#3fc47c', '#1f8a52', '#3fc47c', '#1f8a52'],
+        expert: ['#a9c4ff', '#5b86f0', '#2f55c4', '#5b86f0', '#2f55c4'],
+        master: ['#d9b3ff', '#a46cf0', '#6f37c2', '#a46cf0', '#6f37c2'],
+        extreme: ['#ffb3a1', '#f26a4b', '#c23a22', '#f26a4b', '#c23a22'],
+        locked: ['#5a5a60', '#46464c', '#38383d', '#4a4a50', '#3a3a40'],
+    };
+    var medalN = 0;
+    function medal(kind, opts) {
+        opts = opts || {};
+        var c = opts.locked ? MEDAL.locked : kind === 'month' ? monthColours(opts.month) : MEDAL[kind];
+        var id = 'md' + medalN++;
+        var face = kind === 'gold'
+            ? '<path d="M32 30.5l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#fff8e1"/>'
+            : kind === 'month' && !opts.locked
+                ? '<text x="32" y="45" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="9.5" letter-spacing="-0.2" fill="#ffffff">' + esc(monthShort(opts.month)) + '</text>' +
+                  '<text x="32" y="53.5" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="6.5" fill="#ffffff" fill-opacity=".8">' + opts.month.slice(0, 4) + '</text>'
+            : opts.locked
+                ? '<g fill="none" stroke="#8a8a92" stroke-width="2.6" stroke-linecap="round"><rect x="25" y="39" width="14" height="10.5" rx="2.4"/><path d="M28 39v-2.8a4 4 0 0 1 8 0V39"/></g>'
+                : '<text x="32" y="50.5" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="19" fill="#ffffff">' + (LEVELS.indexOf(kind) + 1) + '</text>';
+        return '<svg class="medal" viewBox="0 0 64 64" aria-hidden="true">' +
+            '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient></defs>' +
+            '<path d="M15 2h12l9 22H24z" fill="' + c[3] + '"/><path d="M49 2H37l-9 22h12z" fill="' + c[4] + '"/>' +
+            '<path d="M21 2h3l9 22h-3z" fill="#ffffff" opacity=".35"/><path d="M43 2h-3l-9 22h3z" fill="#ffffff" opacity=".25"/>' +
+            '<circle cx="32" cy="42" r="19" fill="url(#' + id + ')"/>' +
+            '<circle cx="32" cy="42" r="14.5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.6"/>' +
+            face + '</svg>';
+    }
+    // one hue per calendar month, so every monthly medal looks different
+    var MONTH_HUES = [205, 265, 150, 330, 95, 185, 15, 42, 285, 25, 355, 165];
+    function monthColours(mk) {
+        var h = MONTH_HUES[+mk.slice(5, 7) - 1];
+        var hsl = function (s, l) { return 'hsl(' + h + ',' + s + '%,' + l + '%)'; };
+        return [hsl(90, 82), hsl(72, 58), hsl(62, 40), hsl(72, 58), hsl(62, 40)];
+    }
+    function monthShort(mk) {
+        return new Intl.DateTimeFormat(lang(), { month: 'short' }).format(new Date(mk + '-15T12:00:00')).replace('.', '').toUpperCase();
+    }
+    function monthLong(mk) {
+        return new Intl.DateTimeFormat(lang(), { month: 'long', year: 'numeric' }).format(new Date(mk + '-15T12:00:00'));
+    }
+    var STATS_BADGE = '<svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mdStats" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d6ff"/><stop offset=".55" stop-color="#8fa8ff"/><stop offset="1" stop-color="#5a6cd0"/></linearGradient></defs>' +
+        '<circle cx="32" cy="32" r="27" fill="url(#mdStats)"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.6"/>' +
+        '<g stroke="#ffffff" stroke-width="5" stroke-linecap="round"><path d="M22.5 42v-8M32 42V22M41.5 42V30"/></g></svg>';
+
+    // Locked levels: easy and medium are open; each next level opens after
+    // enough wins on the one before it, and earns that level's medal.
+    // Unlocks are kept in sudoku:trophies ({ level: "YYYY-MM-DD" }), so they
+    // survive "Reset statistics" and travel with Export / Import.
+    var UNLOCK = { hard: ['medium', 2], expert: ['hard', 4], master: ['expert', 10], extreme: ['master', 14] };
+    var TROPHY_LEVELS = Object.keys(UNLOCK);
+    var TROPHIES_KEY = 'sudoku:trophies';
+    function store() { return window.SudokuStorage || window.localStorage; }
+    function readJSON(k, d) { try { return JSON.parse(store().getItem(k)) || d; } catch (e) { return d; } }
+    function trophies() { return readJSON(TROPHIES_KEY, {}); }
+    function winsOn(lv) { var st = readJSON('sudoku:stats', {}); return (st[lv] && st[lv].won) || 0; }
+    function isOpen(lv, t) { return !UNLOCK[lv] || !!(t || trophies())[lv]; }
+    function levelLabel(lv) { return g(lv + '-diff'); }
+    // grants every unlock that is due, in order; returns the new ones
+    function grantUnlocks() {
+        var t = trophies(), fresh = [];
+        TROPHY_LEVELS.forEach(function (lv) {
+            var need = UNLOCK[lv];
+            if (!t[lv] && isOpen(need[0], t) && winsOn(need[0]) >= need[1]) {
+                t[lv] = localDate();
+                fresh.push(lv);
+            }
+        });
+        if (fresh.length || store().getItem(TROPHIES_KEY) == null) store().setItem(TROPHIES_KEY, JSON.stringify(t));
+        return fresh;
+    }
+
+    // Monthly medals: every month in which each daily puzzle was solved
+    // (from sudoku:daily, as the website's calendar trophies). Each one is
+    // noted in sudoku:trophies as "month:YYYY-MM" once it has been announced.
+    function daysIn(mk) { return new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0).getDate(); }
+    function solvedIn(mk, daily) {
+        var n = 0;
+        for (var d = 1; d <= daysIn(mk); d++) if (daily[mk + '-' + String(d).padStart(2, '0')]) n++;
+        return n;
+    }
+    function completeMonths() {
+        var daily = readJSON('sudoku:daily', {}), seen = {};
+        Object.keys(daily).forEach(function (k) { seen[k.slice(0, 7)] = 1; });
+        return Object.keys(seen).filter(function (mk) { return solvedIn(mk, daily) === daysIn(mk); }).sort().reverse();
+    }
+    function grantMonths() {
+        var t = trophies(), fresh = [];
+        completeMonths().forEach(function (mk) {
+            if (!t['month:' + mk]) { t['month:' + mk] = localDate(); fresh.push(mk); }
+        });
+        if (fresh.length) store().setItem(TROPHIES_KEY, JSON.stringify(t));
+        return fresh;
+    }
+
+    var cards = el(
+        '<div class="me-cards">' +
+            '<button type="button" class="me-card me-card--trophies" id="me-trophies">' +
+                '<span class="me-card__art">' + medal('gold') + '</span>' +
+                '<span class="me-card__text"><span class="me-card__title" data-native="trophies"></span><span class="me-card__sub" id="me-trophies-sub"></span></span>' +
+                '<span class="me-card__medals" id="me-trophies-row" aria-hidden="true"></span>' +
+                '<span class="native-chevron">' + ICON.chevron + '</span>' +
+            '</button>' +
+            '<button type="button" class="me-card me-card--stats" id="me-stats">' +
+                '<span class="me-card__art">' + STATS_BADGE + '</span>' +
+                '<span class="me-card__text"><span class="me-card__title" data-i18n="stats-title"></span><span class="me-card__sub" id="me-stats-sub"></span></span>' +
+                '<span class="native-chevron">' + ICON.chevron + '</span>' +
+            '</button>' +
+        '</div>',
+    );
+    $('.sheet__head', dlg).after(cards);
+    $('.me-card__title[data-i18n]', cards).textContent = g('stats-title');
+
+    // "Game settings" row, first in the Settings group
+    var gameRow = el(
+        '<li><button type="button" class="toggle native-row" id="set-game">' +
+            '<span class="native-icon" data-icon="sliders">' + ICON.sliders + '</span>' +
+            '<span class="toggle__text"><span data-native="gameSettings"></span></span>' +
+            '<span class="native-chevron">' + ICON.chevron + '</span>' +
+        '</button></li>',
+    );
+    $('.native-rows', feel).prepend(gameRow);
+
+    // sub-pages: a back button and a title, shown in place of the Me page
+    function subPage(name, titleKey) {
+        var page = el(
+            '<section class="me-sub" data-sub="' + name + '">' +
+                '<header class="me-sub__head">' +
+                    '<button type="button" class="glass-btn me-sub__back">' + ICON.back + '</button>' +
+                    '<h2 data-native="' + titleKey + '"></h2>' +
+                '</header>' +
+            '</section>',
+        );
+        $('.me-sub__back', page).addEventListener('click', closeSub);
+        dlg.appendChild(page);
+        return page;
+    }
+    var gamePage = subPage('game', 'gameSettings');
+    gamePage.appendChild(list); // the game's own toggles (it keeps filling #settings-list)
+    var trophyPage = subPage('trophies', 'trophies');
+    trophyPage.appendChild(el('<p class="me-sub__intro" data-native="trophiesIntro"></p>'));
+    trophyPage.appendChild(el('<div class="trophy-grid" id="trophy-grid"></div>'));
+    trophyPage.appendChild(el('<h3 class="label native-label" data-native="monthly"></h3>'));
+    trophyPage.appendChild(el('<p class="me-sub__intro" data-native="monthlyIntro"></p>'));
+    trophyPage.appendChild(el('<div class="trophy-grid" id="month-grid"></div>'));
+
+    function openSub(name) {
+        if (name === 'trophies') renderTrophies();
+        dlg.dataset.sub = name;
+        dlg.scrollTop = 0;
+        $('.me-sub__back', $('.me-sub[data-sub="' + name + '"]', dlg)).setAttribute('aria-label', s('back'));
+    }
+    function closeSub() {
+        if (!dlg.dataset.sub) return;
+        var page = $('.me-sub[data-sub="' + dlg.dataset.sub + '"]', dlg);
+        page.classList.add('leaving');
+        setTimeout(function () {
+            page.classList.remove('leaving');
+            delete dlg.dataset.sub;
+            dlg.scrollTop = 0;
+        }, 180);
+    }
+    $('#set-game', feel).addEventListener('click', function () { openSub('game'); });
+    $('#me-trophies', cards).addEventListener('click', function () { openSub('trophies'); });
+    // system back (Android) and Esc: leave the sub-page first
+    dlg.addEventListener('cancel', function (e) {
+        if (!dlg.dataset.sub) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeSub();
+    }, true);
+    new MutationObserver(function () { if (!dlg.open) delete dlg.dataset.sub; }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+
+    // Statistics: the game's stats screen, with a back button to Me
+    var meFrom = '#/';
+    $('#me-stats', cards).addEventListener('click', function () {
+        meFrom = location.hash && !/^#\/?stats/.test(location.hash) ? location.hash : '#/';
+        location.hash = '#/stats';
+    });
+    function openMe() {
+        var reopen = function () {
+            removeEventListener('hashchange', reopen);
+            setTimeout(function () { $('#open-settings').click(); }, 0);
+        };
+        if (routeNow() === 'stats') {
+            addEventListener('hashchange', reopen);
+            location.hash = meFrom;
+        } else reopen();
+    }
+    window.SudokuNative.openMe = openMe;
+    var statsBack = el('<button type="button" class="glass-btn stats-back">' + ICON.back + '</button>');
+    statsBack.addEventListener('click', openMe);
+    $('#screen-stats .page').prepend(statsBack);
+
+    function renderMeCards() {
+        var t = trophies();
+        var got = TROPHY_LEVELS.filter(function (lv) { return t[lv]; }).length;
+        var months = completeMonths();
+        $('#me-trophies-sub').textContent = fmt('earnedN', { n: num(got + months.length) });
+        $('#me-trophies-row').innerHTML = TROPHY_LEVELS.map(function (lv) { return medal(lv, { locked: !t[lv] }); }).join('') +
+            months.slice(0, 2).map(function (mk) { return medal('month', { month: mk }); }).join('');
+        var st = readJSON('sudoku:stats', {}), won = 0;
+        LEVELS.forEach(function (lv) { won += (st[lv] && st[lv].won) || 0; });
+        $('#me-stats-sub').textContent = fmt('wonN', { n: num(won) });
+        statsBack.setAttribute('aria-label', s('back'));
+    }
+    function fmtDay(d) {
+        return new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00'));
+    }
+    function renderTrophies() {
+        var t = trophies();
+        $('#trophy-grid').innerHTML = TROPHY_LEVELS.map(function (lv, k) {
+            var need = UNLOCK[lv], have = Math.min(winsOn(need[0]), need[1]);
+            var foot = t[lv]
+                ? '<p class="tcard__sub">' + esc(fmt('trophyEarned', { d: fmtDay(t[lv]) })) + '</p>'
+                : '<p class="tcard__sub">' + esc(fmt('trophyNeed', { n: num(need[1]), lv: levelLabel(need[0]) })) + '</p>' +
+                  '<div class="tcard__bar"><i style="width:' + Math.round((have / need[1]) * 100) + '%"></i></div>' +
+                  '<p class="tcard__count">' + esc(fmt('nOfM', { n: num(have), m: num(need[1]) })) + '</p>';
+            return '<div class="tcard' + (t[lv] ? ' is-earned' : '') + '" style="--k:' + k + '">' +
+                medal(lv, { locked: !t[lv] }) +
+                '<p class="tcard__name">' + esc(levelLabel(lv)) + '</p>' + foot + '</div>';
+        }).join('');
+        // this month first while it's still open, then every completed month
+        var daily = readJSON('sudoku:daily', {});
+        var now = localDate().slice(0, 7);
+        var months = completeMonths();
+        var html = '';
+        if (months.indexOf(now) < 0) {
+            var have = solvedIn(now, daily), all = daysIn(now);
+            html += '<div class="tcard" style="--k:0">' + medal('month', { month: now, locked: true }) +
+                '<p class="tcard__name">' + esc(monthLong(now)) + '</p>' +
+                '<p class="tcard__sub">' + esc(s('monthNeed')) + '</p>' +
+                '<div class="tcard__bar"><i style="width:' + Math.round((have / all) * 100) + '%"></i></div>' +
+                '<p class="tcard__count">' + esc(fmt('nOfM', { n: num(have), m: num(all) })) + '</p></div>';
+        }
+        html += months.map(function (mk, k) {
+            // the month itself is the date (months found on first launch were
+            // noted that day, which would read as a wrong "Earned" date)
+            return '<div class="tcard is-earned" style="--k:' + (k + 1) + '">' + medal('month', { month: mk }) +
+                '<p class="tcard__name">' + esc(monthLong(mk)) + '</p></div>';
+        }).join('');
+        $('#month-grid').innerHTML = html;
+    }
+
+    // Select difficulty: locked levels show a lock and how far along you
+    // are; tapping one shakes it instead of starting a game
+    var levelList = $('#new-level-list');
+    function decorateLevels() {
+        var t = trophies();
+        levelList.querySelectorAll('.row[data-level]').forEach(function (row) {
+            var lv = row.dataset.level;
+            var locked = !isOpen(lv, t);
+            row.classList.toggle('is-locked', locked);
+            row.setAttribute('aria-disabled', String(locked));
+            var meta = $('.row__meta', row);
+            if (!locked || !meta || meta.dataset.locked) return;
+            var need = UNLOCK[lv];
+            meta.dataset.locked = '1';
+            meta.innerHTML = '<span class="row__lock">' + ICON.lock + '</span>' +
+                esc(fmt('nOfM', { n: num(Math.min(winsOn(need[0]), need[1])), m: num(need[1]) }) + ' · ' + levelLabel(need[0]));
+        });
+    }
+    new MutationObserver(decorateLevels).observe(levelList, { childList: true });
+    levelList.addEventListener('click', function (e) {
+        var row = e.target.closest('.row.is-locked');
+        if (!row) return;
+        e.stopPropagation();
+        e.preventDefault();
+        row.classList.remove('shake');
+        void row.offsetWidth;
+        row.classList.add('shake');
+        window.SudokuNative.mistake();
+    }, true);
+
+    // New trophy: a card over the win screen, one per new medal
+    var trophySheet = el(
+        '<dialog class="sheet sheet--center trophy-new" aria-labelledby="trophy-new-title">' +
+            '<div class="trophy-new__medal"></div>' +
+            '<p class="tag" data-native="trophyNew"></p>' +
+            '<h2 class="trophy-new__title" id="trophy-new-title"></h2>' +
+            '<p class="trophy-new__text"></p>' +
+            '<button type="button" class="btn btn--wide trophy-new__ok" data-native="great"></button>' +
+        '</dialog>',
+    );
+    document.body.appendChild(trophySheet);
+    var trophyQueue = [];
+    function showNextTrophy() {
+        var lv = trophyQueue.shift();
+        if (!lv) return;
+        var mk = /^\d{4}-\d\d$/.test(lv) ? lv : null; // a month, or a level
+        $('.trophy-new__medal', trophySheet).innerHTML = mk ? medal('month', { month: mk }) : medal(lv);
+        $('.trophy-new__title', trophySheet).textContent = mk ? monthLong(mk) : levelLabel(lv);
+        $('.trophy-new__text', trophySheet).textContent = mk ? fmt('monthText', { m: monthLong(mk) }) : fmt('trophyText', { lv: levelLabel(lv) });
+        trophySheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
+        trophySheet.showModal();
+        window.SudokuNative.win();
+    }
+    function closeTrophy() {
+        if (!trophySheet.open) return;
+        trophySheet.classList.add('closing');
+        setTimeout(function () {
+            trophySheet.classList.remove('closing');
+            trophySheet.close();
+            setTimeout(showNextTrophy, 150);
+        }, 200);
+    }
+    trophySheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTrophy(); });
+    $('.trophy-new__ok', trophySheet).addEventListener('click', closeTrophy);
+    window.__showTrophy = function (lv) { trophyQueue.push(lv || 'hard'); showNextTrophy(); }; // for testing
+
+    // first launch with this version: earlier wins unlock levels quietly;
+    // after that, unlocks are checked when a game is won
+    window.SudokuStorage && window.SudokuStorage.ready ? window.SudokuStorage.ready.then(function () { grantUnlocks(); grantMonths(); renderMeCards(); }) : grantUnlocks();
+    new MutationObserver(function () {
+        if (!$('#dlg-win').open) return;
+        var fresh = grantUnlocks().concat(grantMonths());
+        if (!fresh.length) return;
+        trophyQueue = trophyQueue.concat(fresh);
+        setTimeout(showNextTrophy, 1200);
+    }).observe($('#dlg-win'), { attributes: true, attributeFilter: ['open'] });
+    // the cards follow the saved stats whenever Me opens
+    new MutationObserver(function () { if (dlg.open) renderMeCards(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
 
     // ------------------------------------------------------------------
     // In-app updates (Android, GitHub build only: the ApkInstaller plugin is
@@ -442,16 +798,53 @@
         }));
     });
 
-    var select = $('#set-language', feel);
-    Object.keys(LANG_NAMES).forEach(function (code) {
-        var o = document.createElement('option');
-        o.value = code;
-        o.textContent = LANG_NAMES[code];
-        select.appendChild(o);
+    // Language: an in-app card like Select difficulty (not the system picker),
+    // one row per language with a check on the current one
+    var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var langSheet = el(
+        '<dialog class="sheet sheet--center diff native-lang" aria-labelledby="lang-title">' +
+            '<div class="sheet__head">' +
+                '<h2 id="lang-title" data-native="language"></h2>' +
+                '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
+            '</div>' +
+            '<ul class="rows diff__list">' +
+                Object.keys(LANG_NAMES).map(function (code, k) {
+                    return '<li style="--k:' + k + '"><button type="button" class="row" data-lang="' + code + '">' +
+                        '<span class="row__idx">' + code.toUpperCase() + '</span>' +
+                        '<span class="row__name" lang="' + code + '">' + LANG_NAMES[code] + '</span>' +
+                        '<span class="native-check" aria-hidden="true">' + CHECK + '</span>' +
+                    '</button></li>';
+                }).join('') +
+            '</ul>' +
+        '</dialog>',
+    );
+    document.body.appendChild(langSheet);
+    function closeLang() {
+        if (!langSheet.open) return;
+        langSheet.classList.add('closing');
+        setTimeout(function () {
+            langSheet.classList.remove('closing');
+            langSheet.close();
+        }, 200);
+    }
+    $('#set-language', feel).addEventListener('click', function () {
+        var cur = root.getAttribute('lang') || 'en';
+        langSheet.querySelectorAll('.row').forEach(function (b) {
+            var on = b.dataset.lang === cur;
+            b.classList.toggle('is-current', on);
+            b.setAttribute('aria-pressed', String(on));
+        });
+        $('#lang-title', langSheet).textContent = s('language');
+        langSheet.showModal();
     });
-    select.addEventListener('change', function () {
-        var li = $('#lang-menu li[data-lang="' + select.value + '"]');
+    langSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeLang(); });
+    langSheet.addEventListener('click', function (e) {
+        if (e.target === langSheet || e.target.closest('.sheet__close')) return closeLang();
+        var b = e.target.closest('.row');
+        if (!b) return;
+        var li = $('#lang-menu li[data-lang="' + b.dataset.lang + '"]');
         if (li) li.click();
+        closeLang();
     });
 
     function syncSettingsText() {
@@ -461,7 +854,6 @@
         var dark = root.getAttribute('data-theme') !== 'light';
         $('#appearance-value').textContent = s(dark ? 'dark' : 'light');
         var lang = root.getAttribute('lang') || 'en';
-        select.value = lang;
         $('#language-value').textContent = LANG_NAMES[lang] || lang;
         syncPlaybar();
     }

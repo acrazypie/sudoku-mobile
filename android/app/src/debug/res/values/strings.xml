@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- debug builds (com.egenesio.sudoku.dev) are named apart from the store app -->
+<resources>
+    <string name="app_name">Sudoku dev</string>
+    <string name="title_activity_main">Sudoku dev</string>
+</resources>
