@@ -33,9 +33,9 @@
     };
     // the Me tab, its sub-pages, trophies and locked levels
     var STR_ME = {
-        en: { notifs: "Notifications", dailyReminder: "Daily reminder", dailyReminderD: "A nudge for the daily puzzle", reminderTime: "Time", kofiReminder: "Ko-fi reminder", kofiReminderD: "Once a month", notifOff: "Notifications are turned off for Sudoku in your phone settings.", nDailyTitle: "Daily challenge", nDailyBody: "Today's {lv} puzzle is waiting.", monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
-        it: { notifs: "Notifiche", dailyReminder: "Promemoria giornaliero", dailyReminderD: "Un promemoria per il puzzle del giorno", reminderTime: "Orario", kofiReminder: "Promemoria Ko-fi", kofiReminderD: "Una volta al mese", notifOff: "Le notifiche di Sudoku sono disattivate nelle impostazioni del telefono.", nDailyTitle: "Sfida giornaliera", nDailyBody: "Il puzzle di oggi ({lv}) ti aspetta.", monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
-        fr: { notifs: "Notifications", dailyReminder: "Rappel quotidien", dailyReminderD: "Un rappel pour le puzzle du jour", reminderTime: "Heure", kofiReminder: "Rappel Ko-fi", kofiReminderD: "Une fois par mois", notifOff: "Les notifications de Sudoku sont désactivées dans les réglages du téléphone.", nDailyTitle: "Défi du jour", nDailyBody: "Le puzzle du jour ({lv}) t’attend.", monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
+        en: { done: "Done", notifs: "Notifications", dailyReminder: "Daily reminder", dailyReminderD: "A nudge for the daily puzzle", reminderTime: "Time", kofiReminder: "Ko-fi reminder", kofiReminderD: "Once a month", notifOff: "Notifications are turned off for Sudoku in your phone settings.", nDailyTitle: "Daily challenge", nDailyBody: "Today's {lv} puzzle is waiting.", monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
+        it: { done: "Fatto", notifs: "Notifiche", dailyReminder: "Promemoria giornaliero", dailyReminderD: "Un promemoria per il puzzle del giorno", reminderTime: "Orario", kofiReminder: "Promemoria Ko-fi", kofiReminderD: "Una volta al mese", notifOff: "Le notifiche di Sudoku sono disattivate nelle impostazioni del telefono.", nDailyTitle: "Sfida giornaliera", nDailyBody: "Il puzzle di oggi ({lv}) ti aspetta.", monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
+        fr: { done: "Terminé", notifs: "Notifications", dailyReminder: "Rappel quotidien", dailyReminderD: "Un rappel pour le puzzle du jour", reminderTime: "Heure", kofiReminder: "Rappel Ko-fi", kofiReminderD: "Une fois par mois", notifOff: "Les notifications de Sudoku sont désactivées dans les réglages du téléphone.", nDailyTitle: "Défi du jour", nDailyBody: "Le puzzle du jour ({lv}) t’attend.", monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
         de: { notifs: "Mitteilungen", dailyReminder: "Tägliche Erinnerung", dailyReminderD: "Eine Erinnerung an das Tagesrätsel", reminderTime: "Uhrzeit", kofiReminder: "Ko-fi-Erinnerung", kofiReminderD: "Einmal im Monat", notifOff: "Mitteilungen für Sudoku sind in den Telefoneinstellungen ausgeschaltet.", nDailyTitle: "Tägliche Herausforderung", nDailyBody: "Das heutige Rätsel ({lv}) wartet auf dich.", monthly: 'Monatlich', monthlyIntro: 'Eine Medaille für jeden Monat, in dem du alle Tagesrätsel löst.', monthNeed: 'Löse jedes Tagesrätsel', monthText: 'Du hast jedes Tagesrätsel im {m} gelöst.', earnedN: '{n} erhalten', me: 'Profil', trophies: 'Trophäen', gameSettings: 'Spieleinstellungen', wonN: '{n} gewonnen', trophyNew: 'Neue Trophäe', trophyText: 'Du hast die Stufe {lv} freigeschaltet. Jede freigeschaltete Stufe bringt eine Medaille.', trophyNeed: 'Gewinne {n} Spiele auf {lv}', trophyEarned: 'Erhalten am {d}', trophiesIntro: 'Gewinne Spiele, um schwerere Stufen freizuschalten. Jede freigeschaltete Stufe bringt eine Medaille.', great: 'Super!' },
         es: { notifs: "Notificaciones", dailyReminder: "Recordatorio diario", dailyReminderD: "Un aviso para el puzle del día", reminderTime: "Hora", kofiReminder: "Recordatorio de Ko-fi", kofiReminderD: "Una vez al mes", notifOff: "Las notificaciones de Sudoku están desactivadas en los ajustes del teléfono.", nDailyTitle: "Reto diario", nDailyBody: "El puzle de hoy ({lv}) te espera.", monthly: 'Mensuales', monthlyIntro: 'Una medalla por cada mes en el que resuelvas todos los puzles diarios.', monthNeed: 'Resuelve todos los puzles diarios', monthText: 'Has resuelto todos los puzles diarios de {m}.', earnedN: '{n} conseguidos', me: 'Perfil', trophies: 'Trofeos', gameSettings: 'Ajustes de juego', wonN: '{n} ganadas', trophyNew: 'Nuevo trofeo', trophyText: 'Has desbloqueado el nivel {lv}. Cada nivel desbloqueado te da una medalla.', trophyNeed: 'Gana {n} partidas en {lv}', trophyEarned: 'Conseguido el {d}', trophiesIntro: 'Gana partidas para desbloquear los niveles más difíciles. Cada nivel desbloqueado te da una medalla.', great: '¡Genial!' },
         ja: { notifs: "通知", dailyReminder: "毎日のリマインダー", dailyReminderD: "デイリーパズルのお知らせ", reminderTime: "時刻", kofiReminder: "Ko-fiのお知らせ", kofiReminderD: "月に1回", notifOff: "Sudokuの通知はスマートフォンの設定でオフになっています。", nDailyTitle: "デイリーチャレンジ", nDailyBody: "今日のパズル（{lv}）が待っています。", monthly: 'マンスリー', monthlyIntro: 'デイリーパズルをすべて解いた月ごとにメダルがもらえます。', monthNeed: 'デイリーパズルをすべて解く', monthText: '{m}のデイリーパズルをすべて解きました。', earnedN: '{n}個獲得', me: 'マイページ', trophies: 'トロフィー', gameSettings: 'ゲーム設定', wonN: '{n}勝', trophyNew: '新しいトロフィー', trophyText: '{lv}が解放されました。レベルを解放するたびにメダルがもらえます。', trophyNeed: '{lv}で{n}勝する', trophyEarned: '{d}に獲得', trophiesIntro: '勝つと難しいレベルが解放されます。レベルを解放するたびにメダルがもらえます。', great: 'やった！' },
@@ -1131,7 +1131,7 @@
     // ------------------------------------------------------------------
     var LN = Cap.Plugins.LocalNotifications;
     if (LN) (function () {
-        var K = { asked: 'native:notif-asked', daily: 'native:notif-daily', hour: 'native:notif-hour', kofi: 'native:notif-kofi', kofiNext: 'native:notif-kofi-next' };
+        var K = { asked: 'native:notif-asked', daily: 'native:notif-daily', hour: 'native:notif-hour', minute: 'native:notif-minute', kofi:'native:notif-kofi', kofiNext: 'native:notif-kofi-next' };
         var DAILY_IDS = [1001, 1002, 1003, 1004, 1005, 1006, 1007];
         var KOFI_ID = 2001;
         // the game's level for each weekday's daily puzzle (0 = Sunday)
@@ -1140,8 +1140,9 @@
 
         function isOn(k) { return store().getItem(k) !== '0'; }
         function hour() { var h = parseInt(store().getItem(K.hour), 10); return h >= 0 && h < 24 ? h : 19; }
+        function minute() { var m = parseInt(store().getItem(K.minute), 10); return m >= 0 && m < 60 ? m : 0; }
         function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-        function hourLabel(h) { return new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h)); }
+        function timeLabel(h, m) { return new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h, m)); }
 
         async function permission(ask) {
             try {
@@ -1172,7 +1173,7 @@
             var solved = readJSON('sudoku:daily', {});
             if (isOn(K.daily)) {
                 for (var d = 0; d < 7; d++) {
-                    var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, hour(), 0, 0);
+                    var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, hour(), minute(), 0, 0);
                     if (at <= now || solved[dayKey(at)]) continue;
                     list.push({
                         id: DAILY_IDS[d],
@@ -1243,7 +1244,7 @@
         function render() {
             dailyBox.checked = isOn(K.daily);
             kofiBox.checked = isOn(K.kofi) && store().getItem(KOFI_NEVER) !== '1';
-            $('#ntime-value', group).textContent = hourLabel(hour());
+            $('#ntime-value', group).textContent = timeLabel(hour(), minute());
             $('#set-ntime', group).classList.toggle('is-off', !dailyBox.checked);
             $('.native-notif-off', group).hidden = granted || !(dailyBox.checked || kofiBox.checked);
         }
@@ -1256,36 +1257,69 @@
         dailyBox.addEventListener('change', function () { onToggle(dailyBox, K.daily); });
         kofiBox.addEventListener('change', function () { onToggle(kofiBox, K.kofi); });
 
-        // the hour, from an in-app card like Language (06:00 to 23:00)
-        var hours = [];
+        // the time, as two wheels: hour 06 to 23, minute in steps of 5
+        var WHEEL_ITEM = 44; // px, matches .time-wheel li in native/app.css
+        var hours = [], mins = [];
         for (var h = 6; h <= 23; h++) hours.push(h);
+        for (var m = 0; m < 60; m += 5) mins.push(m);
+        function wheelList(list, col) {
+            return '<ul class="time-wheel__col" data-col="' + col + '">' + list.map(function (x) {
+                return '<li data-v="' + x + '">' + String(x).padStart(2, '0') + '</li>';
+            }).join('') + '</ul>';
+        }
         var timeSheet = el(
             '<dialog class="sheet sheet--center diff native-time" data-popup aria-labelledby="ntime-title">' +
                 '<div class="sheet__head">' +
                     '<h2 id="ntime-title" data-native="reminderTime"></h2>' +
                     '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
                 '</div>' +
-                '<div class="time-grid">' + hours.map(function (x) { return '<button type="button" data-h="' + x + '"></button>'; }).join('') + '</div>' +
+                '<div class="time-wheel">' +
+                    '<div class="time-wheel__band" aria-hidden="true"></div>' +
+                    wheelList(hours, 'h') + '<span class="time-wheel__sep" aria-hidden="true">:</span>' + wheelList(mins, 'm') +
+                '</div>' +
+                '<div class="time-foot"><button type="button" class="btn" data-time-done></button></div>' +
             '</dialog>',
         );
         document.body.appendChild(timeSheet);
+        var hourCol = timeSheet.querySelector('[data-col="h"]');
+        var minCol = timeSheet.querySelector('[data-col="m"]');
+        // the value under the centre band, and marking it
+        function wheelValue(col) {
+            var items = col.querySelectorAll('li');
+            var i = Math.max(0, Math.min(items.length - 1, Math.round(col.scrollTop / WHEEL_ITEM)));
+            return +items[i].dataset.v;
+        }
+        function markWheel(col) {
+            var v = wheelValue(col);
+            col.querySelectorAll('li').forEach(function (li) { li.classList.toggle('is-centre', +li.dataset.v === v); });
+        }
+        function setWheel(col, v) {
+            var items = col.querySelectorAll('li');
+            for (var k = 0; k < items.length; k++) {
+                if (+items[k].dataset.v >= v) { col.scrollTop = k * WHEEL_ITEM; break; }
+            }
+            markWheel(col);
+        }
+        [hourCol, minCol].forEach(function (col) {
+            col.addEventListener('scroll', function () { markWheel(col); }, { passive: true });
+        });
         function closeTime() { window.closePopup(timeSheet); }
         $('#set-ntime', group).addEventListener('click', function () {
-            timeSheet.querySelectorAll('[data-h]').forEach(function (b) {
-                b.textContent = hourLabel(+b.dataset.h);
-                b.classList.toggle('is-current', +b.dataset.h === hour());
-            });
             $('#ntime-title', timeSheet).textContent = s('reminderTime');
+            $('[data-time-done]', timeSheet).textContent = s('done');
             window.openPopup(timeSheet);
+            setWheel(hourCol, hour());
+            setWheel(minCol, minute());
         });
         timeSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTime(); });
         timeSheet.addEventListener('click', function (e) {
             if (e.target === timeSheet || e.target.closest('.sheet__close')) return closeTime();
-            var b = e.target.closest('[data-h]');
-            if (!b) return;
-            store().setItem(K.hour, b.dataset.h);
+            if (!e.target.closest('[data-time-done]')) return;
+            store().setItem(K.hour, String(wheelValue(hourCol)));
+            store().setItem(K.minute, String(wheelValue(minCol)));
             if (!dailyBox.checked) { dailyBox.checked = true; store().setItem(K.daily, '1'); }
             reschedule();
+            render();
             closeTime();
         });
 

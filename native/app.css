@@ -1384,8 +1384,7 @@ html[data-platform] .diff #new-restart {
 }
 html[data-platform] .diff .sheet__close:focus,
 html[data-platform] .diff .sheet__close:focus-visible { outline: none; box-shadow: none; }
-html[data-platform] .diff #new-restart { border: 1px solid var(--line-hi); border-radius: 999px; background: transparent; color: var(--text); }
-html[data-platform="ios"] .diff #new-restart { border-radius: 14px; }
+html[data-platform] .diff #new-restart { border: 0; border-radius: 20px; height: 50px; background: var(--surface-2); color: var(--accent); }
 
 /* home: a column filling the screen; the Daily challenge card (section 18)
    takes the middle, Continue and New game sit at the bottom */
@@ -1546,6 +1545,18 @@ html[data-platform] .time-grid button {
 html[data-platform="ios"] .time-grid button { border-radius: 10px; }
 html[data-platform] .time-grid button.is-current { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 html[data-platform] .time-grid button:focus-visible { outline: none; }
+
+/* Reminder time: two wheels (hour, minute), 44px items, 4 visible. Option A: a
+   300×180 box, surface-2, the centre item in accent with a band behind it. */
+html[data-platform] .time-wheel { position: relative; display: flex; justify-content: center; align-items: stretch; gap: 12px; height: 180px; margin: 0.4rem 0 1rem; border-radius: 20px; background: var(--surface-2); overflow: hidden; }
+html[data-platform] .time-wheel__band { position: absolute; left: 12px; right: 12px; top: 68px; height: 44px; border-radius: 12px; background: var(--accent-lo); pointer-events: none; }
+html[data-platform] .time-wheel__col { position: relative; width: 96px; height: 100%; margin: 0; padding: 68px 0; list-style: none; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+html[data-platform] .time-wheel__col::-webkit-scrollbar { display: none; }
+html[data-platform] .time-wheel__col li { height: 44px; display: grid; place-items: center; scroll-snap-align: center; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--mid); opacity: 0.5; transition: opacity 0.2s, color 0.2s; }
+html[data-platform] .time-wheel__col li.is-centre { color: var(--accent); opacity: 1; font-weight: 600; }
+html[data-platform] .time-wheel__sep { align-self: center; font-size: 22px; font-weight: 600; color: var(--mid); }
+html[data-platform] .time-foot { padding: 0; }
+html[data-platform] .time-foot .btn { width: 100%; height: 50px; border-radius: 20px; }
 
 /* ═══ 18. HOME: DAILY CHALLENGE CARD (native/ui.js) ═══════════════════ */
 /* the small vertical card in the middle; Continue and New game at the bottom */
