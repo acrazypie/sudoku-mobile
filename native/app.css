@@ -1397,15 +1397,9 @@ html[data-platform] #screen-home .home {
 html[data-platform] #screen-home .home__intro { display: contents; }
 html[data-platform] #screen-home .home__intro .title { margin-bottom: 0; }
 
-/* Select difficulty / Language cards: the website's ".diff[open] { animation:
-   none }" also cancelled the closing animation, so the card vanished at once */
+/* Popups (language, reminder time, new game, how to play) open and close with the
+   shared [data-popup] motion from web/css/style.css; no native overrides here */
 @keyframes diff-out { to { opacity: 0; transform: scale(0.94); } }
-/* P3a: language and time cards are centred sheets; open like them (the website's
-   ".diff[open] { animation: none }" would otherwise make them snap open) */
-html[data-platform] .diff.native-lang[open],
-html[data-platform] .diff.native-time[open] { animation: pop-in 0.45s var(--spring); }
-html[data-platform] .diff.closing { animation: diff-out 0.2s ease forwards; }
-html[data-platform] .diff.closing::backdrop { animation: fade-out 0.2s ease forwards; }
 
 /* ═══ 16. ME TAB, TROPHIES, LOCKED LEVELS, DEV BUILD ═════════════════ */
 

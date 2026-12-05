@@ -117,10 +117,9 @@
     };
 
     function settingsDialog() { return $('#dlg-settings'); }
-    function closeSettings() {
-        var d = settingsDialog();
-        if (d && d.open) d.close();
-    }
+    // every native popup opens and closes through the web game's helpers (js/game.js),
+    // so the motion and the timer handling are the same as on the web
+    function closeSettings() { window.closePopup(settingsDialog()); }
     function routeNow() {
         return location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
     }
@@ -614,18 +613,10 @@
         $('.trophy-new__title', trophySheet).textContent = mk ? monthLong(mk) : levelLabel(lv);
         $('.trophy-new__text', trophySheet).textContent = mk ? fmt('monthText', { m: monthLong(mk) }) : fmt('trophyText', { lv: levelLabel(lv) });
         trophySheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
-        trophySheet.showModal();
+        window.openPopup(trophySheet);
         window.SudokuNative.win();
     }
-    function closeTrophy() {
-        if (!trophySheet.open) return;
-        trophySheet.classList.add('closing');
-        setTimeout(function () {
-            trophySheet.classList.remove('closing');
-            trophySheet.close();
-            setTimeout(showNextTrophy, 150);
-        }, 200);
-    }
+    function closeTrophy() { window.closePopup(trophySheet, function () { setTimeout(showNextTrophy, 150); }); }
     trophySheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTrophy(); });
     $('.trophy-new__ok', trophySheet).addEventListener('click', closeTrophy);
     window.__showTrophy = function (lv) { trophyQueue.push(lv || 'hard'); showNextTrophy(); }; // for testing
@@ -819,7 +810,7 @@
     // one row per language with a check on the current one
     var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var langSheet = el(
-        '<dialog class="sheet sheet--center diff native-lang" aria-labelledby="lang-title">' +
+        '<dialog class="sheet sheet--center diff native-lang" data-popup aria-labelledby="lang-title">' +
             '<div class="sheet__head">' +
                 '<h2 id="lang-title" data-native="language"></h2>' +
                 '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
@@ -836,14 +827,7 @@
         '</dialog>',
     );
     document.body.appendChild(langSheet);
-    function closeLang() {
-        if (!langSheet.open) return;
-        langSheet.classList.add('closing');
-        setTimeout(function () {
-            langSheet.classList.remove('closing');
-            langSheet.close();
-        }, 200);
-    }
+    function closeLang() { window.closePopup(langSheet); }
     $('#set-language', feel).addEventListener('click', function () {
         var cur = root.getAttribute('lang') || 'en';
         langSheet.querySelectorAll('.row').forEach(function (b) {
@@ -852,7 +836,7 @@
             b.setAttribute('aria-pressed', String(on));
         });
         $('#lang-title', langSheet).textContent = s('language');
-        langSheet.showModal();
+        window.openPopup(langSheet);
     });
     langSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeLang(); });
     langSheet.addEventListener('click', function (e) {
@@ -907,15 +891,7 @@
         hintTarget = null;
         hintActions = null;
     }
-    function closeHint() {
-        if (!hintSheet.open) return;
-        hintSheet.classList.add('closing');
-        setTimeout(function () {
-            hintSheet.classList.remove('closing');
-            hintSheet.close();
-            cleanupHint();
-        }, 220);
-    }
+    function closeHint() { window.closePopup(hintSheet, cleanupHint); }
     hintSheet.addEventListener('close', cleanupHint);
     hintSheet.addEventListener('cancel', function (e) {
         e.preventDefault(); // Esc / Android back: animate out instead
@@ -952,7 +928,7 @@
         hintActions = actions;
         hintTarget = $('#board .cell[data-i="' + info.cell + '"]');
         if (hintTarget) hintTarget.classList.add('hint-target');
-        hintSheet.showModal();
+        window.openPopup(hintSheet);
         return true;
     };
 
@@ -1108,17 +1084,13 @@
     function closeKofi() {
         if (!kofiSheet.open) return;
         if (kofiNever.checked) kofiStore().setItem(KOFI_NEVER, '1');
-        kofiSheet.classList.add('closing');
-        setTimeout(function () {
-            kofiSheet.classList.remove('closing');
-            kofiSheet.close();
-        }, 220);
+        window.closePopup(kofiSheet);
     }
     function showKofi() {
         kofiSheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
         kofiNever.checked = false;
         kofiStore().setItem(KOFI_LAST, String(Date.now()));
-        kofiSheet.showModal();
+        window.openPopup(kofiSheet);
     }
     function maybeKofi() {
         var st = kofiStore();
@@ -1288,7 +1260,7 @@
         var hours = [];
         for (var h = 6; h <= 23; h++) hours.push(h);
         var timeSheet = el(
-            '<dialog class="sheet sheet--center diff native-time" aria-labelledby="ntime-title">' +
+            '<dialog class="sheet sheet--center diff native-time" data-popup aria-labelledby="ntime-title">' +
                 '<div class="sheet__head">' +
                     '<h2 id="ntime-title" data-native="reminderTime"></h2>' +
                     '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
@@ -1297,18 +1269,14 @@
             '</dialog>',
         );
         document.body.appendChild(timeSheet);
-        function closeTime() {
-            if (!timeSheet.open) return;
-            timeSheet.classList.add('closing');
-            setTimeout(function () { timeSheet.classList.remove('closing'); timeSheet.close(); }, 200);
-        }
+        function closeTime() { window.closePopup(timeSheet); }
         $('#set-ntime', group).addEventListener('click', function () {
             timeSheet.querySelectorAll('[data-h]').forEach(function (b) {
                 b.textContent = hourLabel(+b.dataset.h);
                 b.classList.toggle('is-current', +b.dataset.h === hour());
             });
             $('#ntime-title', timeSheet).textContent = s('reminderTime');
-            timeSheet.showModal();
+            window.openPopup(timeSheet);
         });
         timeSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTime(); });
         timeSheet.addEventListener('click', function (e) {
