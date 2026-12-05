@@ -1437,9 +1437,6 @@ html[data-platform] .me-card {
 }
 html[data-platform="ios"] .me-card { border-radius: 20px; }
 html[data-platform] .me-card:active { transform: scale(0.98); }
-html[data-platform] .me-card--trophies {
-    background: linear-gradient(120deg, color-mix(in srgb, #f5b73b 18%, var(--surface)), var(--surface) 70%);
-}
 html[data-platform] .me-card__art { flex: none; display: grid; place-items: center; width: 60px; height: 60px; }
 html[data-platform] .me-card__art .medal { width: 60px; height: 60px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }
 html[data-platform] .me-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
