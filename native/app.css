@@ -1400,14 +1400,16 @@ html[data-platform] #screen-home .home__intro .title { margin-bottom: 0; }
 /* Select difficulty / Language cards: the website's ".diff[open] { animation:
    none }" also cancelled the closing animation, so the card vanished at once */
 @keyframes diff-out { to { opacity: 0; transform: scale(0.94); } }
+/* P3a: language and time cards are centred sheets; open like them (the website's
+   ".diff[open] { animation: none }" would otherwise make them snap open) */
+html[data-platform] .diff.native-lang[open],
+html[data-platform] .diff.native-time[open] { animation: pop-in 0.45s var(--spring); }
 html[data-platform] .diff.closing { animation: diff-out 0.2s ease forwards; }
 html[data-platform] .diff.closing::backdrop { animation: fade-out 0.2s ease forwards; }
 
 /* ═══ 16. ME TAB, TROPHIES, LOCKED LEVELS, DEV BUILD ═════════════════ */
 
-/* debug builds ("Sudoku dev"): green accent and "dev" under the title */
-html[data-platform][data-dev] { --accent: #6fd08f; }
-html[data-platform][data-dev][data-theme="light"] { --accent: #1d8a4a; }
+/* debug builds ("Sudoku dev"): "dev" under the title. The accent is the release build's (blue). */
 .home__dev { display: none; }
 html[data-platform][data-dev] .home__dev {
     display: block;
