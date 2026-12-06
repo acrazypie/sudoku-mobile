@@ -112,7 +112,13 @@
     // ------------------------------------------------------------------
     var showModal = HTMLDialogElement.prototype.showModal;
     HTMLDialogElement.prototype.showModal = function () {
-        if (this.id === 'dlg-settings') return this.show();
+        if (this.id === 'dlg-settings') {
+            // a reopen inside the close fade must not be closed by the pending close timer (P5)
+            clearTimeout(this._closeT);
+            this._closeT = 0;
+            this.classList.remove('closing');
+            return this.show();
+        }
         return showModal.apply(this, arguments);
     };
 
@@ -987,6 +993,9 @@
             return '<i class="' + (won ? 'won' : 'lost') + (k === last.length - 1 ? ' last' : '') + '" style="--h:' + pct + '%" title="' +
                 esc(time(h.t) + ' · ' + h.d) + '"></i>';
         }).join('');
+        // the entrance plays on the first render of each visit; later renders (after a game) only update values
+        statsCards.classList.toggle('ns-enter', !statsCards.dataset.seen);
+        statsCards.dataset.seen = '1';
         statsCards.innerHTML =
             '<div class="ns-card ns-rate" style="--p:' + rate + '">' +
                 '<div class="ns-ring"><span>' + rate + '%</span></div>' +
@@ -1009,6 +1018,10 @@
             '</div>';
     }
     new MutationObserver(renderStatsCards).observe(statsList, { childList: true });
+    // leaving Stats ends the visit, so the next visit plays the entrance again
+    addEventListener('hashchange', function () {
+        if (!/^#\/?stats/.test(location.hash)) delete statsCards.dataset.seen;
+    });
 
     // ------------------------------------------------------------------
     // Daily: "Today's puzzle" hero card on top (CSS reorders the page);

@@ -583,21 +583,20 @@ html[data-platform="android"] .switch {
     background: var(--m3-container-highest);
     box-shadow: inset 0 0 0 2px var(--m3-outline);
 }
+/* the thumb keeps one 24px box; size and position change with transform only
+   (no width/height/top/left transitions: those run layout on the main thread) */
 html[data-platform="android"] .switch::after {
-    top: 8px;
-    left: 8px;
-    width: 16px;
-    height: 16px;
-    background: var(--m3-outline);
-    transition: transform 0.35s var(--spring), width 0.2s, height 0.2s, top 0.2s, left 0.2s, background 0.2s;
-}
-html[data-platform="android"] .toggle input:checked + .switch { background: var(--accent); box-shadow: none; }
-html[data-platform="android"] .toggle input:checked + .switch::after {
     top: 4px;
     left: 4px;
     width: 24px;
     height: 24px;
-    transform: translateX(20px);
+    background: var(--m3-outline);
+    transform: translateX(0) scale(0.6667);
+    transition: transform 0.35s var(--spring), background 0.2s;
+}
+html[data-platform="android"] .toggle input:checked + .switch { background: var(--accent); box-shadow: none; }
+html[data-platform="android"] .toggle input:checked + .switch::after {
+    transform: translateX(20px) scale(1);
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%232563eb' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
 
@@ -791,8 +790,11 @@ html[data-platform] #stats-list { display: none; }
     padding: 14px 16px 16px;
     border-radius: 20px;
     background: var(--group-bg, var(--m3-container-high));
-    animation: up 0.5s var(--ease) both;
 }
+/* the entrance plays on the first render of each visit only (renderStatsCards);
+   later renders after a game just update the values */
+.native-stats.ns-enter .ns-card { animation: up 0.5s var(--ease) both; }
+.native-stats.ns-enter .ns-bars i { animation: bar-up 0.6s var(--ease) both; }
 .ns-card:nth-child(2) { animation-delay: 40ms; }
 .ns-card:nth-child(3) { animation-delay: 80ms; }
 .ns-card:nth-child(4) { animation-delay: 120ms; }
@@ -985,7 +987,6 @@ html[data-platform] .ns-chart { grid-column: 1 / -1; padding: 16px; }
     background: var(--accent);
     opacity: 0.55;
     transform-origin: bottom;
-    animation: bar-up 0.6s var(--ease) both;
 }
 .ns-bars i.last { opacity: 1; }
 .ns-bars i.lost { background: var(--warn); opacity: 0.8; }
@@ -1489,8 +1490,9 @@ html[data-platform] .diff .row.is-locked .row__idx { opacity: 0.45; }
 html[data-platform] .diff .row.is-locked .row__arrow { display: none; }
 html[data-platform] .diff .row.is-locked .row__meta { display: flex; align-items: center; gap: 5px; color: var(--dim); }
 html[data-platform] .row__lock svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-html[data-platform] .diff .row.shake { animation: shake 0.4s ease; }
-@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+html[data-platform] .diff .row.shake { animation: shake-row 0.4s ease; }
+/* named apart from the game's `shake` (style.css): the two curves differ on purpose */
+@keyframes shake-row { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 
 /* New trophy card (over the win screen) */
 html[data-platform] .trophy-new[open] {
