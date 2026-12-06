@@ -171,10 +171,6 @@ html[data-platform="ios"] .row::before,
 html[data-platform="android"] .row::before {
     display: none;
 }
-html[data-platform="ios"] .row:hover,
-html[data-platform="android"] .row:hover {
-    padding-left: 1rem;
-}
 html[data-platform="ios"] .btn:hover,
 html[data-platform="android"] .btn:hover,
 html[data-platform="ios"] .resume:hover,
@@ -479,9 +475,9 @@ html[data-platform] #dlg-settings[open] {
     border: 0;
     border-radius: 0;
     background: var(--bg);
-    animation: fade-in 0.25s ease;
+    animation: fade-in 0.25s var(--ease);
 }
-html[data-platform] #dlg-settings.closing { animation: fade-out 0.2s ease forwards; }
+html[data-platform] #dlg-settings.closing { animation: fade-out 0.2s var(--ease) forwards; }
 html[data-platform] #dlg-settings .sheet__close { display: none; }
 html[data-platform] #dlg-settings .sheet__head h2 {
     font-size: 2.6rem;
@@ -898,9 +894,9 @@ html[data-platform] #dlg-win[open] {
     text-align: left;
     background: var(--bg);
     overflow-y: auto;
-    animation: fade-in 0.35s ease;
+    animation: fade-in 0.35s var(--ease);
 }
-html[data-platform] #dlg-win.closing { animation: fade-out 0.2s ease forwards; }
+html[data-platform] #dlg-win.closing { animation: fade-out 0.2s var(--ease) forwards; }
 html[data-platform] #dlg-win::backdrop { background: var(--bg); }
 html[data-platform] .win-board {
     display: grid;
@@ -1449,7 +1445,7 @@ html[data-platform] #dlg-settings[data-sub="trophies"] .me-sub[data-sub="trophie
     display: block;
     animation: sub-in 0.3s var(--ease);
 }
-html[data-platform] .me-sub.leaving { animation: sub-out 0.18s ease forwards !important; }
+html[data-platform] .me-sub.leaving { animation: sub-out 0.18s var(--ease) forwards !important; }
 @keyframes sub-in { from { opacity: 0; transform: translateX(28px); } }
 @keyframes sub-out { to { opacity: 0; transform: translateX(28px); } }
 html[data-platform] .me-sub__head { display: flex; align-items: center; gap: 10px; margin: -0.6rem 0 1.2rem -6px; }
@@ -1490,7 +1486,7 @@ html[data-platform] .diff .row.is-locked .row__idx { opacity: 0.45; }
 html[data-platform] .diff .row.is-locked .row__arrow { display: none; }
 html[data-platform] .diff .row.is-locked .row__meta { display: flex; align-items: center; gap: 5px; color: var(--dim); }
 html[data-platform] .row__lock svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-html[data-platform] .diff .row.shake { animation: shake-row 0.4s ease; }
+html[data-platform] .diff .row.shake { animation: shake-row 0.4s var(--ease); }
 /* named apart from the game's `shake` (style.css): the two curves differ on purpose */
 @keyframes shake-row { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 
@@ -1508,7 +1504,7 @@ html[data-platform] .trophy-new[open] {
     animation: pop-in 0.5s var(--spring);
 }
 html[data-platform="ios"] .trophy-new[open] { border-radius: 22px; }
-html[data-platform] .trophy-new.closing { animation: diff-out 0.2s ease forwards; }
+html[data-platform] .trophy-new.closing { animation: diff-out 0.2s var(--ease) forwards; }
 html[data-platform] .trophy-new::backdrop { background: rgba(0, 0, 0, 0.5); }
 html[data-platform] .trophy-new__medal .medal {
     width: 120px;
