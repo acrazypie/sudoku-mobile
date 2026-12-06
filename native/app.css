@@ -1121,6 +1121,11 @@ html[data-platform] .cell { border-color: var(--line); }
 html[data-platform] .cell.br { border-right-color: var(--line-box); }
 html[data-platform] .cell.bb { border-bottom-color: var(--line-box); }
 html[data-platform] .cell.selected { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 6px; }
+/* the hint's gold wins over the selected ring and the sheet's hint-target tint (declared after both) */
+html[data-platform] .cell.hl-target,
+html[data-platform] .cell.hint-target.hl-target { box-shadow: inset 0 0 0 2.5px var(--gold); background-color: var(--gold-md); }
+html[data-platform] .cell.hl-target .v,
+html[data-platform] .cell.hl-num .v { color: var(--gold); }
 html[data-platform="android"] .tool {
     flex-direction: column;
     gap: 2px;
