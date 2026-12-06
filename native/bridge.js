@@ -16,7 +16,7 @@
     // (js/platform.js sets the same value again later).
     root.dataset.platform = platform;
 
-    // Debug builds (com.egenesio.sudoku.dev, "Sudoku dev") are green and say
+    // Debug builds (com.egenesio.sudoku.dev, "Sudoku dev") use the release accent and say
     // "dev" on home (native/app.css). The flag is remembered for the next
     // launch so the colour is right from the first frame.
     try {

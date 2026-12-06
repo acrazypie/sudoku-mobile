@@ -171,10 +171,6 @@ html[data-platform="ios"] .row::before,
 html[data-platform="android"] .row::before {
     display: none;
 }
-html[data-platform="ios"] .row:hover,
-html[data-platform="android"] .row:hover {
-    padding-left: 1rem;
-}
 html[data-platform="ios"] .btn:hover,
 html[data-platform="android"] .btn:hover,
 html[data-platform="ios"] .resume:hover,
@@ -275,10 +271,21 @@ html[data-platform="android"] .tabbar__icon {
     border-radius: 16px;
 }
 html[data-platform="android"] .tabbar__item.active { color: var(--text); font-weight: 700; }
+/* the active pill is one element that slides between tabs (transform only, M1) */
 html[data-platform="android"] .tabbar__item.active .tabbar__icon {
-    background: var(--m3-secondary-container);
+    background: transparent;
     color: var(--m3-on-secondary-container);
 }
+html[data-platform="android"] .tabbar__pill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 16px;
+    background: var(--m3-secondary-container);
+    pointer-events: none;
+    z-index: -1;
+}
+html[data-platform="android"] .tabbar__pill[data-ready] { transition: transform 0.3s var(--ease); }
 
 /* ═══ 2. ROUND / ICON BUTTONS + HEADERS ══════════════════════════════ */
 
@@ -479,9 +486,9 @@ html[data-platform] #dlg-settings[open] {
     border: 0;
     border-radius: 0;
     background: var(--bg);
-    animation: fade-in 0.25s ease;
+    animation: fade-in 0.25s var(--ease);
 }
-html[data-platform] #dlg-settings.closing { animation: fade-out 0.2s ease forwards; }
+html[data-platform] #dlg-settings.closing { animation: fade-out 0.2s var(--ease) forwards; }
 html[data-platform] #dlg-settings .sheet__close { display: none; }
 html[data-platform] #dlg-settings .sheet__head h2 {
     font-size: 2.6rem;
@@ -583,21 +590,20 @@ html[data-platform="android"] .switch {
     background: var(--m3-container-highest);
     box-shadow: inset 0 0 0 2px var(--m3-outline);
 }
+/* the thumb keeps one 24px box; size and position change with transform only
+   (no width/height/top/left transitions: those run layout on the main thread) */
 html[data-platform="android"] .switch::after {
-    top: 8px;
-    left: 8px;
-    width: 16px;
-    height: 16px;
-    background: var(--m3-outline);
-    transition: transform 0.35s var(--spring), width 0.2s, height 0.2s, top 0.2s, left 0.2s, background 0.2s;
-}
-html[data-platform="android"] .toggle input:checked + .switch { background: var(--accent); box-shadow: none; }
-html[data-platform="android"] .toggle input:checked + .switch::after {
     top: 4px;
     left: 4px;
     width: 24px;
     height: 24px;
-    transform: translateX(20px);
+    background: var(--m3-outline);
+    transform: translateX(0) scale(0.6667);
+    transition: transform 0.35s var(--spring), background 0.2s;
+}
+html[data-platform="android"] .toggle input:checked + .switch { background: var(--accent); box-shadow: none; }
+html[data-platform="android"] .toggle input:checked + .switch::after {
+    transform: translateX(20px) scale(1);
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%232563eb' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
 
@@ -791,8 +797,11 @@ html[data-platform] #stats-list { display: none; }
     padding: 14px 16px 16px;
     border-radius: 20px;
     background: var(--group-bg, var(--m3-container-high));
-    animation: up 0.5s var(--ease) both;
 }
+/* the entrance plays on the first render of each visit only (renderStatsCards);
+   later renders after a game just update the values */
+.native-stats.ns-enter .ns-card { animation: up 0.5s var(--ease) both; }
+.native-stats.ns-enter .ns-bars i { animation: bar-up 0.6s var(--ease) both; }
 .ns-card:nth-child(2) { animation-delay: 40ms; }
 .ns-card:nth-child(3) { animation-delay: 80ms; }
 .ns-card:nth-child(4) { animation-delay: 120ms; }
@@ -896,9 +905,9 @@ html[data-platform] #dlg-win[open] {
     text-align: left;
     background: var(--bg);
     overflow-y: auto;
-    animation: fade-in 0.35s ease;
+    animation: fade-in 0.35s var(--ease);
 }
-html[data-platform] #dlg-win.closing { animation: fade-out 0.2s ease forwards; }
+html[data-platform] #dlg-win.closing { animation: fade-out 0.2s var(--ease) forwards; }
 html[data-platform] #dlg-win::backdrop { background: var(--bg); }
 html[data-platform] .win-board {
     display: grid;
@@ -985,7 +994,6 @@ html[data-platform] .ns-chart { grid-column: 1 / -1; padding: 16px; }
     background: var(--accent);
     opacity: 0.55;
     transform-origin: bottom;
-    animation: bar-up 0.6s var(--ease) both;
 }
 .ns-bars i.last { opacity: 1; }
 .ns-bars i.lost { background: var(--warn); opacity: 0.8; }
@@ -1063,6 +1071,9 @@ html[data-platform="android"] .native-icon[data-icon="update"] { color: var(--te
 }
 #set-update .upd__btn[hidden] { display: none; }
 #set-update.has-update .upd__title { color: var(--accent); font-weight: 600; }
+/* the update row and the tab dot fade in when has-update is added (M3); it replays only if the class is removed and re-added */
+#set-update.has-update { animation: fade-in 0.25s var(--ease) backwards; }
+html[data-platform] .tabbar__item.has-update .tabbar__icon::after { animation: fade-in 0.25s var(--ease) backwards; }
 /* a dot on the Settings tab while an update is waiting */
 html[data-platform] .tabbar__item.has-update .tabbar__icon { position: relative; }
 html[data-platform] .tabbar__item.has-update .tabbar__icon::after {
@@ -1110,6 +1121,11 @@ html[data-platform] .cell { border-color: var(--line); }
 html[data-platform] .cell.br { border-right-color: var(--line-box); }
 html[data-platform] .cell.bb { border-bottom-color: var(--line-box); }
 html[data-platform] .cell.selected { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 6px; }
+/* the hint's gold wins over the selected ring and the sheet's hint-target tint (declared after both) */
+html[data-platform] .cell.hl-target,
+html[data-platform] .cell.hint-target.hl-target { box-shadow: inset 0 0 0 2.5px var(--gold); background-color: var(--gold-md); }
+html[data-platform] .cell.hl-target .v,
+html[data-platform] .cell.hl-num .v { color: var(--gold); }
 html[data-platform="android"] .tool {
     flex-direction: column;
     gap: 2px;
@@ -1384,8 +1400,7 @@ html[data-platform] .diff #new-restart {
 }
 html[data-platform] .diff .sheet__close:focus,
 html[data-platform] .diff .sheet__close:focus-visible { outline: none; box-shadow: none; }
-html[data-platform] .diff #new-restart { border: 1px solid var(--line-hi); border-radius: 999px; background: transparent; color: var(--text); }
-html[data-platform="ios"] .diff #new-restart { border-radius: 14px; }
+html[data-platform] .diff #new-restart { border: 0; border-radius: 20px; height: 50px; background: var(--surface-2); color: var(--accent); }
 
 /* home: a column filling the screen; the Daily challenge card (section 18)
    takes the middle, Continue and New game sit at the bottom */
@@ -1397,17 +1412,13 @@ html[data-platform] #screen-home .home {
 html[data-platform] #screen-home .home__intro { display: contents; }
 html[data-platform] #screen-home .home__intro .title { margin-bottom: 0; }
 
-/* Select difficulty / Language cards: the website's ".diff[open] { animation:
-   none }" also cancelled the closing animation, so the card vanished at once */
+/* Popups (language, reminder time, new game, how to play) open and close with the
+   shared [data-popup] motion from web/css/style.css; no native overrides here */
 @keyframes diff-out { to { opacity: 0; transform: scale(0.94); } }
-html[data-platform] .diff.closing { animation: diff-out 0.2s ease forwards; }
-html[data-platform] .diff.closing::backdrop { animation: fade-out 0.2s ease forwards; }
 
 /* ═══ 16. ME TAB, TROPHIES, LOCKED LEVELS, DEV BUILD ═════════════════ */
 
-/* debug builds ("Sudoku dev"): green accent and "dev" under the title */
-html[data-platform][data-dev] { --accent: #6fd08f; }
-html[data-platform][data-dev][data-theme="light"] { --accent: #1d8a4a; }
+/* debug builds ("Sudoku dev"): "dev" under the title. The accent is the release build's (blue). */
 .home__dev { display: none; }
 html[data-platform][data-dev] .home__dev {
     display: block;
@@ -1437,9 +1448,6 @@ html[data-platform] .me-card {
 }
 html[data-platform="ios"] .me-card { border-radius: 20px; }
 html[data-platform] .me-card:active { transform: scale(0.98); }
-html[data-platform] .me-card--trophies {
-    background: linear-gradient(120deg, color-mix(in srgb, #f5b73b 18%, var(--surface)), var(--surface) 70%);
-}
 html[data-platform] .me-card__art { flex: none; display: grid; place-items: center; width: 60px; height: 60px; }
 html[data-platform] .me-card__art .medal { width: 60px; height: 60px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }
 html[data-platform] .me-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -1456,7 +1464,7 @@ html[data-platform] #dlg-settings[data-sub="trophies"] .me-sub[data-sub="trophie
     display: block;
     animation: sub-in 0.3s var(--ease);
 }
-html[data-platform] .me-sub.leaving { animation: sub-out 0.18s ease forwards !important; }
+html[data-platform] .me-sub.leaving { animation: sub-out 0.18s var(--ease) forwards !important; }
 @keyframes sub-in { from { opacity: 0; transform: translateX(28px); } }
 @keyframes sub-out { to { opacity: 0; transform: translateX(28px); } }
 html[data-platform] .me-sub__head { display: flex; align-items: center; gap: 10px; margin: -0.6rem 0 1.2rem -6px; }
@@ -1497,8 +1505,9 @@ html[data-platform] .diff .row.is-locked .row__idx { opacity: 0.45; }
 html[data-platform] .diff .row.is-locked .row__arrow { display: none; }
 html[data-platform] .diff .row.is-locked .row__meta { display: flex; align-items: center; gap: 5px; color: var(--dim); }
 html[data-platform] .row__lock svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-html[data-platform] .diff .row.shake { animation: shake 0.4s ease; }
-@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+html[data-platform] .diff .row.shake { animation: shake-row 0.4s var(--ease); }
+/* named apart from the game's `shake` (style.css): the two curves differ on purpose */
+@keyframes shake-row { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 
 /* New trophy card (over the win screen) */
 html[data-platform] .trophy-new[open] {
@@ -1514,7 +1523,7 @@ html[data-platform] .trophy-new[open] {
     animation: pop-in 0.5s var(--spring);
 }
 html[data-platform="ios"] .trophy-new[open] { border-radius: 22px; }
-html[data-platform] .trophy-new.closing { animation: diff-out 0.2s ease forwards; }
+html[data-platform] .trophy-new.closing { animation: diff-out 0.2s var(--ease) forwards; }
 html[data-platform] .trophy-new::backdrop { background: rgba(0, 0, 0, 0.5); }
 html[data-platform] .trophy-new__medal .medal {
     width: 120px;
@@ -1554,6 +1563,18 @@ html[data-platform="ios"] .time-grid button { border-radius: 10px; }
 html[data-platform] .time-grid button.is-current { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 html[data-platform] .time-grid button:focus-visible { outline: none; }
 
+/* Reminder time: two wheels (hour, minute), 44px items, 4 visible. Option A: a
+   300×180 box, surface-2, the centre item in accent with a band behind it. */
+html[data-platform] .time-wheel { position: relative; display: flex; justify-content: center; align-items: stretch; gap: 12px; height: 180px; margin: 0.4rem 0 1rem; border-radius: 20px; background: var(--surface-2); overflow: hidden; }
+html[data-platform] .time-wheel__band { position: absolute; left: 12px; right: 12px; top: 68px; height: 44px; border-radius: 12px; background: var(--accent-lo); pointer-events: none; }
+html[data-platform] .time-wheel__col { position: relative; width: 96px; height: 100%; margin: 0; padding: 68px 0; list-style: none; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+html[data-platform] .time-wheel__col::-webkit-scrollbar { display: none; }
+html[data-platform] .time-wheel__col li { height: 44px; display: grid; place-items: center; scroll-snap-align: center; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--mid); opacity: 0.5; transition: opacity 0.2s, color 0.2s; }
+html[data-platform] .time-wheel__col li.is-centre { color: var(--accent); opacity: 1; font-weight: 600; }
+html[data-platform] .time-wheel__sep { align-self: center; font-size: 22px; font-weight: 600; color: var(--mid); }
+html[data-platform] .time-foot { padding: 0; }
+html[data-platform] .time-foot .btn { width: 100%; height: 50px; border-radius: 20px; }
+
 /* ═══ 18. HOME: DAILY CHALLENGE CARD (native/ui.js) ═══════════════════ */
 /* the small vertical card in the middle; Continue and New game at the bottom */
 .home-day { display: none; }
@@ -1580,16 +1601,9 @@ html[data-platform] .home-day {
 html[data-platform][data-theme="light"] .home-day { box-shadow: 0 14px 34px rgba(20, 24, 42, 0.12); }
 html[data-platform] .home-day:active { transform: scale(0.98); }
 html[data-platform] .home-day:focus-visible { outline: none; }
-html[data-platform] .home-day::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 58%;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
-    pointer-events: none;
-}
 html[data-platform] .home-day > * { position: relative; }
-html[data-platform] .home-day__cal { width: 60px; height: 60px; color: var(--accent); }
+/* flat: a faint accent tile behind the calendar, no gradient (design A) */
+html[data-platform] .home-day__cal { box-sizing: border-box; width: 60px; height: 60px; padding: 8px; border-radius: 16px; background: var(--accent-lo); color: var(--accent); }
 html[data-platform] .home-day__cal svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 html[data-platform] .home-day__num { font-family: var(--syne); font-weight: 700; font-size: 7.4px; fill: currentColor; stroke: none; }
 html[data-platform] .home-day__date { margin-top: 14px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }

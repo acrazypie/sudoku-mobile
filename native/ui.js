@@ -24,18 +24,18 @@
     // through data-i18n wherever possible)
     // ------------------------------------------------------------------
     var STR = {
-        en: { kofi: "Support on Ko-fi", thisMonth: "{t} this month", last10: "Last 10 games", cleanSolve: "Clean solve.", perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More', kofiAskTitle: 'Enjoying Sudoku?', kofiAskText: "It's free, with no ads and no tracking. If you'd like to support it, you can buy me a coffee on Ko-fi.", kofiNever: "Don't show this again", notNow: 'Not now', updTitle: "Updates", updLatest: "Up to date", updAvailable: "Version {v} is available", updChecking: "Checking for updates…", updInstall: "Install", updInstalling: "Downloading… {p}%", updPerm: "Allow installs from Sudoku in the settings that just opened, then tap Install again.", updError: "Update failed: {m}", updCheck: "Check", updFoot: "From the Sudoku releases on GitHub, checked against the published SHA-256. Your games and stats are kept." },
-        it: { kofi: "Sostienimi su Ko-fi", thisMonth: "{t} questo mese", last10: "Ultime 10 partite", cleanSolve: "Senza errori.", perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro', kofiAskTitle: 'Ti piace Sudoku?', kofiAskText: 'È gratis, senza pubblicità e senza tracciamento. Se vuoi sostenerlo, puoi offrirmi un caffè su Ko-fi.', kofiNever: 'Non mostrare più', notNow: 'Non ora', updTitle: "Aggiornamenti", updLatest: "Aggiornata", updAvailable: "È disponibile la versione {v}", updChecking: "Controllo degli aggiornamenti…", updInstall: "Installa", updInstalling: "Download in corso… {p}%", updPerm: "Consenti le installazioni da Sudoku nelle impostazioni appena aperte, poi tocca di nuovo Installa.", updError: "Aggiornamento non riuscito: {m}", updCheck: "Controlla", updFoot: "Dalle release di Sudoku su GitHub, verificate con il SHA-256 pubblicato. Partite e statistiche restano." },
-        fr: { kofi: "Me soutenir sur Ko-fi", thisMonth: "{t} ce mois-ci", last10: "10 dernières parties", cleanSolve: "Sans faute.", perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus', kofiAskTitle: 'Tu aimes Sudoku ?', kofiAskText: "Il est gratuit, sans pub ni pistage. Si tu veux le soutenir, tu peux m'offrir un café sur Ko-fi.", kofiNever: 'Ne plus afficher', notNow: 'Plus tard', updTitle: "Mises à jour", updLatest: "À jour", updAvailable: "La version {v} est disponible", updChecking: "Recherche de mises à jour…", updInstall: "Installer", updInstalling: "Téléchargement… {p} %", updPerm: "Autorise les installations depuis Sudoku dans les réglages qui viennent de s’ouvrir, puis touche de nouveau Installer.", updError: "Échec de la mise à jour : {m}", updCheck: "Vérifier", updFoot: "Depuis les versions de Sudoku sur GitHub, vérifiées avec le SHA-256 publié. Tes parties et statistiques sont conservées." },
-        de: { kofi: "Auf Ko-fi unterstützen", thisMonth: "{t} diesen Monat", last10: "Letzte 10 Spiele", cleanSolve: "Fehlerfrei.", perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr', kofiAskTitle: 'Gefällt dir Sudoku?', kofiAskText: 'Es ist kostenlos, ohne Werbung und ohne Tracking. Wenn du es unterstützen möchtest, kannst du mir auf Ko-fi einen Kaffee spendieren.', kofiNever: 'Nicht mehr anzeigen', notNow: 'Später', updTitle: "Updates", updLatest: "Aktuell", updAvailable: "Version {v} ist verfügbar", updChecking: "Suche nach Updates…", updInstall: "Installieren", updInstalling: "Wird geladen… {p} %", updPerm: "Erlaube Installationen von Sudoku in den gerade geöffneten Einstellungen und tippe dann erneut auf Installieren.", updError: "Update fehlgeschlagen: {m}", updCheck: "Prüfen", updFoot: "Aus den Sudoku-Releases auf GitHub, geprüft mit der veröffentlichten SHA-256. Spiele und Statistiken bleiben erhalten." },
-        es: { kofi: "Apóyame en Ko-fi", thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más', kofiAskTitle: '¿Te gusta Sudoku?', kofiAskText: 'Es gratis, sin anuncios ni rastreo. Si quieres apoyarlo, puedes invitarme a un café en Ko-fi.', kofiNever: 'No volver a mostrar', notNow: 'Ahora no', updTitle: "Actualizaciones", updLatest: "Al día", updAvailable: "Está disponible la versión {v}", updChecking: "Buscando actualizaciones…", updInstall: "Instalar", updInstalling: "Descargando… {p}%", updPerm: "Permite las instalaciones desde Sudoku en los ajustes que se acaban de abrir y vuelve a tocar Instalar.", updError: "La actualización falló: {m}", updCheck: "Buscar", updFoot: "Desde las versiones de Sudoku en GitHub, comprobadas con el SHA-256 publicado. Tus partidas y estadísticas se conservan." },
-        ja: { kofi: "Ko-fiで応援する", thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他', kofiAskTitle: 'Sudokuを楽しんでいますか？', kofiAskText: '無料で、広告もトラッキングもありません。応援していただけるなら、Ko-fiでコーヒーをおごってください。', kofiNever: '今後表示しない', notNow: 'あとで', updTitle: "アップデート", updLatest: "最新です", updAvailable: "バージョン {v} が利用できます", updChecking: "アップデートを確認中…", updInstall: "インストール", updInstalling: "ダウンロード中… {p}%", updPerm: "開いた設定でSudokuからのインストールを許可し、もう一度「インストール」をタップしてください。", updError: "アップデートに失敗しました: {m}", updCheck: "確認", updFoot: "GitHubのSudokuリリースから配布され、公開されたSHA-256で検証されます。ゲームと統計は残ります。" },
+        en: { kofi: "Support on Ko-fi", thisMonth: "{t} this month", last10: "Last 10 games", cleanSolve: "Clean solve.", perfectN: "{n} with no mistakes", nOfM: "{n} of {m}", todayPuzzle: "Today’s puzzle", hintOf: "Hint {a} of {b}", hintWhere: "Row {r} · Column {c}", hintShow: "Show cell", hintPlace: "Place {n}", hintT_wrong: "Wrong number", hintT_naked: "Naked single", hintT_hidden: "Hidden single", hintT_advanced: "Advanced step", hintT_reveal: "Revealed", hintT_notes: "Pencil marks", hintFill: "Fill notes", dataDesc: "Progress is stored only on this device. Export it to back it up or move it to another device.", exportFail: "Couldn't export your progress", game: 'Game', feel: 'Feel', haptics: platform === 'android' ? 'Vibration' : 'Haptics', hapticsD: 'Vibrate on moves, mistakes and wins', appearance: platform === 'android' ? 'Theme' : 'Appearance', language: 'Language', light: 'Light', dark: 'Dark', back: 'Back', more: 'More', kofiAskTitle: 'Enjoying Sudoku?', kofiAskText: "It's free, with no ads and no tracking. If you'd like to support it, you can buy me a coffee on Ko-fi.", kofiNever: "Don't show this again", notNow: 'Not now', updTitle: "Updates", updLatest: "Up to date", updAvailable: "Version {v} is available", updChecking: "Checking for updates…", updInstall: "Install", updInstalling: "Downloading… {p}%", updPerm: "Allow installs from Sudoku in the settings that just opened, then tap Install again.", updError: "Update failed: {m}", updCheck: "Check", updFoot: "From the Sudoku releases on GitHub, checked against the published SHA-256. Your games and stats are kept." },
+        it: { kofi: "Sostienimi su Ko-fi", thisMonth: "{t} questo mese", last10: "Ultime 10 partite", cleanSolve: "Senza errori.", perfectN: "{n} senza errori", nOfM: "{n} su {m}", todayPuzzle: "Il puzzle di oggi", hintOf: "Aiuto {a} di {b}", hintWhere: "Riga {r} · Colonna {c}", hintShow: "Mostra cella", hintPlace: "Inserisci {n}", hintT_wrong: "Numero sbagliato", hintT_naked: "Singolo nudo", hintT_hidden: "Singolo nascosto", hintT_advanced: "Passo avanzato", hintT_reveal: "Rivelato", hintT_notes: "Appunti", hintFill: "Compila appunti", dataDesc: "I progressi sono salvati solo su questo dispositivo. Esportali per farne un backup o spostarli su un altro dispositivo.", exportFail: "Esportazione non riuscita", game: 'Gioco', feel: 'Sensazioni', haptics: 'Vibrazione', hapticsD: 'Vibra a ogni mossa, errore e vittoria', appearance: platform === 'android' ? 'Tema' : 'Aspetto', language: 'Lingua', light: 'Chiaro', dark: 'Scuro', back: 'Indietro', more: 'Altro', kofiAskTitle: 'Ti piace Sudoku?', kofiAskText: 'È gratis, senza pubblicità e senza tracciamento. Se vuoi sostenerlo, puoi offrirmi un caffè su Ko-fi.', kofiNever: 'Non mostrare più', notNow: 'Non ora', updTitle: "Aggiornamenti", updLatest: "Aggiornata", updAvailable: "È disponibile la versione {v}", updChecking: "Controllo degli aggiornamenti…", updInstall: "Installa", updInstalling: "Download in corso… {p}%", updPerm: "Consenti le installazioni da Sudoku nelle impostazioni appena aperte, poi tocca di nuovo Installa.", updError: "Aggiornamento non riuscito: {m}", updCheck: "Controlla", updFoot: "Dalle release di Sudoku su GitHub, verificate con il SHA-256 pubblicato. Partite e statistiche restano." },
+        fr: { kofi: "Me soutenir sur Ko-fi", thisMonth: "{t} ce mois-ci", last10: "10 dernières parties", cleanSolve: "Sans faute.", perfectN: "{n} sans erreur", nOfM: "{n} sur {m}", todayPuzzle: "Le puzzle du jour", hintOf: "Indice {a} sur {b}", hintWhere: "Ligne {r} · Colonne {c}", hintShow: "Montrer la case", hintPlace: "Placer {n}", hintT_wrong: "Mauvais chiffre", hintT_naked: "Singleton nu", hintT_hidden: "Singleton caché", hintT_advanced: "Étape avancée", hintT_reveal: "Révélé", hintT_notes: "Crayonnés", hintFill: "Remplir les notes", dataDesc: "La progression est enregistrée uniquement sur cet appareil. Exporte-la pour la sauvegarder ou la transférer sur un autre appareil.", exportFail: "Échec de l'export", game: 'Jeu', feel: 'Ressenti', haptics: 'Vibrations', hapticsD: 'Vibre à chaque coup, erreur et victoire', appearance: platform === 'android' ? 'Thème' : 'Apparence', language: 'Langue', light: 'Clair', dark: 'Sombre', back: 'Retour', more: 'Plus', kofiAskTitle: 'Tu aimes Sudoku ?', kofiAskText: "Il est gratuit, sans pub ni pistage. Si tu veux le soutenir, tu peux m'offrir un café sur Ko-fi.", kofiNever: 'Ne plus afficher', notNow: 'Plus tard', updTitle: "Mises à jour", updLatest: "À jour", updAvailable: "La version {v} est disponible", updChecking: "Recherche de mises à jour…", updInstall: "Installer", updInstalling: "Téléchargement… {p} %", updPerm: "Autorise les installations depuis Sudoku dans les réglages qui viennent de s’ouvrir, puis touche de nouveau Installer.", updError: "Échec de la mise à jour : {m}", updCheck: "Vérifier", updFoot: "Depuis les versions de Sudoku sur GitHub, vérifiées avec le SHA-256 publié. Tes parties et statistiques sont conservées." },
+        de: { kofi: "Auf Ko-fi unterstützen", thisMonth: "{t} diesen Monat", last10: "Letzte 10 Spiele", cleanSolve: "Fehlerfrei.", perfectN: "{n} ohne Fehler", nOfM: "{n} von {m}", todayPuzzle: "Rätsel des Tages", hintOf: "Tipp {a} von {b}", hintWhere: "Zeile {r} · Spalte {c}", hintShow: "Feld zeigen", hintPlace: "{n} setzen", hintT_wrong: "Falsche Zahl", hintT_naked: "Nackter Einer", hintT_hidden: "Versteckter Einer", hintT_advanced: "Fortgeschrittener Schritt", hintT_reveal: "Aufgedeckt", hintT_notes: "Notizen", hintFill: "Notizen eintragen", dataDesc: "Der Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ihn als Sicherung oder für ein anderes Gerät.", exportFail: "Export fehlgeschlagen", game: 'Spiel', feel: 'Gefühl', haptics: 'Vibration', hapticsD: 'Vibriert bei Zügen, Fehlern und Siegen', appearance: platform === 'android' ? 'Design' : 'Darstellung', language: 'Sprache', light: 'Hell', dark: 'Dunkel', back: 'Zurück', more: 'Mehr', kofiAskTitle: 'Gefällt dir Sudoku?', kofiAskText: 'Es ist kostenlos, ohne Werbung und ohne Tracking. Wenn du es unterstützen möchtest, kannst du mir auf Ko-fi einen Kaffee spendieren.', kofiNever: 'Nicht mehr anzeigen', notNow: 'Später', updTitle: "Updates", updLatest: "Aktuell", updAvailable: "Version {v} ist verfügbar", updChecking: "Suche nach Updates…", updInstall: "Installieren", updInstalling: "Wird geladen… {p} %", updPerm: "Erlaube Installationen von Sudoku in den gerade geöffneten Einstellungen und tippe dann erneut auf Installieren.", updError: "Update fehlgeschlagen: {m}", updCheck: "Prüfen", updFoot: "Aus den Sudoku-Releases auf GitHub, geprüft mit der veröffentlichten SHA-256. Spiele und Statistiken bleiben erhalten." },
+        es: { kofi: "Apóyame en Ko-fi", thisMonth: "{t} este mes", last10: "Últimas 10 partidas", cleanSolve: "Sin errores.", perfectN: "{n} sin errores", nOfM: "{n} de {m}", todayPuzzle: "El puzle de hoy", hintOf: "Pista {a} de {b}", hintWhere: "Fila {r} · Columna {c}", hintShow: "Mostrar celda", hintPlace: "Colocar {n}", hintT_wrong: "Número incorrecto", hintT_naked: "Single desnudo", hintT_hidden: "Single oculto", hintT_advanced: "Paso avanzado", hintT_reveal: "Revelado", hintT_notes: "Notas", hintFill: "Rellenar notas", dataDesc: "El progreso se guarda solo en este dispositivo. Expórtalo para hacer una copia o pasarlo a otro dispositivo.", exportFail: "No se pudo exportar", game: 'Juego', feel: 'Sensaciones', haptics: 'Vibración', hapticsD: 'Vibra con cada jugada, error y victoria', appearance: platform === 'android' ? 'Tema' : 'Apariencia', language: 'Idioma', light: 'Claro', dark: 'Oscuro', back: 'Atrás', more: 'Más', kofiAskTitle: '¿Te gusta Sudoku?', kofiAskText: 'Es gratis, sin anuncios ni rastreo. Si quieres apoyarlo, puedes invitarme a un café en Ko-fi.', kofiNever: 'No volver a mostrar', notNow: 'Ahora no', updTitle: "Actualizaciones", updLatest: "Al día", updAvailable: "Está disponible la versión {v}", updChecking: "Buscando actualizaciones…", updInstall: "Instalar", updInstalling: "Descargando… {p}%", updPerm: "Permite las instalaciones desde Sudoku en los ajustes que se acaban de abrir y vuelve a tocar Instalar.", updError: "La actualización falló: {m}", updCheck: "Buscar", updFoot: "Desde las versiones de Sudoku en GitHub, comprobadas con el SHA-256 publicado. Tus partidas y estadísticas se conservan." },
+        ja: { kofi: "Ko-fiで応援する", thisMonth: "今月 {t}", last10: "直近10ゲーム", cleanSolve: "ノーミス。", perfectN: "ノーミス {n}回", nOfM: "{n} / {m}", todayPuzzle: "今日のパズル", hintOf: "ヒント {a}/{b}", hintWhere: "{r}行目・{c}列目", hintShow: "マスを表示", hintPlace: "{n}を置く", hintT_wrong: "間違った数字", hintT_naked: "ネイキッドシングル", hintT_hidden: "ヒドゥンシングル", hintT_advanced: "上級テクニック", hintT_reveal: "公開", hintT_notes: "メモ", hintFill: "メモを入れる", dataDesc: "進行状況はこの端末にだけ保存されます。バックアップや別の端末への移行にはエクスポートしてください。", exportFail: "エクスポートできませんでした", game: 'ゲーム', feel: '操作感', haptics: platform === 'android' ? 'バイブレーション' : '触覚フィードバック', hapticsD: '入力・ミス・クリア時に振動', appearance: platform === 'android' ? 'テーマ' : '外観', language: '言語', light: 'ライト', dark: 'ダーク', back: '戻る', more: 'その他', kofiAskTitle: 'Sudokuを楽しんでいますか？', kofiAskText: '無料で、広告もトラッキングもありません。応援していただけるなら、Ko-fiでコーヒーをおごってください。', kofiNever: '今後表示しない', notNow: 'あとで', updTitle: "アップデート", updLatest: "最新です", updAvailable: "バージョン {v} が利用できます", updChecking: "アップデートを確認中…", updInstall: "インストール", updInstalling: "ダウンロード中… {p}%", updPerm: "開いた設定でSudokuからのインストールを許可し、もう一度「インストール」をタップしてください。", updError: "アップデートに失敗しました: {m}", updCheck: "確認", updFoot: "GitHubのSudokuリリースから配布され、公開されたSHA-256で検証されます。ゲームと統計は残ります。" },
     };
     // the Me tab, its sub-pages, trophies and locked levels
     var STR_ME = {
-        en: { notifs: "Notifications", dailyReminder: "Daily reminder", dailyReminderD: "A nudge for the daily puzzle", reminderTime: "Time", kofiReminder: "Ko-fi reminder", kofiReminderD: "Once a month", notifOff: "Notifications are turned off for Sudoku in your phone settings.", nDailyTitle: "Daily challenge", nDailyBody: "Today's {lv} puzzle is waiting.", monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
-        it: { notifs: "Notifiche", dailyReminder: "Promemoria giornaliero", dailyReminderD: "Un promemoria per il puzzle del giorno", reminderTime: "Orario", kofiReminder: "Promemoria Ko-fi", kofiReminderD: "Una volta al mese", notifOff: "Le notifiche di Sudoku sono disattivate nelle impostazioni del telefono.", nDailyTitle: "Sfida giornaliera", nDailyBody: "Il puzzle di oggi ({lv}) ti aspetta.", monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
-        fr: { notifs: "Notifications", dailyReminder: "Rappel quotidien", dailyReminderD: "Un rappel pour le puzzle du jour", reminderTime: "Heure", kofiReminder: "Rappel Ko-fi", kofiReminderD: "Une fois par mois", notifOff: "Les notifications de Sudoku sont désactivées dans les réglages du téléphone.", nDailyTitle: "Défi du jour", nDailyBody: "Le puzzle du jour ({lv}) t’attend.", monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
+        en: { done: "Done", notifs: "Notifications", dailyReminder: "Daily reminder", dailyReminderD: "A nudge for the daily puzzle", reminderTime: "Time", kofiReminder: "Ko-fi reminder", kofiReminderD: "Once a month", notifOff: "Notifications are turned off for Sudoku in your phone settings.", nDailyTitle: "Daily challenge", nDailyBody: "Today's {lv} puzzle is waiting.", monthly: 'Monthly', monthlyIntro: 'A medal for every month in which you solve all the daily puzzles.', monthNeed: 'Solve every daily puzzle', monthText: 'You solved every daily puzzle of {m}.', earnedN: '{n} earned', me: 'Me', trophies: 'Trophies', gameSettings: 'Game settings', wonN: '{n} won', trophyNew: 'New trophy', trophyText: 'You unlocked {lv}. Every level you unlock earns a medal.', trophyNeed: 'Win {n} {lv} games', trophyEarned: 'Earned {d}', trophiesIntro: 'Win games to unlock the harder levels. Every level you unlock earns a medal.', great: 'Great!' },
+        it: { done: "Fatto", notifs: "Notifiche", dailyReminder: "Promemoria giornaliero", dailyReminderD: "Un promemoria per il puzzle del giorno", reminderTime: "Orario", kofiReminder: "Promemoria Ko-fi", kofiReminderD: "Una volta al mese", notifOff: "Le notifiche di Sudoku sono disattivate nelle impostazioni del telefono.", nDailyTitle: "Sfida giornaliera", nDailyBody: "Il puzzle di oggi ({lv}) ti aspetta.", monthly: 'Mensili', monthlyIntro: 'Una medaglia per ogni mese in cui risolvi tutti i puzzle giornalieri.', monthNeed: 'Risolvi tutti i puzzle giornalieri', monthText: 'Hai risolto tutti i puzzle giornalieri di {m}.', earnedN: '{n} ottenuti', me: 'Profilo', trophies: 'Trofei', gameSettings: 'Impostazioni di gioco', wonN: '{n} vinte', trophyNew: 'Nuovo trofeo', trophyText: 'Hai sbloccato il livello {lv}. Ogni livello sbloccato vale una medaglia.', trophyNeed: 'Vinci {n} partite a livello {lv}', trophyEarned: 'Ottenuto il {d}', trophiesIntro: 'Vinci partite per sbloccare i livelli più difficili. Ogni livello sbloccato vale una medaglia.', great: 'Evviva!' },
+        fr: { done: "Terminé", notifs: "Notifications", dailyReminder: "Rappel quotidien", dailyReminderD: "Un rappel pour le puzzle du jour", reminderTime: "Heure", kofiReminder: "Rappel Ko-fi", kofiReminderD: "Une fois par mois", notifOff: "Les notifications de Sudoku sont désactivées dans les réglages du téléphone.", nDailyTitle: "Défi du jour", nDailyBody: "Le puzzle du jour ({lv}) t’attend.", monthly: 'Mensuels', monthlyIntro: 'Une médaille pour chaque mois où tu résous tous les puzzles du jour.', monthNeed: 'Résous tous les puzzles du jour', monthText: 'Tu as résolu tous les puzzles du jour de {m}.', earnedN: '{n} obtenus', me: 'Profil', trophies: 'Trophées', gameSettings: 'Réglages du jeu', wonN: '{n} gagnées', trophyNew: 'Nouveau trophée', trophyText: 'Tu as débloqué le niveau {lv}. Chaque niveau débloqué rapporte une médaille.', trophyNeed: 'Gagne {n} parties en {lv}', trophyEarned: 'Obtenu le {d}', trophiesIntro: 'Gagne des parties pour débloquer les niveaux plus difficiles. Chaque niveau débloqué rapporte une médaille.', great: 'Super !' },
         de: { notifs: "Mitteilungen", dailyReminder: "Tägliche Erinnerung", dailyReminderD: "Eine Erinnerung an das Tagesrätsel", reminderTime: "Uhrzeit", kofiReminder: "Ko-fi-Erinnerung", kofiReminderD: "Einmal im Monat", notifOff: "Mitteilungen für Sudoku sind in den Telefoneinstellungen ausgeschaltet.", nDailyTitle: "Tägliche Herausforderung", nDailyBody: "Das heutige Rätsel ({lv}) wartet auf dich.", monthly: 'Monatlich', monthlyIntro: 'Eine Medaille für jeden Monat, in dem du alle Tagesrätsel löst.', monthNeed: 'Löse jedes Tagesrätsel', monthText: 'Du hast jedes Tagesrätsel im {m} gelöst.', earnedN: '{n} erhalten', me: 'Profil', trophies: 'Trophäen', gameSettings: 'Spieleinstellungen', wonN: '{n} gewonnen', trophyNew: 'Neue Trophäe', trophyText: 'Du hast die Stufe {lv} freigeschaltet. Jede freigeschaltete Stufe bringt eine Medaille.', trophyNeed: 'Gewinne {n} Spiele auf {lv}', trophyEarned: 'Erhalten am {d}', trophiesIntro: 'Gewinne Spiele, um schwerere Stufen freizuschalten. Jede freigeschaltete Stufe bringt eine Medaille.', great: 'Super!' },
         es: { notifs: "Notificaciones", dailyReminder: "Recordatorio diario", dailyReminderD: "Un aviso para el puzle del día", reminderTime: "Hora", kofiReminder: "Recordatorio de Ko-fi", kofiReminderD: "Una vez al mes", notifOff: "Las notificaciones de Sudoku están desactivadas en los ajustes del teléfono.", nDailyTitle: "Reto diario", nDailyBody: "El puzle de hoy ({lv}) te espera.", monthly: 'Mensuales', monthlyIntro: 'Una medalla por cada mes en el que resuelvas todos los puzles diarios.', monthNeed: 'Resuelve todos los puzles diarios', monthText: 'Has resuelto todos los puzles diarios de {m}.', earnedN: '{n} conseguidos', me: 'Perfil', trophies: 'Trofeos', gameSettings: 'Ajustes de juego', wonN: '{n} ganadas', trophyNew: 'Nuevo trofeo', trophyText: 'Has desbloqueado el nivel {lv}. Cada nivel desbloqueado te da una medalla.', trophyNeed: 'Gana {n} partidas en {lv}', trophyEarned: 'Conseguido el {d}', trophiesIntro: 'Gana partidas para desbloquear los niveles más difíciles. Cada nivel desbloqueado te da una medalla.', great: '¡Genial!' },
         ja: { notifs: "通知", dailyReminder: "毎日のリマインダー", dailyReminderD: "デイリーパズルのお知らせ", reminderTime: "時刻", kofiReminder: "Ko-fiのお知らせ", kofiReminderD: "月に1回", notifOff: "Sudokuの通知はスマートフォンの設定でオフになっています。", nDailyTitle: "デイリーチャレンジ", nDailyBody: "今日のパズル（{lv}）が待っています。", monthly: 'マンスリー', monthlyIntro: 'デイリーパズルをすべて解いた月ごとにメダルがもらえます。', monthNeed: 'デイリーパズルをすべて解く', monthText: '{m}のデイリーパズルをすべて解きました。', earnedN: '{n}個獲得', me: 'マイページ', trophies: 'トロフィー', gameSettings: 'ゲーム設定', wonN: '{n}勝', trophyNew: '新しいトロフィー', trophyText: '{lv}が解放されました。レベルを解放するたびにメダルがもらえます。', trophyNeed: '{lv}で{n}勝する', trophyEarned: '{d}に獲得', trophiesIntro: '勝つと難しいレベルが解放されます。レベルを解放するたびにメダルがもらえます。', great: 'やった！' },
@@ -112,15 +112,20 @@
     // ------------------------------------------------------------------
     var showModal = HTMLDialogElement.prototype.showModal;
     HTMLDialogElement.prototype.showModal = function () {
-        if (this.id === 'dlg-settings') return this.show();
+        if (this.id === 'dlg-settings') {
+            // a reopen inside the close fade must not be closed by the pending close timer (P5)
+            clearTimeout(this._closeT);
+            this._closeT = 0;
+            this.classList.remove('closing');
+            return this.show();
+        }
         return showModal.apply(this, arguments);
     };
 
     function settingsDialog() { return $('#dlg-settings'); }
-    function closeSettings() {
-        var d = settingsDialog();
-        if (d && d.open) d.close();
-    }
+    // every native popup opens and closes through the web game's helpers (js/game.js),
+    // so the motion and the timer handling are the same as on the web
+    function closeSettings() { window.closePopup(settingsDialog()); }
     function routeNow() {
         return location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
     }
@@ -157,6 +162,8 @@
         });
         bar.appendChild(item);
     });
+    // Android: one pill that slides to the active tab (M1), instead of each icon fading its own background
+    bar.appendChild(el('<span class="tabbar__pill" aria-hidden="true"></span>'));
     document.body.appendChild(bar);
 
     function syncTabs() {
@@ -171,7 +178,21 @@
             if (on) b.setAttribute('aria-current', 'page');
             else b.removeAttribute('aria-current');
         });
+        movePill();
     }
+    // the pill sits over the active tab's icon (positions are relative to the bar)
+    function movePill() {
+        var on = bar.querySelector('.tabbar__item.active .tabbar__icon');
+        var pill = bar.querySelector('.tabbar__pill');
+        if (!on || !pill) return;
+        var b = bar.getBoundingClientRect();
+        var r = on.getBoundingClientRect();
+        pill.style.width = r.width + 'px';
+        pill.style.height = r.height + 'px';
+        pill.style.transform = 'translate(' + (r.left - b.left) + 'px, ' + (r.top - b.top) + 'px)';
+        pill.dataset.ready = '1';
+    }
+    addEventListener('resize', movePill);
     addEventListener('hashchange', function () {
         closeSettings();
         syncTabs();
@@ -614,18 +635,10 @@
         $('.trophy-new__title', trophySheet).textContent = mk ? monthLong(mk) : levelLabel(lv);
         $('.trophy-new__text', trophySheet).textContent = mk ? fmt('monthText', { m: monthLong(mk) }) : fmt('trophyText', { lv: levelLabel(lv) });
         trophySheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
-        trophySheet.showModal();
+        window.openPopup(trophySheet);
         window.SudokuNative.win();
     }
-    function closeTrophy() {
-        if (!trophySheet.open) return;
-        trophySheet.classList.add('closing');
-        setTimeout(function () {
-            trophySheet.classList.remove('closing');
-            trophySheet.close();
-            setTimeout(showNextTrophy, 150);
-        }, 200);
-    }
+    function closeTrophy() { window.closePopup(trophySheet, function () { setTimeout(showNextTrophy, 150); }); }
     trophySheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTrophy(); });
     $('.trophy-new__ok', trophySheet).addEventListener('click', closeTrophy);
     window.__showTrophy = function (lv) { trophyQueue.push(lv || 'hard'); showNextTrophy(); }; // for testing
@@ -819,7 +832,7 @@
     // one row per language with a check on the current one
     var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var langSheet = el(
-        '<dialog class="sheet sheet--center diff native-lang" aria-labelledby="lang-title">' +
+        '<dialog class="sheet sheet--center diff native-lang" data-popup aria-labelledby="lang-title">' +
             '<div class="sheet__head">' +
                 '<h2 id="lang-title" data-native="language"></h2>' +
                 '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
@@ -836,14 +849,7 @@
         '</dialog>',
     );
     document.body.appendChild(langSheet);
-    function closeLang() {
-        if (!langSheet.open) return;
-        langSheet.classList.add('closing');
-        setTimeout(function () {
-            langSheet.classList.remove('closing');
-            langSheet.close();
-        }, 200);
-    }
+    function closeLang() { window.closePopup(langSheet); }
     $('#set-language', feel).addEventListener('click', function () {
         var cur = root.getAttribute('lang') || 'en';
         langSheet.querySelectorAll('.row').forEach(function (b) {
@@ -852,7 +858,7 @@
             b.setAttribute('aria-pressed', String(on));
         });
         $('#lang-title', langSheet).textContent = s('language');
-        langSheet.showModal();
+        window.openPopup(langSheet);
     });
     langSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeLang(); });
     langSheet.addEventListener('click', function (e) {
@@ -907,15 +913,7 @@
         hintTarget = null;
         hintActions = null;
     }
-    function closeHint() {
-        if (!hintSheet.open) return;
-        hintSheet.classList.add('closing');
-        setTimeout(function () {
-            hintSheet.classList.remove('closing');
-            hintSheet.close();
-            cleanupHint();
-        }, 220);
-    }
+    function closeHint() { window.closePopup(hintSheet, cleanupHint); }
     hintSheet.addEventListener('close', cleanupHint);
     hintSheet.addEventListener('cancel', function (e) {
         e.preventDefault(); // Esc / Android back: animate out instead
@@ -939,20 +937,23 @@
         var title = info.kind.indexOf('hidden') === 0 ? 'hintT_hidden' : 'hintT_' + info.kind;
         $('.hint__count', hintSheet).textContent = fmt('hintOf', { a: info.total - info.left, b: info.total });
         $('.hint__title', hintSheet).textContent = s(title);
-        $('.hint__where', hintSheet).textContent = fmt('hintWhere', {
+        // pencil-mark fills have no single cell: no location line, no "show cell"
+        var noCell = info.cell < 0;
+        $('.hint__where', hintSheet).hidden = noCell;
+        $('.hint__where', hintSheet).textContent = noCell ? '' : fmt('hintWhere', {
             r: Math.floor(info.cell / 9) + 1,
             c: (info.cell % 9) + 1,
         });
         $('.hint__text', hintSheet).textContent = info.text;
         $('.hint__show', hintSheet).textContent = s('hintShow');
-        $('.hint__show', hintSheet).hidden = info.kind === 'reveal';
-        $('.hint__place', hintSheet).textContent = fmt('hintPlace', { n: info.digit });
+        $('.hint__show', hintSheet).hidden = noCell;
+        $('.hint__place', hintSheet).textContent = info.kind === 'notes' ? s('hintFill') : fmt('hintPlace', { n: info.digit });
         hintSheet.dataset.kind = info.kind;
 
         hintActions = actions;
         hintTarget = $('#board .cell[data-i="' + info.cell + '"]');
         if (hintTarget) hintTarget.classList.add('hint-target');
-        hintSheet.showModal();
+        window.openPopup(hintSheet);
         return true;
     };
 
@@ -1011,6 +1012,9 @@
             return '<i class="' + (won ? 'won' : 'lost') + (k === last.length - 1 ? ' last' : '') + '" style="--h:' + pct + '%" title="' +
                 esc(time(h.t) + ' · ' + h.d) + '"></i>';
         }).join('');
+        // the entrance plays on the first render of each visit; later renders (after a game) only update values
+        statsCards.classList.toggle('ns-enter', !statsCards.dataset.seen);
+        statsCards.dataset.seen = '1';
         statsCards.innerHTML =
             '<div class="ns-card ns-rate" style="--p:' + rate + '">' +
                 '<div class="ns-ring"><span>' + rate + '%</span></div>' +
@@ -1033,6 +1037,10 @@
             '</div>';
     }
     new MutationObserver(renderStatsCards).observe(statsList, { childList: true });
+    // leaving Stats ends the visit, so the next visit plays the entrance again
+    addEventListener('hashchange', function () {
+        if (!/^#\/?stats/.test(location.hash)) delete statsCards.dataset.seen;
+    });
 
     // ------------------------------------------------------------------
     // Daily: "Today's puzzle" hero card on top (CSS reorders the page);
@@ -1108,17 +1116,13 @@
     function closeKofi() {
         if (!kofiSheet.open) return;
         if (kofiNever.checked) kofiStore().setItem(KOFI_NEVER, '1');
-        kofiSheet.classList.add('closing');
-        setTimeout(function () {
-            kofiSheet.classList.remove('closing');
-            kofiSheet.close();
-        }, 220);
+        window.closePopup(kofiSheet);
     }
     function showKofi() {
         kofiSheet.querySelectorAll('[data-native]').forEach(function (n) { n.textContent = s(n.getAttribute('data-native')); });
         kofiNever.checked = false;
         kofiStore().setItem(KOFI_LAST, String(Date.now()));
-        kofiSheet.showModal();
+        window.openPopup(kofiSheet);
     }
     function maybeKofi() {
         var st = kofiStore();
@@ -1159,7 +1163,7 @@
     // ------------------------------------------------------------------
     var LN = Cap.Plugins.LocalNotifications;
     if (LN) (function () {
-        var K = { asked: 'native:notif-asked', daily: 'native:notif-daily', hour: 'native:notif-hour', kofi: 'native:notif-kofi', kofiNext: 'native:notif-kofi-next' };
+        var K = { asked: 'native:notif-asked', daily: 'native:notif-daily', hour: 'native:notif-hour', minute: 'native:notif-minute', kofi:'native:notif-kofi', kofiNext: 'native:notif-kofi-next' };
         var DAILY_IDS = [1001, 1002, 1003, 1004, 1005, 1006, 1007];
         var KOFI_ID = 2001;
         // the game's level for each weekday's daily puzzle (0 = Sunday)
@@ -1168,8 +1172,9 @@
 
         function isOn(k) { return store().getItem(k) !== '0'; }
         function hour() { var h = parseInt(store().getItem(K.hour), 10); return h >= 0 && h < 24 ? h : 19; }
+        function minute() { var m = parseInt(store().getItem(K.minute), 10); return m >= 0 && m < 60 ? m : 0; }
         function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-        function hourLabel(h) { return new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h)); }
+        function timeLabel(h, m) { return new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h, m)); }
 
         async function permission(ask) {
             try {
@@ -1200,7 +1205,7 @@
             var solved = readJSON('sudoku:daily', {});
             if (isOn(K.daily)) {
                 for (var d = 0; d < 7; d++) {
-                    var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, hour(), 0, 0);
+                    var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, hour(), minute(), 0, 0);
                     if (at <= now || solved[dayKey(at)]) continue;
                     list.push({
                         id: DAILY_IDS[d],
@@ -1271,7 +1276,7 @@
         function render() {
             dailyBox.checked = isOn(K.daily);
             kofiBox.checked = isOn(K.kofi) && store().getItem(KOFI_NEVER) !== '1';
-            $('#ntime-value', group).textContent = hourLabel(hour());
+            $('#ntime-value', group).textContent = timeLabel(hour(), minute());
             $('#set-ntime', group).classList.toggle('is-off', !dailyBox.checked);
             $('.native-notif-off', group).hidden = granted || !(dailyBox.checked || kofiBox.checked);
         }
@@ -1284,40 +1289,69 @@
         dailyBox.addEventListener('change', function () { onToggle(dailyBox, K.daily); });
         kofiBox.addEventListener('change', function () { onToggle(kofiBox, K.kofi); });
 
-        // the hour, from an in-app card like Language (06:00 to 23:00)
-        var hours = [];
+        // the time, as two wheels: hour 06 to 23, minute in steps of 5
+        var WHEEL_ITEM = 44; // px, matches .time-wheel li in native/app.css
+        var hours = [], mins = [];
         for (var h = 6; h <= 23; h++) hours.push(h);
+        for (var m = 0; m < 60; m += 5) mins.push(m);
+        function wheelList(list, col) {
+            return '<ul class="time-wheel__col" data-col="' + col + '">' + list.map(function (x) {
+                return '<li data-v="' + x + '">' + String(x).padStart(2, '0') + '</li>';
+            }).join('') + '</ul>';
+        }
         var timeSheet = el(
-            '<dialog class="sheet sheet--center diff native-time" aria-labelledby="ntime-title">' +
+            '<dialog class="sheet sheet--center diff native-time" data-popup aria-labelledby="ntime-title">' +
                 '<div class="sheet__head">' +
                     '<h2 id="ntime-title" data-native="reminderTime"></h2>' +
                     '<button type="button" class="sheet__close" data-i18n-label="close">×</button>' +
                 '</div>' +
-                '<div class="time-grid">' + hours.map(function (x) { return '<button type="button" data-h="' + x + '"></button>'; }).join('') + '</div>' +
+                '<div class="time-wheel">' +
+                    '<div class="time-wheel__band" aria-hidden="true"></div>' +
+                    wheelList(hours, 'h') + '<span class="time-wheel__sep" aria-hidden="true">:</span>' + wheelList(mins, 'm') +
+                '</div>' +
+                '<div class="time-foot"><button type="button" class="btn" data-time-done></button></div>' +
             '</dialog>',
         );
         document.body.appendChild(timeSheet);
-        function closeTime() {
-            if (!timeSheet.open) return;
-            timeSheet.classList.add('closing');
-            setTimeout(function () { timeSheet.classList.remove('closing'); timeSheet.close(); }, 200);
+        var hourCol = timeSheet.querySelector('[data-col="h"]');
+        var minCol = timeSheet.querySelector('[data-col="m"]');
+        // the value under the centre band, and marking it
+        function wheelValue(col) {
+            var items = col.querySelectorAll('li');
+            var i = Math.max(0, Math.min(items.length - 1, Math.round(col.scrollTop / WHEEL_ITEM)));
+            return +items[i].dataset.v;
         }
+        function markWheel(col) {
+            var v = wheelValue(col);
+            col.querySelectorAll('li').forEach(function (li) { li.classList.toggle('is-centre', +li.dataset.v === v); });
+        }
+        function setWheel(col, v) {
+            var items = col.querySelectorAll('li');
+            for (var k = 0; k < items.length; k++) {
+                if (+items[k].dataset.v >= v) { col.scrollTop = k * WHEEL_ITEM; break; }
+            }
+            markWheel(col);
+        }
+        [hourCol, minCol].forEach(function (col) {
+            col.addEventListener('scroll', function () { markWheel(col); }, { passive: true });
+        });
+        function closeTime() { window.closePopup(timeSheet); }
         $('#set-ntime', group).addEventListener('click', function () {
-            timeSheet.querySelectorAll('[data-h]').forEach(function (b) {
-                b.textContent = hourLabel(+b.dataset.h);
-                b.classList.toggle('is-current', +b.dataset.h === hour());
-            });
             $('#ntime-title', timeSheet).textContent = s('reminderTime');
-            timeSheet.showModal();
+            $('[data-time-done]', timeSheet).textContent = s('done');
+            window.openPopup(timeSheet);
+            setWheel(hourCol, hour());
+            setWheel(minCol, minute());
         });
         timeSheet.addEventListener('cancel', function (e) { e.preventDefault(); closeTime(); });
         timeSheet.addEventListener('click', function (e) {
             if (e.target === timeSheet || e.target.closest('.sheet__close')) return closeTime();
-            var b = e.target.closest('[data-h]');
-            if (!b) return;
-            store().setItem(K.hour, b.dataset.h);
+            if (!e.target.closest('[data-time-done]')) return;
+            store().setItem(K.hour, String(wheelValue(hourCol)));
+            store().setItem(K.minute, String(wheelValue(minCol)));
             if (!dailyBox.checked) { dailyBox.checked = true; store().setItem(K.daily, '1'); }
             reschedule();
+            render();
             closeTime();
         });
 
