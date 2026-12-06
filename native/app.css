@@ -271,10 +271,21 @@ html[data-platform="android"] .tabbar__icon {
     border-radius: 16px;
 }
 html[data-platform="android"] .tabbar__item.active { color: var(--text); font-weight: 700; }
+/* the active pill is one element that slides between tabs (transform only, M1) */
 html[data-platform="android"] .tabbar__item.active .tabbar__icon {
-    background: var(--m3-secondary-container);
+    background: transparent;
     color: var(--m3-on-secondary-container);
 }
+html[data-platform="android"] .tabbar__pill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 16px;
+    background: var(--m3-secondary-container);
+    pointer-events: none;
+    z-index: -1;
+}
+html[data-platform="android"] .tabbar__pill[data-ready] { transition: transform 0.3s var(--ease); }
 
 /* ═══ 2. ROUND / ICON BUTTONS + HEADERS ══════════════════════════════ */
 
@@ -1060,6 +1071,9 @@ html[data-platform="android"] .native-icon[data-icon="update"] { color: var(--te
 }
 #set-update .upd__btn[hidden] { display: none; }
 #set-update.has-update .upd__title { color: var(--accent); font-weight: 600; }
+/* the update row and the tab dot fade in when has-update is added (M3); it replays only if the class is removed and re-added */
+#set-update.has-update { animation: fade-in 0.25s var(--ease) backwards; }
+html[data-platform] .tabbar__item.has-update .tabbar__icon::after { animation: fade-in 0.25s var(--ease) backwards; }
 /* a dot on the Settings tab while an update is waiting */
 html[data-platform] .tabbar__item.has-update .tabbar__icon { position: relative; }
 html[data-platform] .tabbar__item.has-update .tabbar__icon::after {

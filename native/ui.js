@@ -162,6 +162,8 @@
         });
         bar.appendChild(item);
     });
+    // Android: one pill that slides to the active tab (M1), instead of each icon fading its own background
+    bar.appendChild(el('<span class="tabbar__pill" aria-hidden="true"></span>'));
     document.body.appendChild(bar);
 
     function syncTabs() {
@@ -176,7 +178,21 @@
             if (on) b.setAttribute('aria-current', 'page');
             else b.removeAttribute('aria-current');
         });
+        movePill();
     }
+    // the pill sits over the active tab's icon (positions are relative to the bar)
+    function movePill() {
+        var on = bar.querySelector('.tabbar__item.active .tabbar__icon');
+        var pill = bar.querySelector('.tabbar__pill');
+        if (!on || !pill) return;
+        var b = bar.getBoundingClientRect();
+        var r = on.getBoundingClientRect();
+        pill.style.width = r.width + 'px';
+        pill.style.height = r.height + 'px';
+        pill.style.transform = 'translate(' + (r.left - b.left) + 'px, ' + (r.top - b.top) + 'px)';
+        pill.dataset.ready = '1';
+    }
+    addEventListener('resize', movePill);
     addEventListener('hashchange', function () {
         closeSettings();
         syncTabs();
