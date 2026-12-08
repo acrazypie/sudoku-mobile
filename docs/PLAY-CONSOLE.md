@@ -41,17 +41,33 @@ Answer every section. These answers fit this app as it is today:
 
 | Section | Answer |
 |---|---|
-| **Privacy policy** | URL of a page saying the app collects no personal data. Games and stats are stored only on the device. Export creates a file that you choose where to share. The Ko-fi link opens an external website. A GitHub Pages page or a `PRIVACY.md` rendered on the public sudoku-game repo works. |
+| **Privacy policy** | URL of a page saying the app collects no personal data. Games, stats and settings (including the reminder time) are stored only on the device. The daily reminder and the monthly Ko-fi note are local notifications scheduled on the phone itself, not sent from a server, and either can be turned off in the app or in Android settings. Export creates a file that you choose where to share. The Ko-fi link opens an external website. A GitHub Pages page or a `PRIVACY.md` rendered on the public sudoku-game repo works. |
 | **App access** | All functionality is available without special access. |
 | **Ads** | No, the app doesn't contain ads. |
 | **Content rating** | Fill in the IARC questionnaire. Category: *Puzzle / Game*. Answer *No* to violence, sexual content, gambling, user interaction/chat, sharing location and digital purchases. This normally gives *Everyone / PEGI 3*. |
 | **Target audience** | 13+ (or 18+). Including under-13 age groups opts you into the Families policy and stricter rules. Choosing 13+ is simplest. |
 | **News app** | No. |
-| **Data safety** | *Does your app collect or share any of the required user data types?* **No.** The app requests `INTERNET` only for the WebView and the Ko-fi link, and `VIBRATE` for haptics. It sends nothing to any server. All data stays on the device. |
+| **Data safety** | *Does your app collect or share any of the required user data types?* **No.** It sends nothing to any server, and all data stays on the device. Local notifications don't change this answer: they are scheduled on the device and nothing about them leaves it. See the permission list below. |
 | **Government apps / Financial features / Health** | No / None / None. |
 | **Advertising ID** | No, the app doesn't use it. |
 
-If you later add analytics, crash reporting or ads, update Data safety before releasing that version.
+### Permissions in the Play build
+
+These are the permissions in the merged manifest of the `play` flavor (the AAB). Check them in Play Console under **App bundle explorer → Permissions** after each upload.
+
+| Permission | From | Why |
+|---|---|---|
+| `INTERNET` | app | The WebView and opening the Ko-fi link. |
+| `VIBRATE` | `@capacitor/haptics` | Vibration on moves, mistakes and wins. |
+| `POST_NOTIFICATIONS` | `@capacitor/local-notifications` | Showing the daily reminder and the Ko-fi note. On Android 13+ the app asks for it at first launch. |
+| `RECEIVE_BOOT_COMPLETED` | `@capacitor/local-notifications` | Rescheduling pending reminders after the phone restarts. |
+| `WAKE_LOCK` | `@capacitor/local-notifications` | Delivering a scheduled notification while the phone is idle. |
+
+**Exact alarms:** the plugin also declares `SCHEDULE_EXACT_ALARM`, but `android/app/src/main/AndroidManifest.xml` removes it (`tools:node="remove"`), and the app schedules with `isExactNotification: false`. Play restricts exact-alarm permissions to alarm-clock and calendar apps, so the AAB must not contain `SCHEDULE_EXACT_ALARM` or `USE_EXACT_ALARM`. If either ever shows up in App bundle explorer, remove it before releasing rather than filling in the exact-alarm declaration. A reminder that arrives a few minutes late is fine.
+
+**Not in the Play build:** `REQUEST_INSTALL_PACKAGES` and the GitHub update check belong to the `github` flavor only (`android/app/src/github/`). The Play build never contacts GitHub. If that permission ever appears in the AAB, Play will ask for a declaration and is likely to reject it, so fix the build instead.
+
+If you later add analytics, crash reporting, ads or push notifications from a server, update Data safety and the privacy policy before releasing that version.
 
 ## 4. Store listing (Grow → Store presence → Main store listing)
 
