@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: 'com.egenesio.sudoku',
   appName: 'Sudoku',
   webDir: 'www',
+  ios: {
+    // long-press on a link must not open Safari's link preview
+    allowsLinkPreview: false,
+  },
   plugins: {
     SystemBars: {
       // index.html has viewport-fit=cover; telling Capacitor up front avoids
