@@ -1153,6 +1153,161 @@
     }).observe(win, { attributes: true, attributeFilter: ['open'] });
 
     // ------------------------------------------------------------------
+    // First open: the four-step walkthrough from the Figma file "Sudoku — Onboarding".
+    // Shown once, on the first launch, as a modal dialog so Android back closes it.
+    // The motion is CSS only (transform and opacity) on the app's own curves; reduced
+    // motion turns it into 150 ms fades. Anyone with an earlier install already has
+    // a history and is marked as seen, so they never get it.
+    // ------------------------------------------------------------------
+    var STR_OB = {
+        en: { obBack: 'Back', obSkip: 'Skip', obNext: 'Next', obStart: 'Start playing', obE1: '1 / 4 · Welcome', obH1: 'Fill the <em>grid.</em>', obP1: 'Nine numbers in every row, column and box. Here is how a round works.', obE2: '2 / 4 · The rule', obH2: 'Every row, column and <em>box.</em>', obP2: 'Each one needs the numbers 1 to 9, once each. The highlighted row and box are the ones to check.', obE3: '3 / 4 · Playing', obH3: 'Tap a cell, <em>then a number.</em>', obP3: 'Select a cell, then pick a number from the pad. Long-press a number to lock it.', obE4: '4 / 4 · Stuck?', obH4: 'Use <em>hints.</em>', obP4: 'H shows the next step and why. N turns on notes, to pencil in candidates. Every puzzle has one solution.', obHint: 'Hint', obDHint: 'Shows the next step, and the reason for it.', obNotes: 'Notes', obDNotes: 'Pencil in candidates for each empty cell.', obUndo: 'Undo', obDUndo: 'Step back one move at a time.' },
+        it: { obBack: 'Indietro', obSkip: 'Salta', obNext: 'Avanti', obStart: 'Inizia a giocare', obE1: '1 / 4 · Benvenuto', obH1: 'Riempi la <em>griglia.</em>', obP1: 'Nove numeri in ogni riga, colonna e riquadro. Ecco come funziona una partita.', obE2: '2 / 4 · La regola', obH2: 'Ogni riga, colonna e <em>riquadro.</em>', obP2: 'Ognuno deve contenere i numeri da 1 a 9, una volta sola. La riga e il riquadro evidenziati sono quelli da controllare.', obE3: '3 / 4 · Come si gioca', obH3: 'Tocca una cella, <em>poi un numero.</em>', obP3: 'Seleziona una cella, poi scegli un numero dal tastierino. Tieni premuto un numero per bloccarlo.', obE4: '4 / 4 · Ti serve aiuto?', obH4: 'Usa i <em>suggerimenti.</em>', obP4: 'H mostra il passo successivo e il perché. N attiva gli appunti, per segnare i candidati. Ogni puzzle ha una sola soluzione.', obHint: 'Suggerimento', obDHint: 'Mostra il passo successivo e il motivo.', obNotes: 'Appunti', obDNotes: 'Segna i candidati in ogni cella vuota.', obUndo: 'Annulla', obDUndo: 'Torna indietro di una mossa alla volta.' },
+        fr: { obBack: 'Retour', obSkip: 'Passer', obNext: 'Suivant', obStart: 'Commencer à jouer', obE1: '1 / 4 · Bienvenue', obH1: 'Remplis la <em>grille.</em>', obP1: 'Neuf chiffres dans chaque ligne, colonne et case. Voici comment se déroule une partie.', obE2: '2 / 4 · La règle', obH2: 'Chaque ligne, colonne et <em>case.</em>', obP2: 'Chacune doit contenir les chiffres de 1 à 9, une seule fois. La ligne et la case en surbrillance sont celles à vérifier.', obE3: '3 / 4 · Jouer', obH3: 'Touche une case, <em>puis un chiffre.</em>', obP3: 'Sélectionne une case, puis choisis un chiffre sur le pavé. Reste appuyé sur un chiffre pour le verrouiller.', obE4: '4 / 4 · Bloqué ?', obH4: 'Utilise les <em>indices.</em>', obP4: "H montre la prochaine étape et pourquoi. N active les crayonnés, pour noter les candidats. Chaque puzzle n'a qu'une solution.", obHint: 'Indice', obDHint: "Montre l'étape suivante et sa raison.", obNotes: 'Crayonnés', obDNotes: 'Note les candidats dans chaque case vide.', obUndo: 'Annuler', obDUndo: 'Revient en arrière, un coup à la fois.' },
+        de: { obBack: 'Zurück', obSkip: 'Überspringen', obNext: 'Weiter', obStart: 'Loslegen', obE1: '1 / 4 · Willkommen', obH1: 'Fülle das <em>Raster.</em>', obP1: 'Neun Zahlen in jeder Zeile, Spalte und jedem Block. So läuft eine Runde ab.', obE2: '2 / 4 · Die Regel', obH2: 'Jede Zeile, Spalte und <em>jeder Block.</em>', obP2: 'Jede braucht die Zahlen 1 bis 9, jede genau einmal. Die markierte Zeile und der Block sind die, die du prüfen solltest.', obE3: '3 / 4 · Spielen', obH3: 'Tippe eine Zelle an, <em>dann eine Zahl.</em>', obP3: 'Wähle eine Zelle, dann eine Zahl aus dem Block. Halte eine Zahl gedrückt, um sie zu sperren.', obE4: '4 / 4 · Festgefahren?', obH4: 'Nutze die <em>Tipps.</em>', obP4: 'H zeigt den nächsten Schritt und warum. N schaltet Notizen ein, um Kandidaten einzutragen. Jedes Rätsel hat genau eine Lösung.', obHint: 'Tipp', obDHint: 'Zeigt den nächsten Schritt und den Grund dafür.', obNotes: 'Notizen', obDNotes: 'Trage Kandidaten in jede leere Zelle ein.', obUndo: 'Rückgängig', obDUndo: 'Geht jeweils einen Zug zurück.' },
+        es: { obBack: 'Atrás', obSkip: 'Omitir', obNext: 'Siguiente', obStart: 'Empezar a jugar', obE1: '1 / 4 · Bienvenida', obH1: 'Rellena la <em>cuadrícula.</em>', obP1: 'Nueve números en cada fila, columna y recuadro. Así funciona una partida.', obE2: '2 / 4 · La regla', obH2: 'Cada fila, columna y <em>recuadro.</em>', obP2: 'Cada una necesita los números del 1 al 9, una sola vez. La fila y el recuadro resaltados son los que hay que revisar.', obE3: '3 / 4 · Jugar', obH3: 'Toca una celda, <em>luego un número.</em>', obP3: 'Selecciona una celda y elige un número del teclado. Mantén pulsado un número para bloquearlo.', obE4: '4 / 4 · ¿Atascado?', obH4: 'Usa las <em>pistas.</em>', obP4: 'H muestra el siguiente paso y por qué. N activa las notas, para anotar candidatos. Cada puzle tiene una sola solución.', obHint: 'Pista', obDHint: 'Muestra el siguiente paso y el motivo.', obNotes: 'Notas', obDNotes: 'Anota los candidatos en cada celda vacía.', obUndo: 'Deshacer', obDUndo: 'Vuelve atrás una jugada cada vez.' },
+        ja: { obBack: '戻る', obSkip: 'スキップ', obNext: '次へ', obStart: 'プレイを始める', obE1: '1 / 4 · ようこそ', obH1: '<em>マス目</em>を埋めよう', obP1: 'どの行、列、3×3の枠にも1〜9の数字を入れます。ゲームの流れを見てみましょう。', obE2: '2 / 4 · ルール', obH2: 'すべての行、列、<em>枠</em>に', obP2: 'それぞれに1〜9の数字が1つずつ入ります。ハイライトされた行と枠を確かめましょう。', obE3: '3 / 4 · 遊び方', obH3: 'マスをタップして、<em>数字を選ぶ</em>', obP3: 'マスを選び、パッドから数字を選びます。数字を長押しすると固定できます。', obE4: '4 / 4 · 困ったら', obH4: '<em>ヒント</em>を使おう', obP4: 'Hで次のステップと理由を表示。Nでメモ（候補の書き込み）に切り替えます。どのパズルも答えは1つだけです。', obHint: 'ヒント', obDHint: '次のステップと、その理由を表示します。', obNotes: 'メモ', obDNotes: '空いているマスに候補の数字を書き込みます。', obUndo: '元に戻す', obDUndo: '一手ずつ戻れます。' },
+    };
+    Object.keys(STR_OB).forEach(function (k) { Object.assign(STR[k], STR_OB[k]); });
+
+    // the solved grid from the design; the first board shows some of its numbers
+    var OB_SOL = ['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179'];
+    var OB_LAST = 3;
+    var obDlg = null, obStep = 0;
+    function obGiven(r, c) { return (c + 2 * r) % 4 !== 0 ? +OB_SOL[r][c] : 0; }
+
+    // one board for a slide: 'fill' (screen 1), 'rule' (2) or 'play' (3)
+    function obBoard(kind) {
+        var cells = '';
+        for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+            var v = obGiven(r, c), cls = 'onb__cell', inner = '', style = '';
+            if (c % 3 === 2 && c < 8) cls += ' br';
+            if (r % 3 === 2 && r < 8) cls += ' bb';
+            var box = Math.floor(r / 3) * 3 + Math.floor(c / 3), k = (r % 3) * 3 + (c % 3);
+            if (kind === 'fill') {
+                if (v) inner = '<span class="onb__d" style="--t:' + (0.3 + box * 0.11 + k * 0.03).toFixed(2) + 's">' + v + '</span>';
+            } else if (kind === 'rule') {
+                if (r === 3) { cls += ' is-row'; style = ' style="--t:' + (0.3 + c * 0.12).toFixed(2) + 's"'; }
+                if (v) inner = '<span class="onb__d">' + v + '</span>';
+            } else {
+                if (r === 3 && c === 4) { cls += ' is-sel'; inner = '<i class="onb__selring"></i><span class="onb__placed">6</span>'; }
+                else if (r === 3 || c === 4) cls += ' is-peer';
+                if (v && !(r === 3 && c === 4)) inner = '<span class="onb__d">' + v + '</span>';
+            }
+            cells += '<div class="' + cls + '"' + style + '>' + inner + '</div>';
+        }
+        // the box tint goes under the digits (cells are transparent)
+        var under = kind === 'rule' ? '<i class="onb__boxhl"></i>' : '';
+        return '<div class="onb__board">' + under + cells + '</div>';
+    }
+    function obPad() {
+        var keys = '';
+        for (var n = 1; n <= 9; n++) {
+            keys += n === 6
+                ? '<span class="onb__key onb__key--6"><b>6</b><i class="onb__ring"></i></span>'
+                : '<span class="onb__key"><b>' + n + '</b></span>';
+        }
+        return '<div class="onb__pad" aria-hidden="true">' + keys + '</div>';
+    }
+    function obCards() {
+        // the same keys as the game: H hint, N notes, Ctrl+Z undo (the Undo button on the phone)
+        var items = [['H', 'obHint', 'obDHint'], ['N', 'obNotes', 'obDNotes'], ['↶', 'obUndo', 'obDUndo']];
+        return '<ul class="onb__cards">' + items.map(function (it, j) {
+            return '<li class="onb__card" style="--d:' + (0.2 + j * 0.08).toFixed(2) + 's">' +
+                '<span class="onb__badge" aria-hidden="true">' + it[0] + '</span>' +
+                '<span><strong>' + s(it[1]) + '</strong><small>' + s(it[2]) + '</small></span></li>';
+        }).join('') + '</ul>';
+    }
+    function obSlide(i, art) {
+        return '<section class="onb__slide onb__slide--' + i + '">' +
+            '<p class="onb__eyebrow onb__in" style="--d:0s">' + s('obE' + (i + 1)) + '</p>' +
+            '<h2 class="onb__title onb__in" style="--d:.06s">' + s('obH' + (i + 1)) + '</h2>' +
+            '<p class="onb__body onb__in" style="--d:.12s">' + s('obP' + (i + 1)) + '</p>' +
+            '<div class="onb__art">' + art + '</div></section>';
+    }
+    function obBuild() {
+        var slides = obSlide(0, obBoard('fill')) + obSlide(1, obBoard('rule')) +
+            obSlide(2, obBoard('play') + obPad()) + obSlide(3, obCards());
+        var dots = '<i></i><i></i><i></i><i></i>';
+        obDlg = el(
+            '<dialog class="onb" aria-label="' + s('obH1').replace(/<[^>]+>/g, '') + '">' +
+                '<div class="onb__top">' +
+                    '<button type="button" class="onb__link onb__back">' + s('obBack') + '</button>' +
+                    '<button type="button" class="onb__link onb__skip">' + s('obSkip') + '</button>' +
+                '</div>' +
+                '<div class="onb__stage">' + slides + '</div>' +
+                '<div class="onb__foot">' +
+                    '<div class="onb__dots" aria-hidden="true">' + dots + '</div>' +
+                    '<button type="button" class="onb__cta"></button>' +
+                '</div>' +
+            '</dialog>'
+        );
+        document.body.appendChild(obDlg);
+        obDlg.querySelector('.onb__back').addEventListener('click', function () { obGo(obStep - 1, -1); });
+        obDlg.querySelector('.onb__skip').addEventListener('click', function () { obGo(OB_LAST, 1); });
+        obDlg.querySelector('.onb__cta').addEventListener('click', function () {
+            if (obStep === OB_LAST) obFinish(); else obGo(obStep + 1, 1);
+        });
+        // Android back and Esc both finish the walkthrough: it is not shown again
+        obDlg.addEventListener('cancel', function (e) { e.preventDefault(); obFinish(); });
+    }
+    // dir: 1 forward, -1 back. The leaving slide moves the other way.
+    function obGo(to, dir) {
+        if (to === obStep || to < 0 || to > OB_LAST) return;
+        var slides = obDlg.querySelectorAll('.onb__slide');
+        slides[obStep].classList.remove('is-active');
+        slides[obStep].classList.add(dir > 0 ? 'is-prev' : 'is-next');
+        obDlg.classList.toggle('is-back', dir < 0);
+        slides[to].classList.remove('is-prev', 'is-next');
+        obStep = to;
+        slides.forEach(function (sl, i) { sl.toggleAttribute('inert', i !== to); });
+        void slides[to].offsetWidth; // apply the start state before the slide becomes active
+        slides[to].classList.add('is-active'); // starts that slide's entrance motion
+        obRender();
+    }
+    function obRender() {
+        obDlg.querySelectorAll('.onb__dots i').forEach(function (d, i) { d.classList.toggle('is-on', i === obStep); });
+        obDlg.querySelector('.onb__cta').textContent = obStep === OB_LAST ? s('obStart') : s('obNext');
+        obDlg.querySelector('.onb__back').style.visibility = obStep === 0 ? 'hidden' : '';
+        obDlg.querySelector('.onb__skip').style.visibility = obStep === OB_LAST ? 'hidden' : '';
+        var foot = obDlg.querySelector('.onb__foot');
+        foot.classList.remove('is-enter'); void foot.offsetWidth; foot.classList.add('is-enter');
+    }
+    function obFinish() {
+        obStore().setItem('native:onboarded', '1');
+        window.closePopup(obDlg);
+    }
+    function obStore() { return window.SudokuStorage || window.localStorage; }
+    function obOpen() {
+        if (!obDlg) obBuild();
+        obStep = 0;
+        obDlg.classList.remove('is-back');
+        obDlg.querySelectorAll('.onb__slide').forEach(function (sl, i) {
+            sl.classList.remove('is-prev', 'is-next', 'is-active');
+            sl.toggleAttribute('inert', i !== 0);
+        });
+        obDlg.querySelector('.onb__slide--0').classList.add('is-active');
+        obRender();
+        window.openPopup(obDlg);
+    }
+    // first launch only: not after the walkthrough, and not for anyone with a history
+    function obSeen() {
+        var st = obStore();
+        if (st.getItem('native:onboarded') === '1') return true;
+        var h = st.getItem('sudoku:history'), g = st.getItem('sudoku:game');
+        return !!((h && h !== '[]' && h !== 'null') || (g && g !== 'null'));
+    }
+    // the storage cache loads from Preferences asynchronously: read the flag only once it is ready
+    var obReady = (window.SudokuStorage && window.SudokuStorage.ready) || Promise.resolve();
+    obReady.then(function () {
+        if (obSeen()) return;
+        // a moment after the game has drawn home, and only if nothing else is open
+        setTimeout(function () {
+            if (document.querySelector('dialog[open]')) return;
+            obOpen();
+        }, 600);
+    });
+
+    // ------------------------------------------------------------------
     // Notifications: local ones, scheduled on the phone (no server).
     // - Daily reminder at the hour the player picks (19:00 to start), for
     //   the next 7 days, skipping days whose daily puzzle is already solved.

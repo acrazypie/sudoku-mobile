@@ -1639,3 +1639,141 @@ html[data-platform] .home-day__btn {
 html[data-platform] .home-day__btn svg { width: 15px; height: 15px; fill: currentColor; }
 html[data-platform] .home-day__btn:focus-visible { outline: none; }
 html[data-platform] .home-day.is-done .home-day__btn { border: 1px solid var(--line-hi); background: transparent; color: var(--text); }
+
+/* ─── FIRST-OPEN WALKTHROUGH (native/ui.js, obBuild) ─────────
+   Four slides in a full-screen dialog. Motion is transform and opacity only,
+   on the app's --ease curve. Slides move 28px and fade; text rises 10px. The
+   board and the number pad have short, staggered entrances. Each slide replays
+   its motion when it becomes active. Reduced motion keeps only short fades. */
+.onb {
+    inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+    margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; overflow: hidden;
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+}
+.onb:not([open]) { display: none; }
+.onb::backdrop { background: var(--bg); }
+.onb[open] { animation: onb-in 0.4s var(--ease); }
+.onb.closing { animation: onb-out 0.25s var(--ease) forwards; }
+@keyframes onb-in { from { opacity: 0; } }
+@keyframes onb-out { to { opacity: 0; } }
+
+.onb__top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0.4rem var(--pad) 0; }
+.onb__link { font: inherit; font-size: 0.95rem; color: var(--mid); background: none; border: 0; min-height: 44px; padding: 0 0.25rem; }
+.onb__link:active { color: var(--text); }
+/* the walkthrough is touch-first; its first button is focused on open, so no ring */
+.onb button:focus { outline: none; }
+
+.onb__stage { position: relative; flex: 1; min-height: 0; }
+.onb__slide {
+    position: absolute; inset: 0; overflow-y: auto; padding: 0.5rem var(--pad) 0;
+    opacity: 0; transform: translate3d(28px, 0, 0); pointer-events: none;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+.onb__slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.onb__slide.is-prev { opacity: 0; transform: translate3d(-28px, 0, 0); }
+.onb__slide.is-next { opacity: 0; transform: translate3d(28px, 0, 0); }
+.onb.is-back .onb__slide:not(.is-active):not(.is-next) { transform: translate3d(-28px, 0, 0); }
+
+.onb__in { opacity: 0; transform: translate3d(0, 10px, 0); }
+.onb__slide.is-active .onb__in {
+    opacity: 1; transform: none;
+    transition: opacity 0.5s var(--ease) var(--d, 0s), transform 0.6s var(--ease) var(--d, 0s);
+}
+.onb__eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0.5rem 0 0; }
+.onb__title { font-family: var(--syne); font-weight: 700; font-size: 1.85rem; line-height: 1.12; margin: 0.4rem 0 0; color: var(--text); }
+.onb__title em { font-style: normal; color: var(--accent); }
+.onb__body { color: var(--mid); font-size: 0.98rem; line-height: 1.5; margin: 0.6rem 0 0; max-width: 28rem; }
+.onb__art { margin-top: 1.1rem; }
+
+/* board: 9 columns, square */
+.onb__board {
+    position: relative; display: grid; grid-template-columns: repeat(9, 1fr);
+    width: min(100%, 22rem, 42vh); margin: 0 auto; border: 2px solid var(--line-box); border-radius: 6px; overflow: hidden;
+}
+.onb__cell {
+    position: relative; display: grid; place-items: center; aspect-ratio: 1;
+    border-right: 1px solid var(--line-hi); border-bottom: 1px solid var(--line-hi);
+}
+.onb__cell.br { border-right: 2px solid var(--line-box); }
+.onb__cell.bb { border-bottom: 2px solid var(--line-box); }
+.onb__cell:nth-child(9n) { border-right: 0; }
+.onb__cell:nth-child(n + 73) { border-bottom: 0; }
+.onb__d { font-family: var(--syne); font-weight: 700; font-size: clamp(0.8rem, 3.6vw, 1.1rem); color: var(--text); line-height: 1; }
+.onb__slide.is-active .onb__d { animation: onb-digit 0.42s var(--ease) var(--t, 0s) both; }
+@keyframes onb-digit { from { opacity: 0; transform: scale(0.8); } }
+
+/* rule slide: the row and the box it belongs to */
+.onb__cell.is-row { background-color: transparent; }
+.onb__slide.is-active .onb__cell.is-row { background-color: var(--accent-hi); transition: background-color 0.45s var(--ease) var(--t, 0s); }
+.onb__boxhl {
+    position: absolute; left: 0; top: 33.333%; width: 33.333%; height: 33.333%;
+    background: var(--accent-lo); outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 2px;
+    opacity: 0; pointer-events: none;
+}
+.onb__slide.is-active .onb__boxhl { opacity: 1; animation: onb-box 0.6s var(--ease) 0.5s both; }
+@keyframes onb-box { from { transform: scale(1.06); } }
+
+/* play slide: the selected cell, its peers, the placed number and the pad */
+.onb__cell.is-peer { background-color: var(--accent-lo); }
+.onb__cell.is-sel { background-color: var(--accent-hi); }
+.onb__selring {
+    position: absolute; inset: 6%; border: 2px solid var(--accent); border-radius: 4px; opacity: 0; pointer-events: none;
+}
+.onb__slide.is-active .onb__selring { opacity: 1; animation: onb-ring 0.5s var(--spring) 0.55s both; }
+@keyframes onb-ring { from { transform: scale(1.3); } }
+.onb__placed { font-family: var(--syne); font-weight: 700; font-size: clamp(0.8rem, 3.6vw, 1.1rem); color: var(--accent); }
+.onb__slide.is-active .onb__placed { animation: onb-digit 0.35s var(--spring) 1s both; }
+
+.onb__pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: min(100%, 22rem); margin: 0.9rem auto 0; }
+.onb__key { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: var(--bg-raise); }
+.onb__key b { font-family: var(--syne); font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.onb__key--6 b { color: var(--accent); }
+.onb__ring { position: absolute; inset: -3px; border: 2px solid var(--accent); border-radius: 10px; opacity: 0; pointer-events: none; }
+.onb__slide.is-active .onb__key--6 { animation: onb-press 0.5s var(--ease) 0.9s both; }
+@keyframes onb-press { 40% { transform: scale(0.94); } }
+.onb__slide.is-active .onb__ring { opacity: 1; animation: onb-digit 0.4s var(--ease) 0.9s both; }
+
+/* cards slide: the three controls */
+.onb__cards { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.onb__card {
+    display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 0.9rem; border-radius: 14px; background: var(--bg-raise);
+    opacity: 0; transform: translate3d(0, 14px, 0);
+}
+.onb__slide.is-active .onb__card { opacity: 1; transform: none; animation: onb-card 0.55s var(--ease) var(--d, 0s) both; }
+@keyframes onb-card { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+.onb__badge {
+    flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px;
+    background: var(--accent-md); color: var(--accent); font-family: var(--syne); font-weight: 700; font-size: 1rem;
+}
+.onb__card strong { display: block; font-size: 1rem; color: var(--text); font-weight: 600; }
+.onb__card small { display: block; color: var(--mid); font-size: 0.85rem; margin-top: 2px; }
+
+/* footer: dots and the main button */
+.onb__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem var(--pad) calc(var(--pad) + 0.4rem); }
+.onb__dots { display: flex; gap: 8px; }
+.onb__dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-hi); transition: transform 0.4s var(--ease), background-color 0.3s var(--ease); }
+.onb__dots i.is-on { background: var(--accent); transform: scaleX(2.2); }
+.onb__cta {
+    font: inherit; font-weight: 700; font-size: 1rem; min-height: 48px; padding: 0 1.6rem; border: 0; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); transition: transform 0.16s var(--ease);
+}
+.onb__cta:active { transform: scale(0.97); }
+.onb__foot.is-enter { animation: onb-foot 0.45s var(--ease) both; }
+@keyframes onb-foot { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+
+/* reduced motion: no movement or scaling, only short fades */
+@media (prefers-reduced-motion: reduce) {
+    .onb[open], .onb.closing { animation-duration: 0.15s; }
+    .onb__slide, .onb__slide.is-prev, .onb__slide.is-next, .onb.is-back .onb__slide:not(.is-active):not(.is-next) {
+        transform: none; transition: opacity 0.15s linear;
+    }
+    .onb__in, .onb__slide.is-active .onb__in { transform: none; transition: opacity 0.15s linear; }
+    .onb__slide.is-active .onb__d, .onb__slide.is-active .onb__cell.is-row,
+    .onb__slide.is-active .onb__boxhl, .onb__slide.is-active .onb__selring,
+    .onb__slide.is-active .onb__placed, .onb__slide.is-active .onb__key--6,
+    .onb__slide.is-active .onb__ring, .onb__slide.is-active .onb__card,
+    .onb__foot.is-enter { animation: none; transition: none; }
+    .onb__card, .onb__slide.is-active .onb__card { transform: none; }
+    .onb__cta { transition: none; }
+}
