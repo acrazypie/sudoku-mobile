@@ -30,22 +30,63 @@ Manager, so no CocoaPods step.)
 
 ## Phase 3 checks still to do on iOS
 
+Reviewed in code on 2026-12-08 (no Mac, so nothing below has been *seen* yet).
+"Code" says what is in place; every box still needs a look on a Simulator or iPhone.
+
 - [ ] App launches, splash hides once the game appears.
+      Code: `native/bridge.js` hides it when `body[data-screen]` is set, 4 s safety net.
 - [ ] Status bar icons are dark in light theme, light in dark theme, and flip when toggling.
+      Code: `syncStatusBar()` follows `html[data-theme]` (always "light" or "dark"),
+      runs at start, after the splash and on resume. `UIViewControllerBasedStatusBarAppearance` is YES.
 - [ ] Notch / Dynamic Island: top nav sits below it; home indicator doesn't cover the
-      number pad or the "New game" button (`env(safe-area-inset-*)`).
+      number pad or the "New game" button.
+      Code: `viewport-fit=cover`, Capacitor's default `contentInset: never`, and
+      `--st`/`--sb` (`env(safe-area-inset-*)`) in `native/app.css`.
+      iPhone is now **portrait only** (Info.plist): there is no landscape layout and
+      the left/right insets were never handled. iPad keeps all four orientations; check it
+      in landscape, or drop iPad (`TARGETED_DEVICE_FAMILY = 1`) for the first release.
 - [ ] No text selection / callout on long-press, no rubber-band bounce.
+      Code: `user-select` / `-webkit-touch-callout: none` in CSS; link previews off
+      (`ios.allowsLinkPreview: false` in `capacitor.config.ts`); bounce off natively in
+      `AppViewController` (`SceneDelegate.swift`), because `overscroll-behavior` needs iOS 16
+      and the deployment target is 15.
 - [ ] Mid-game, swipe to home → reopen: game is paused, time kept.
+      Code: App `pause`/`resume`/`appStateChange` force `document.hidden` and fire
+      `visibilitychange`, the game's own pause-and-save path. Note: pulling down Control
+      Center or Notification Center also pauses (the app goes inactive). That is intended.
 - [ ] Force-quit (swipe up in app switcher) → reopen: "Continue" with progress.
+      Code: the save above runs when the app goes inactive, before it can be killed;
+      Preferences (UserDefaults) is the store, localStorage only a mirror.
 - [ ] Simulator → Device → Erase is not needed, but check data survives
       Settings → Safari → Clear History (only affects Safari, so it should).
 - [ ] Haptics need a real iPhone (the Simulator has none).
 - [ ] Settings → Export opens the share sheet (Save to Files works); Import picks that file and restores progress.
+      Code: Export writes `sudoku-progress-YYYY-MM-DD.json` to the cache and shares it;
+      cancelling the sheet is ignored. Import is the game's `<input type="file"
+      accept="application/json,.json">`, which opens the Files picker in WKWebView.
+      On iPad the share sheet is a popover: check it opens and isn't off-screen.
+- [ ] Daily reminder: iOS asks for notification permission on first launch, the
+      reminder arrives at the chosen time (Simulator works for this).
+
+## Done in code for App Store Connect
+
+- `PrivacyInfo.xcprivacy` (no tracking, no data collected; UserDefaults CA92.1 for
+  Preferences, file timestamps C617.1 for Filesystem). Without it, uploads get an
+  ITMS-91053 warning.
+- `ITSAppUsesNonExemptEncryption = NO`, so TestFlight doesn't ask about export compliance on every build.
+- `UIRequiredDeviceCapabilities` is `arm64` (was the template's `armv7`; every iOS 15 device is 64-bit).
+- iOS version matches Android: 1.11 (build 12). Bump `MARKETING_VERSION` and
+  `CURRENT_PROJECT_VERSION` in `project.pbxproj` with each Android release.
+
+## Before App Review
+
+- The Ko-fi card and monthly Ko-fi reminder link to an external tip page. Apple's
+  guideline 3.1.1 asks for tips to the developer to go through In-App Purchase
+  (outside the US storefront). Consider hiding Ko-fi on iOS for the first submission.
 
 ## Known iOS-specific risks to watch
 
-- `overscroll-behavior: none` stops bounce on iOS 16+. If bounce still appears,
-  set `ios.scrollEnabled` per-screen is not an option (home scrolls); instead add
-  `WKWebView.scrollView.bounces = false` in a small `AppDelegate` / view controller tweak.
 - Status bar style: Capacitor needs `UIViewControllerBasedStatusBarAppearance = YES`
-  (the default in the generated `Info.plist`).
+  (set in `Info.plist`).
+- `Main.storyboard` and `SceneDelegate.swift` both name `AppViewController`; keep them in
+  step if either changes (the scene delegate's one is the one that is shown).
