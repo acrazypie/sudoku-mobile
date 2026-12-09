@@ -1,6 +1,6 @@
 # sudoku-app
 
-iOS and Android apps for [sudoku-game](https://github.com/acrazypie/sudoku-game), built with Capacitor.
+iOS and Android apps for [sudoku-game](https://github.com/egenesi0/sudoku-game), built with Capacitor.
 The game itself lives in the `web/` submodule and is never edited from here.
 
 ## Setup

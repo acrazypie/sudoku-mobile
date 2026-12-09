@@ -1,4 +1,4 @@
 [submodule "web"]
 	path = web
-	url = https://github.com/acrazypie/sudoku-game.git
+	url = https://github.com/egenesi0/sudoku-game.git
 	branch = main
